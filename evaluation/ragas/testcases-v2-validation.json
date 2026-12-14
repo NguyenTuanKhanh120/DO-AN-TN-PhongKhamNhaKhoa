@@ -1,0 +1,16 @@
+{
+  "core_cases": 50,
+  "behavior_cases": 10,
+  "judge_calibration_cases": 14,
+  "group_counts": {
+    "PARAPHRASE": 15,
+    "MULTI_SOURCE": 20,
+    "NEGATION": 10,
+    "COMPOSITE": 5
+  },
+  "duplicate_questions_within_v2": 0,
+  "verbatim_duplicate_questions_with_v1": 0,
+  "source_ids_resolved": true,
+  "model_calls": 0,
+  "execution_status": "NOT_EXECUTED"
+}

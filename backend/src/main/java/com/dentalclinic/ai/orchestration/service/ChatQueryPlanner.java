@@ -16,6 +16,7 @@ public class ChatQueryPlanner {
 
     private static final Set<ChatIntent> DATABASE_INTENTS = Set.of(
             ChatIntent.SERVICE_CATALOG,
+            ChatIntent.DOCTOR_CATALOG,
             ChatIntent.SERVICE_RECOMMENDATION,
             ChatIntent.DOCTOR_RECOMMENDATION,
             ChatIntent.DOCTOR_AVAILABLE_SLOTS,
@@ -44,6 +45,7 @@ public class ChatQueryPlanner {
     private boolean requiresRag(ChatSemanticContext context) {
         Set<ChatIntent> intents = Set.copyOf(context.lastIntents());
         return intents.contains(ChatIntent.SYMPTOM_CONSULTATION)
+                || intents.contains(ChatIntent.DENTAL_KNOWLEDGE)
                 || intents.contains(ChatIntent.SERVICE_RECOMMENDATION)
                 || (intents.contains(ChatIntent.DOCTOR_RECOMMENDATION)
                 && context.selectedService() == null);

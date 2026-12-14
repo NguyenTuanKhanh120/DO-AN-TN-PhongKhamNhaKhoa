@@ -1,6 +1,6 @@
 import { HeartHandshake, Minus } from "lucide-react";
 import type { ReactNode } from "react";
-import heroImage from "@/assets/images/dental-consultation-hero.png";
+import heroImage from "@/assets/images/dental-auth-teal.png";
 import { BrandLogo } from "@/components/common/BrandLogo";
 
 export function AuthShell({ children }: { children: ReactNode }) {
@@ -15,7 +15,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <h1 className="mt-4 max-w-md text-[clamp(1.8rem,3vw,2.35rem)] font-extrabold leading-[1.22] tracking-tight">Chăm sóc nụ cười, nâng tầm sức khỏe</h1>
           <p className="mt-4 max-w-md text-sm leading-6 text-white/80">Đặt lịch khám tiện lợi, chủ động chăm sóc sức khỏe răng miệng cho bạn và gia đình.</p>
         </div>
-        <img src={heroImage} alt="Bác sĩ Nha Khoa An Tâm tư vấn cho bệnh nhân" className="mt-6 aspect-[1.55/1] w-full rounded-2xl object-cover shadow-2xl" />
+        <img src={heroImage} alt="Minh họa chiếc răng xanh ngọc và thông điệp chăm sóc nụ cười" className="mt-6 max-h-[42vh] w-full rounded-2xl bg-white object-contain shadow-2xl" />
         <div className="mt-3 flex items-start gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10"><HeartHandshake className="h-4 w-4" /></span><p className="text-[11px] leading-4"><strong className="block font-semibold">Chuyên tâm chăm sóc. An tâm mỗi ngày.</strong><span className="text-white/70">Mỗi nụ cười, kết nối mọi hành trình của bạn.</span></p></div>
         <p className="mt-auto pt-5 text-[10px] text-white/65">© {new Date().getFullYear()} Nha Khoa An Tâm. Bảo lưu mọi quyền.</p>
       </section>

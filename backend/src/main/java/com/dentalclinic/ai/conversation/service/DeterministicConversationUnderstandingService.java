@@ -42,6 +42,10 @@ public class DeterministicConversationUnderstandingService {
             "\\b(?:bac si nao|do bac si nao|ai kham|ai lam|ai thuc hien|"
                     + "bac si thuc hien|bac si phu hop)\\b"
     );
+    private static final Pattern DOCTOR_CATALOG_PATTERN = Pattern.compile(
+            "\\b(?:co (?:nhung )?bac si nao|nhung bac si|cac bac si|danh sach bac si|"
+                    + "doi ngu bac si|bac si cua (?:phong kham|nha khoa))\\b"
+    );
     private static final Pattern DOCTOR_RECOMMENDATION_PATTERN = Pattern.compile(
             "\\b(?:bac si nao|nen gap bac si|nen kham bac si|bac si phu hop|"
                     + "bac si nao kham|bac si nao dieu tri)\\b"
@@ -130,6 +134,9 @@ public class DeterministicConversationUnderstandingService {
         boolean serviceCatalogQuestion = SERVICE_CATALOG_PATTERN.matcher(normalizedMessage).find();
         boolean availabilityQuestion = AVAILABILITY_PATTERN.matcher(normalizedMessage).find();
         boolean doctorByServiceQuestion = DOCTOR_BY_SERVICE_PATTERN.matcher(normalizedMessage).find();
+        boolean doctorCatalogQuestion = symptoms.isEmpty() && !availabilityQuestion
+                && DOCTOR_CATALOG_PATTERN.matcher(normalizedMessage).find();
+        boolean dentalKnowledgeQuestion = DentalKnowledgeQuestionClassifier.matches(normalizedMessage);
         boolean doctorRecommendation = !symptoms.isEmpty()
                 && DOCTOR_RECOMMENDATION_PATTERN.matcher(normalizedMessage).find();
         boolean serviceRecommendation = !symptoms.isEmpty()
@@ -140,7 +147,7 @@ public class DeterministicConversationUnderstandingService {
         }
 
         Optional<DentalServiceResponse> selectedService =
-                priceQuestion || availabilityQuestion || doctorByServiceQuestion
+                priceQuestion || availabilityQuestion || doctorByServiceQuestion || doctorCatalogQuestion
                         ? findActiveService(normalizedMessage)
                         : Optional.empty();
         Optional<DoctorResponse> selectedDoctor = availabilityQuestion
@@ -154,8 +161,10 @@ public class DeterministicConversationUnderstandingService {
         if (priceQuestion || serviceCatalogQuestion) {
             intents.add(ChatIntent.SERVICE_CATALOG);
         }
-        if (doctorByServiceQuestion && selectedService.isPresent()) {
+        if ((doctorByServiceQuestion || doctorCatalogQuestion) && selectedService.isPresent()) {
             intents.add(ChatIntent.SERVICE_AVAILABLE_DOCTORS);
+        } else if (doctorCatalogQuestion) {
+            intents.add(ChatIntent.DOCTOR_CATALOG);
         }
         if (availabilityQuestion) {
             if (selectedDoctor.isPresent()) {
@@ -164,7 +173,9 @@ public class DeterministicConversationUnderstandingService {
                 intents.add(ChatIntent.AVAILABLE_SLOTS);
             }
         }
-        if (!symptoms.isEmpty()) {
+        if (dentalKnowledgeQuestion) {
+            intents.add(ChatIntent.DENTAL_KNOWLEDGE);
+        } else if (!symptoms.isEmpty()) {
             intents.add(ChatIntent.SYMPTOM_CONSULTATION);
             if (doctorRecommendation) {
                 intents.add(ChatIntent.DOCTOR_RECOMMENDATION);
@@ -188,7 +199,7 @@ public class DeterministicConversationUnderstandingService {
         }
         return Optional.of(understanding(
                 List.copyOf(intents),
-                symptoms,
+                dentalKnowledgeQuestion ? List.of() : symptoms,
                 selectedDoctor.orElse(null),
                 selectedService.orElse(null),
                 dateRange.orElse(null),

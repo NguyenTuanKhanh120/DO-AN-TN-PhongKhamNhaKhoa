@@ -13,6 +13,8 @@ import com.dentalclinic.doctor.service.DoctorManagementService;
 import com.dentalclinic.service.dto.DentalServiceResponse;
 import com.dentalclinic.service.service.DentalServiceManagementService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -41,6 +43,55 @@ class DeterministicConversationUnderstandingServiceTest {
                     doctorManagementService,
                     dateResolver
             );
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "Phòng khám có những bác sĩ nào?",
+            "Nha khoa có bác sĩ nào?",
+            "Cho tôi xem danh sách bác sĩ",
+            "Đội ngũ bác sĩ của phòng khám",
+            "Các bác sĩ của Nha Khoa An Tâm"
+    })
+    void shouldRecognizeDoctorCatalogWithoutRequiringService(String message) {
+        var result = service.analyze(message).orElseThrow();
+
+        assertThat(result.intents()).containsExactly(ChatIntent.DOCTOR_CATALOG);
+        assertThat(result.entities()).isEqualTo(ChatEntities.empty());
+        assertThat(result.followUpType()).isEqualTo(
+                com.dentalclinic.ai.conversation.model.ChatFollowUpType.NONE
+        );
+    }
+
+    @Test
+    void shouldKeepServiceFilterWhenAskingForDoctorList() {
+        var cleaning = dentalService("Cạo vôi răng", "350000");
+        when(dentalServiceManagementService.getActiveServices()).thenReturn(List.of(cleaning));
+
+        var result = service.analyze("Danh sách bác sĩ cạo vôi răng").orElseThrow();
+
+        assertThat(result.intents()).containsExactly(ChatIntent.SERVICE_AVAILABLE_DOCTORS);
+        assertThat(result.entities().serviceId()).isEqualTo(cleaning.id());
+    }
+
+    @Test
+    void shouldKeepExplicitServiceAndSymptomsForAvailabilityInsteadOfDoctorCatalog() {
+        var examination = dentalService("Khám răng tổng quát", "200000");
+        when(dentalServiceManagementService.getActiveServices()).thenReturn(List.of(examination));
+        var tomorrow = LocalDate.of(2026, 11, 19);
+        when(doctorManagementService.getDoctors(null, null, DoctorStatus.ACTIVE, 0, 100))
+                .thenReturn(new PageResponse<>(List.of(), 0, 100, 0, 0, true, true, false, false));
+        when(dateResolver.resolve("ngay mai"))
+                .thenReturn(Optional.of(ChatDateRange.single(tomorrow)));
+
+        var result = service.analyze(
+                "Tôi đang bị đau răng, ngày mai có những bác sĩ nào trống lịch khám răng tổng quát?"
+        ).orElseThrow();
+
+        assertThat(result.intents()).contains(ChatIntent.SYMPTOM_CONSULTATION, ChatIntent.AVAILABLE_SLOTS)
+                .doesNotContain(ChatIntent.DOCTOR_CATALOG);
+        assertThat(result.entities().serviceId()).isEqualTo(examination.id());
+        assertThat(result.entities().date()).isEqualTo(tomorrow);
+    }
 
     @Test
     void shouldResolveNamedDoctorAvailabilityWithoutGemini() {

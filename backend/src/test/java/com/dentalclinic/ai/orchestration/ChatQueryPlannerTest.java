@@ -21,6 +21,7 @@ class ChatQueryPlannerTest {
     @Test
     void shouldRouteOperationalQueriesToDatabase() {
         assertThat(plan(ChatIntent.SERVICE_CATALOG)).isEqualTo(ChatQueryRoute.DB_ONLY);
+        assertThat(plan(ChatIntent.DOCTOR_CATALOG)).isEqualTo(ChatQueryRoute.DB_ONLY);
         assertThat(plan(ChatIntent.DOCTOR_AVAILABLE_SLOTS)).isEqualTo(ChatQueryRoute.DB_ONLY);
         assertThat(plan(ChatIntent.SERVICE_AVAILABLE_DOCTORS)).isEqualTo(ChatQueryRoute.DB_ONLY);
     }

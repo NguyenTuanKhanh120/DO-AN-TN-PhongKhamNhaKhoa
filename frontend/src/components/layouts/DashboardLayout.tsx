@@ -26,6 +26,8 @@ interface NavItem { to: string; label: string; icon: LucideIcon }
 const navByRole: Record<Role, NavItem[]> = {
   PATIENT: [
     { to: "/patient/dashboard", label: "Tổng quan", icon: LayoutDashboard },
+    { to: "/patient/services", label: "Dịch vụ", icon: Stethoscope },
+    { to: "/patient/doctors", label: "Đội ngũ bác sĩ", icon: Users },
     { to: "/patient/book-appointment", label: "Đặt lịch khám", icon: CalendarDays },
     { to: "/patient/appointments", label: "Lịch khám", icon: ClipboardList },
     { to: "/patient/medical-records", label: "Bệnh án", icon: Stethoscope },

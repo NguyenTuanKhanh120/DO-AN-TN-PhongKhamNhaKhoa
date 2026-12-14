@@ -56,6 +56,10 @@ export function AppRoutes() {
     </Route>
     <Route element={<ProtectedRoute roles={["PATIENT"]}><DashboardLayout /></ProtectedRoute>}>
       <Route path="/patient/dashboard" element={<PatientDashboardPage />} />
+      <Route path="/patient/services" element={<ServicesPage />} />
+      <Route path="/patient/services/:id" element={<ServiceDetailPage />} />
+      <Route path="/patient/doctors" element={<DoctorsPage />} />
+      <Route path="/patient/doctors/:id" element={<DoctorDetailPage />} />
       <Route path="/patient/profile" element={<PatientProfilePage />} />
       <Route path="/patient/book-appointment" element={<BookingPage />} />
       <Route path="/patient/appointments" element={<AppointmentsPage />} />

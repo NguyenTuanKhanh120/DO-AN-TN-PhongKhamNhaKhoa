@@ -1,0 +1,16 @@
+{
+  "capturedDate": "2026-12-06",
+  "businessAndRagUnchanged": true,
+  "comparisonCopy": "demo_report_20261206",
+  "http": {
+    "http://localhost:8081/api/services": 200,
+    "http://localhost:5173": 200
+  },
+  "checks": [
+    "appointments|4|4befac0174aefb1abf1ca43e8e6dd576",
+    "payments|1|59a34d3640c4aa19af6f268f194d47ab",
+    "medical_records|1|d346dbe0f0022ff08d8e8e4d66723650",
+    "vector_store|655|c19406c312c6d91937dd6308f0ab6cb6"
+  ],
+  "mainDatabase": "dental_clinic"
+}

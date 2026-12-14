@@ -34,6 +34,18 @@ class DatabaseChatResponseServiceTest {
             new DatabaseChatResponseService(new ChatQueryPlanner());
 
     @Test
+    void shouldListDoctorCatalogWithoutAskingForService() {
+        var context = context(List.of(ChatIntent.DOCTOR_CATALOG), null, null, null);
+        var doctors = List.of(doctor("Bác sĩ Bình", "Nội nha"), doctor("Bác sĩ An", "Nha chu"));
+
+        assertThat(responseService.respond(resolution(context), grounding(context, List.of(), doctors, List.of())))
+                .contains("Các bác sĩ đang hoạt động tại Nha Khoa An Tâm:\n"
+                        + "- Bác sĩ An — Nha chu\n- Bác sĩ Bình — Nội nha");
+        assertThat(responseService.respond(resolution(context), ChatGroundingResult.empty(context)))
+                .contains("Hiện tại phòng khám chưa có bác sĩ đang hoạt động.");
+    }
+
+    @Test
     void shouldReturnAssignedDoctorsFromDatabaseGrounding() {
         DentalServiceResponse service = dentalService("Cạo vôi răng");
         DoctorResponse doctorB = doctor("Bác sĩ Bình", "Nha khoa tổng quát");

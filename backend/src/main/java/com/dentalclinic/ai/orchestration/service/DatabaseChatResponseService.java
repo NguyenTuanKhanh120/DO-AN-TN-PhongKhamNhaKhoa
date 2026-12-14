@@ -55,7 +55,9 @@ public class DatabaseChatResponseService {
         if (intents.contains(ChatIntent.SERVICE_CATALOG)) {
             sections.add(serviceCatalogAnswer(grounding));
         }
-        if (intents.contains(ChatIntent.SERVICE_AVAILABLE_DOCTORS)
+        if (intents.contains(ChatIntent.DOCTOR_CATALOG)) {
+            sections.add(doctorCatalogAnswer(grounding));
+        } else if (intents.contains(ChatIntent.SERVICE_AVAILABLE_DOCTORS)
                 || intents.contains(ChatIntent.DOCTOR_RECOMMENDATION)) {
             sections.add(availableDoctorsAnswer(grounding));
         }
@@ -123,6 +125,17 @@ public class DatabaseChatResponseService {
                 .map(this::formatDoctor)
                 .collect(Collectors.joining("\n"));
         return header + "\n" + doctors;
+    }
+
+    private String doctorCatalogAnswer(ChatGroundingResult grounding) {
+        if (grounding.doctors().isEmpty()) {
+            return "Hiện tại phòng khám chưa có bác sĩ đang hoạt động.";
+        }
+        return "Các bác sĩ đang hoạt động tại Nha Khoa An Tâm:\n"
+                + grounding.doctors().stream()
+                        .sorted(Comparator.comparing(DoctorResponse::fullName))
+                        .map(this::formatDoctor)
+                        .collect(Collectors.joining("\n"));
     }
 
     private String formatDoctor(DoctorResponse doctor) {

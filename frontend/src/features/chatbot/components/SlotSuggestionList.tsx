@@ -14,7 +14,7 @@ export function SlotSuggestionList({ slots, fallbackServiceId }: {
         const serviceId = slot.serviceId ?? fallbackServiceId;
         return (
           <Link
-            key={`${slot.doctorId}-${slot.date}-${slot.session}-${slot.queueNumber}`}
+            key={`${slot.doctorId}-${serviceId ?? ""}-${slot.date}-${slot.session}-${slot.queueNumber}`}
             to={buildBookingUrl({
               serviceId,
               doctorId: slot.doctorId,

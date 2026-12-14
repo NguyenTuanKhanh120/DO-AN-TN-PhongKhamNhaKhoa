@@ -1,0 +1,47 @@
+﻿ẢNH GIAO DIỆN CHO BÁO CÁO — NHA KHOA AN TÂM
+Chụp ngày 06/12/2026 từ hệ thống đang chạy.
+
+Có 8 ảnh chính (01–08), 1 ảnh tổng quan bổ sung (09), ảnh chatbot cận cảnh (02b) và ảnh tổng hợp để xem nhanh (00).
+Chỉ cắt thanh trình duyệt và phần viền; không chỉnh sửa chữ, số liệu, trạng thái hoặc nội dung giao diện.
+Ảnh gốc có thanh trình duyệt được lưu riêng trong thư mục backup ngoài repository.
+
+CHÚ THÍCH ĐỀ XUẤT — có thể đổi số hình theo báo cáo:
+
+Mục 4.1.1 — 01-benh-nhan-dat-lich.png
+Hình 4.1. Giao diện bệnh nhân lựa chọn ngày, buổi và ca khám.
+
+Mục 4.1.1 — 02-benh-nhan-chatbot.png
+Hình 4.2. Chatbot tra cứu lịch bác sĩ và hiển thị gợi ý.
+
+Mục 4.1.2 — 03-bac-si-danh-sach-lich-kham.png
+Hình 4.3. Giao diện bác sĩ xem lịch sử khám phụ trách.
+
+Mục 4.1.2 — 04-bac-si-benh-an-dich-vu.png
+Hình 4.4. Chi tiết ca khám hoàn thành, bệnh án và dịch vụ thực tế.
+
+Mục 4.1.3 — 05-nhan-vien-danh-sach-thanh-toan.png
+Hình 4.5. Giao diện nhân viên tra cứu danh sách phiếu đã thanh toán.
+
+Mục 4.1.3 — 06-nhan-vien-chi-tiet-phieu.png
+Hình 4.6. Giao diện nhân viên xem chi tiết phiếu thanh toán.
+
+Mục 4.1.4 — 07-admin-doanh-thu.png
+Hình 4.7. Giao diện quản trị xem tổng doanh thu theo tháng.
+
+Mục 4.1.4 — 08-admin-quan-ly-dich-vu.png
+Hình 4.8. Giao diện quản trị danh mục dịch vụ nha khoa.
+
+Mục 4.1.4 — 09-admin-tong-quan-bo-sung.png
+Ảnh bổ sung. Giao diện tổng quan phòng khám.
+
+ẢNH CHATBOT CẬN CẢNH: 02b-chatbot-can-canh.png — dùng thay ảnh 02 nếu muốn tập trung vào cửa sổ trò chuyện.
+
+GIỚI HẠN CẦN GHI ĐÚNG:
+1. Ảnh bệnh án là ca đã hoàn thành. Các trường được khóa theo nghiệp vụ; dữ liệu có sẵn chứa aaa/aaaa và không được sửa để chụp.
+2. CSDL hiện chỉ có một phiếu PAID. Ảnh 05–06 thể hiện phiếu đã thanh toán và chi tiết chuyển khoản, KHÔNG thể hiện thao tác bấm xác nhận thu tiền.
+3. Chatbot đã trả lời thật câu hỏi về ca khám của bác sĩ Nguyễn Minh Anh ngày 07/12/2026. Đây là dữ liệu do backend xác minh; không gọi ảnh này là đánh giá chất lượng RAG.
+4. Hệ thống vẫn đang chạy ở http://localhost:5173 (FE) và http://localhost:8081 (BE).
+5. Không commit hoặc push trong tác vụ chụp ảnh này. Không thay đổi nghiệp vụ, bệnh án, thanh toán hay kho 655 chunk RAG.
+
+THAO TÁC KHÔNG THỰC HIỆN:
+Lệnh bổ sung dữ liệu bệnh án/thanh toán vào CSDL bản sao bị cơ chế xét duyệt tự động từ chối (blocked by policy; không có lý do chi tiết). Ảnh cuối cùng đều sử dụng dữ liệu hiện có trên dental_clinic. Bản sao được tạo nhưng chưa bổ sung dữ liệu.

@@ -2,7 +2,9 @@ package com.dentalclinic.ai.conversation.model;
 
 public enum ChatIntent {
     SYMPTOM_CONSULTATION,
+    DENTAL_KNOWLEDGE,
     SERVICE_CATALOG,
+    DOCTOR_CATALOG,
     SERVICE_RECOMMENDATION,
     DOCTOR_RECOMMENDATION,
     DOCTOR_AVAILABLE_SLOTS,

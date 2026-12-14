@@ -1,11 +1,61 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ChatMessage as ChatMessageModel } from "../types/chatbot";
+import { normalizeChatMetadata } from "../utils/validation";
 import { ChatMessage } from "./ChatMessage";
+import { SlotSuggestionList } from "./SlotSuggestionList";
 
 describe("ChatMessage", () => {
-  afterEach(cleanup);
+  it("giữ intent câu hỏi kiến thức nha khoa trong metadata", () => {
+    const metadata = normalizeChatMetadata({
+      intents: ["DENTAL_KNOWLEDGE"], needsClarification: false,
+      sources: [], suggestedServices: [], suggestedDoctors: [], suggestedSlots: [],
+    });
+    expect(metadata.intents).toEqual(["DENTAL_KNOWLEDGE"]);
+  });
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("giữ intent danh sách bác sĩ khi đọc metadata từ SSE hoặc lịch sử", () => {
+    const metadata = normalizeChatMetadata({
+      intents: ["DOCTOR_CATALOG"],
+      needsClarification: false,
+      sources: [],
+      suggestedServices: [],
+      suggestedDoctors: [],
+      suggestedSlots: [],
+    });
+
+    expect(metadata.intents).toEqual(["DOCTOR_CATALOG"]);
+  });
+
+  it("dùng key riêng và đúng dịch vụ khi nhiều dịch vụ cùng gợi ý một ca", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const slot = {
+      doctorId: "doctor-1",
+      serviceId: "service-1",
+      date: "2026-11-30",
+      session: "MORNING" as const,
+      queueNumber: 1,
+      sessionStartTime: "08:00:00",
+      sessionEndTime: "11:00:00",
+      estimatedStartTime: "08:00:00",
+      estimatedStartAt: "2026-11-30T08:00:00+07:00",
+    };
+    render(<MemoryRouter><SlotSuggestionList slots={[
+      slot,
+      { ...slot, serviceId: "service-2" },
+    ]} /></MemoryRouter>);
+
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute("href", expect.stringContaining("serviceId=service-1"));
+    expect(links[1]).toHaveAttribute("href", expect.stringContaining("serviceId=service-2"));
+    expect(error).not.toHaveBeenCalled();
+  });
 
   it("hiển thị dữ liệu dịch vụ, bác sĩ, slot và nguồn do Backend xác minh", () => {
     const message: ChatMessageModel = {

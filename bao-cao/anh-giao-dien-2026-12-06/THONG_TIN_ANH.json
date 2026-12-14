@@ -1,0 +1,233 @@
+{
+  "captured_on": "2026-12-06",
+  "database": "dental_clinic",
+  "frontend": "http://localhost:5173",
+  "backend": "http://localhost:8081",
+  "main_images": 8,
+  "supplementary_images": 2,
+  "database_business_data_modified": false,
+  "source": "Actual running frontend/backend; no mocked API data or modified UI text.",
+  "limitations": [
+    "Existing medical-record form contains test strings aaa/aaaa; preserved as observed.",
+    "Only PAID payment exists; no UNPAID confirmation-button screenshot was captured.",
+    "Chatbot example looks up verified database availability; it is not proof that Gemini generated the final answer."
+  ],
+  "records": [
+    {
+      "file": "01-benh-nhan-dat-lich.png",
+      "section": "4.1.1",
+      "caption": "Hình 4.1. Giao diện bệnh nhân lựa chọn ngày, buổi và ca khám.",
+      "url": "http://localhost:5173/patient/book-appointment",
+      "source_sha256": "890076d5a8a60c1c16c2ccc94755052850322e67229c92121d56818f64b71c4f",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "a54da6fa8672970af9fbd5e61bec783c91270ebb0fed6a652146913a121bdd3a",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "02-benh-nhan-chatbot.png",
+      "section": "4.1.1",
+      "caption": "Hình 4.2. Chatbot tra cứu lịch bác sĩ và hiển thị gợi ý.",
+      "url": "http://localhost:5173/patient/book-appointment",
+      "source_sha256": "26a631382ddc99ff4b4ff606258d8b554d2c14ba34173b58ffd9c27143df4dbf",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "0d0dff226d4bb0a96885d9cd9e9eafd31f7ba161c235ec39a7c621bce55e9a7c",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "03-bac-si-danh-sach-lich-kham.png",
+      "section": "4.1.2",
+      "caption": "Hình 4.3. Giao diện bác sĩ xem lịch sử khám phụ trách.",
+      "url": "http://localhost:5173/doctor/appointments",
+      "source_sha256": "9b5ff5ba79947fb53822cd33e2e54d62eccf925e2792ff4c60e49fe5035033d6",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "df06873df4f6438cde1e4bfee2905fda9a5cac177ef57bede8f990e0ec12d25e",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "04-bac-si-benh-an-dich-vu.png",
+      "section": "4.1.2",
+      "caption": "Hình 4.4. Chi tiết ca khám hoàn thành, bệnh án và dịch vụ thực tế.",
+      "url": "http://localhost:5173/doctor/appointments/29e2b35a-68b9-40bd-93ca-d669e3f7a1e5",
+      "source_sha256": "e742ffe1a022280685393d1582ec9e7b2777742f916c80cdc85a6cb7b1f83927",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "a72aa18f869988421ba4efde856a73f3a4518e14d0157560f769fa5b2bb035cd",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "05-nhan-vien-danh-sach-thanh-toan.png",
+      "section": "4.1.3",
+      "caption": "Hình 4.5. Giao diện nhân viên tra cứu danh sách phiếu đã thanh toán.",
+      "url": "http://localhost:5173/staff/payments",
+      "source_sha256": "9640ffa53447a5b6839352024461dce91469cc95e3afa3a7f82de1277f9b2b95",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "4f8ef9e5f978170fd6d1e93849181830b34e785a8ba3a0363e81f06b556c4d0c",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "06-nhan-vien-chi-tiet-phieu.png",
+      "section": "4.1.3",
+      "caption": "Hình 4.6. Giao diện nhân viên xem chi tiết phiếu thanh toán.",
+      "url": "http://localhost:5173/staff/payments/12de8f9b-78b9-4c52-b5cb-d62fce27a036",
+      "source_sha256": "23dc56770f501671ecb70c1a01e06c5b3586ecd5da9e3e53994d0db7c9183e95",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "5feff7eaf235a6413e61f32fa265bc60096b04666f3e9f1c3214b17974c7fb2a",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "07-admin-doanh-thu.png",
+      "section": "4.1.4",
+      "caption": "Hình 4.7. Giao diện quản trị xem tổng doanh thu theo tháng.",
+      "url": "http://localhost:5173/admin/dashboard",
+      "source_sha256": "ac722bcbe654d92769369229f0ae577232da629ce3150a434e1f8c820f1f4821",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "e5df2a47833e49bc5c1bb5ea41cd5fc35fbab4fa850b114e98d79b063eb89b70",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "08-admin-quan-ly-dich-vu.png",
+      "section": "4.1.4",
+      "caption": "Hình 4.8. Giao diện quản trị danh mục dịch vụ nha khoa.",
+      "url": "http://localhost:5173/admin/services",
+      "source_sha256": "a8b87f07827272064997aca5511adcd204884080ea4369ccb0f2515236a2673f",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "19684d4703c8ff724e176d2a652ab196272b274cb59b79870ce92d66f8365453",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    },
+    {
+      "file": "09-admin-tong-quan-bo-sung.png",
+      "section": "4.1.4",
+      "caption": "Ảnh bổ sung. Giao diện tổng quan phòng khám.",
+      "url": "http://localhost:5173/admin/dashboard",
+      "source_sha256": "bef134382278f19e6ca0fc26c5a782625a543491b8eef7794e45cceb3e2818bc",
+      "source_format": "JPEG",
+      "source_size": [
+        1397,
+        794
+      ],
+      "crop_box": [
+        0,
+        120,
+        1380,
+        792
+      ],
+      "size": [
+        1380,
+        672
+      ],
+      "sha256": "611da7b78aaceb3dcbc5d66e13415dc9bf5116b15087b6045ac72ac1e51b4899",
+      "processing": "Crop browser chrome only; no application content was retouched or generated."
+    }
+  ]
+}

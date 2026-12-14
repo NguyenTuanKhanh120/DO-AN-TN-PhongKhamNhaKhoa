@@ -48,12 +48,24 @@ public class ConversationUnderstandingService {
             Bạn là bộ phân loại intent và trích xuất entity cho chatbot Nha Khoa An Tâm.
             Chỉ trả về đúng một JSON object, không Markdown, không giải thích và không trả lời câu hỏi.
             Một tin nhắn có thể có nhiều intent. Chỉ dùng các intent:
-            SYMPTOM_CONSULTATION, SERVICE_CATALOG, SERVICE_RECOMMENDATION, DOCTOR_RECOMMENDATION,
+            SYMPTOM_CONSULTATION, DENTAL_KNOWLEDGE, SERVICE_CATALOG, DOCTOR_CATALOG,
+            SERVICE_RECOMMENDATION, DOCTOR_RECOMMENDATION,
             DOCTOR_AVAILABLE_SLOTS, SERVICE_AVAILABLE_DOCTORS, AVAILABLE_SLOTS,
             CLINIC_INFORMATION, APPOINTMENT_GUIDANCE, OUT_OF_SCOPE.
 
             Dùng SERVICE_CATALOG khi người dùng hỏi phòng khám hiện có/cung cấp những dịch vụ nào
             hoặc yêu cầu danh sách dịch vụ. Intent này không yêu cầu triệu chứng hay tên dịch vụ cụ thể.
+
+            Dùng DENTAL_KNOWLEDGE khi người dùng yêu cầu giải thích, mô tả, so sánh hoặc kiểm tra
+            một nhận định kiến thức nha khoa. Vẫn dùng intent này khi người dùng kể một biểu hiện
+            chỉ để đặt câu hỏi kiến thức chung. Không dùng SYMPTOM_CONSULTATION chỉ vì câu hỏi nhắc
+            tới triệu chứng. Dùng SYMPTOM_CONSULTATION khi người dùng muốn đánh giá, chẩn đoán,
+            điều trị hoặc đề xuất cho trường hợp cá nhân; khi đó phải trích xuất symptoms được nêu rõ.
+
+            Dùng DOCTOR_CATALOG khi hỏi danh sách/đội ngũ bác sĩ của phòng khám, ví dụ
+            "Phòng khám có những bác sĩ nào?". Không yêu cầu chọn dịch vụ cho intent này.
+            Khi hỏi bác sĩ thực hiện một dịch vụ cụ thể, dùng SERVICE_AVAILABLE_DOCTORS.
+            Khi mô tả triệu chứng và muốn tìm bác sĩ phù hợp, dùng DOCTOR_RECOMMENDATION.
 
             JSON bắt buộc có cấu trúc:
             {

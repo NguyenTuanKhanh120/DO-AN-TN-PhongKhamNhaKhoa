@@ -1,5 +1,5 @@
 import { ArrowLeft, CalendarDays, Stethoscope } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { AsyncStateView } from "@/components/common/AsyncStateView";
 import { ServiceImage } from "@/components/common/ServiceImage";
 import { StatusBadge } from "@/components/common/StatusBadge";
@@ -10,12 +10,14 @@ import { useService, useServiceDoctors } from "../hooks/usePublicData";
 
 export default function ServiceDetailPage() {
   const { id } = useParams();
+  const { pathname } = useLocation();
+  const catalogPrefix = pathname.startsWith("/patient/") ? "/patient" : "";
   const service = useService(id);
   const doctors = useServiceDoctors(id);
 
   return (
     <div className="page-container py-10 sm:py-14">
-      <Link to="/services" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
+      <Link to={`${catalogPrefix}/services`} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
         <ArrowLeft className="h-4 w-4" /> Quay lại dịch vụ
       </Link>
       <AsyncStateView loading={service.isLoading} error={service.error} empty={!service.data} onRetry={() => void service.refetch()}>
@@ -37,7 +39,7 @@ export default function ServiceDetailPage() {
                   <Card key={doctor.id} className="flex items-center gap-4 p-5">
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-50 text-primary-700"><Stethoscope className="h-5 w-5" /></span>
                     <div className="min-w-0 flex-1">
-                      <Link to={`/doctors/${doctor.id}`} className="font-bold text-ink hover:text-primary-700">{doctor.fullName}</Link>
+                      <Link to={`${catalogPrefix}/doctors/${doctor.id}`} className="font-bold text-ink hover:text-primary-700">{doctor.fullName}</Link>
                       <p className="text-sm text-muted">{doctor.specialization}</p>
                     </div>
                     <StatusBadge status={doctor.workingStatus} />

@@ -94,6 +94,73 @@ class ChatGroundingServiceTest {
     );
 
     @Test
+    void shouldListAllActiveDoctorsWithoutServiceMappingOrPreviousFilters() {
+        var resolution = new ChatContextResolver().resolve(previousContext(), new ChatUnderstanding(
+                List.of(ChatIntent.DOCTOR_CATALOG), ChatEntities.empty(), ChatFollowUpType.NONE
+        ));
+        var doctorA = doctor("Bác sĩ An");
+        var doctorB = doctor("Bác sĩ Bình");
+        when(doctorService.getDoctors(null, null, DoctorStatus.ACTIVE, 0, 50))
+                .thenReturn(new PageResponse<>(List.of(doctorA), 0, 50, 2, 2, true, false, true, false));
+        when(doctorService.getDoctors(null, null, DoctorStatus.ACTIVE, 1, 50))
+                .thenReturn(new PageResponse<>(List.of(doctorB), 1, 50, 2, 2, false, true, false, true));
+
+        var result = service.resolve("Phòng khám có những bác sĩ nào?", resolution);
+
+        assertThat(resolution.needsClarification()).isFalse();
+        assertThat(result.doctors()).containsExactly(doctorA, doctorB);
+        assertThat(result.services()).isEmpty();
+        assertThat(result.slots()).isEmpty();
+        assertThat(result.knowledgeRequired()).isFalse();
+        assertThat(result.context().selectedDoctor()).isNull();
+        assertThat(result.context().selectedService()).isNull();
+        verifyNoInteractions(retrievalService, recommendationService, mappingService, slotLookupService,
+                dentalServiceService);
+    }
+
+    @Test
+    void shouldNotExpandExplicitServiceWithRagRecommendationsWhenLookingUpCases() {
+        var examination = dentalService("Khám răng tổng quát");
+        var doctor = doctor("Bác sĩ An");
+        var evidence = knowledge();
+        var context = new ChatSemanticContext(
+                List.of(ChatIntent.SYMPTOM_CONSULTATION, ChatIntent.DOCTOR_RECOMMENDATION, ChatIntent.AVAILABLE_SLOTS),
+                List.of("đau răng"), null, new ChatEntityReference(examination.id(), examination.name()),
+                ChatDateRange.single(TOMORROW), null, null
+        );
+        when(dentalServiceService.getService(examination.id())).thenReturn(examination);
+        when(retrievalService.retrieve(any())).thenReturn(List.of(evidence));
+        when(mappingService.getActiveDoctorMappingsByServiceIds(List.of(examination.id())))
+                .thenReturn(List.of(new DoctorServiceMatch(examination.id(), doctor)));
+        var slots = java.util.stream.IntStream.range(0, 4).mapToObj(index -> {
+            boolean morning = index < 2;
+            var start = LocalTime.of(morning ? 8 : 14, 0);
+            var estimated = start.plusMinutes(index % 2 * 90L);
+            return new ChatSlotSuggestion(doctor.id(), examination.id(), TOMORROW,
+                    morning ? ChatSessionPreference.MORNING : ChatSessionPreference.AFTERNOON,
+                    index % 2 + 1, start, LocalTime.of(morning ? 11 : 17, 0), estimated,
+                    OffsetDateTime.of(TOMORROW, estimated, java.time.ZoneOffset.ofHours(7)));
+        }).toList();
+        var expected = new ChatSlotLookupRequest(
+                List.of(new SlotLookupTarget(doctor.id(), examination.id())), TOMORROW, TOMORROW, null
+        );
+        when(slotLookupService.lookup(expected)).thenReturn(new ChatSlotLookupResult(TOMORROW, TOMORROW, null,
+                List.of(new DoctorSlotAvailability(doctor.id(), examination.id(), slots))));
+
+        var result = service.resolve(
+                "Tôi bị đau răng, ngày mai có những bác sĩ nào trống lịch khám răng tổng quát?", resolution(context)
+        );
+
+        assertThat(result.services()).containsExactly(examination);
+        assertThat(result.slots()).containsExactlyElementsOf(slots);
+        assertThat(result.slots()).hasSize(4).extracting(ChatSlotSuggestion::serviceId)
+                .containsOnly(examination.id());
+        assertThat(result.knowledge()).containsExactly(evidence);
+        verifyNoInteractions(recommendationService);
+        verify(slotLookupService).lookup(expected);
+    }
+
+    @Test
     void shouldGroundRagRecommendationsAndSlotsWithVerifiedDatabaseData() {
         DentalServiceResponse dentalService = dentalService("Khám răng tổng quát");
         DoctorResponse doctor = doctor("Bác sĩ Nguyễn Văn An");

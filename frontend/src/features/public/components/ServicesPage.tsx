@@ -14,7 +14,7 @@ import { useServices } from "../hooks/usePublicData";
 export default function ServicesPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
-  const query = useServices({ search: useDebouncedValue(search), active: true, page, size: 12 });
+  const query = useServices({ search: useDebouncedValue(search), active: true, page, size: 6 });
 
   return (
     <div className="page-container py-10 sm:py-14">
@@ -25,7 +25,7 @@ export default function ServicesPage() {
       <AsyncStateView loading={query.isLoading} error={query.error} empty={!query.data?.content.length} onRetry={() => void query.refetch()} emptyTitle="Chưa tìm thấy dịch vụ">
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {query.data?.content.map((item) => (
-            <Link key={item.id} to={`/services/${item.id}`}>
+            <Link key={item.id} to={item.id}>
               <Card className="h-full overflow-hidden transition hover:border-primary-200 hover:shadow-soft">
                 <ServiceImage src={item.imageUrl} alt={item.name} className="h-44 w-full" />
                 <div className="p-5">
@@ -37,7 +37,7 @@ export default function ServicesPage() {
             </Link>
           ))}
         </div>
-        {query.data && <div className="mt-6"><Pagination page={query.data.page} totalPages={query.data.totalPages} totalElements={query.data.totalElements} onPageChange={setPage} /></div>}
+        {query.data && <div className="mt-6"><Pagination showNumbers page={query.data.page} totalPages={query.data.totalPages} totalElements={query.data.totalElements} onPageChange={setPage} /></div>}
       </AsyncStateView>
     </div>
   );

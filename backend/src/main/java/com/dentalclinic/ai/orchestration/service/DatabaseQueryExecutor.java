@@ -105,6 +105,7 @@ public class DatabaseQueryExecutor {
         long startedNanos = System.nanoTime();
         ChatSemanticContext context = prepared.context();
         ServiceDoctorRecommendationResult recommendation = shouldRecommend(context)
+                && context.selectedService() == null
                 && !evidence.isEmpty()
                 ? recommendationService.recommendFromEvidence(evidence)
                 : new ServiceDoctorRecommendationResult(List.of(), List.of(), List.of());
@@ -127,7 +128,8 @@ public class DatabaseQueryExecutor {
             }
         }
 
-        List<DoctorServiceMatch> mappings = needsDoctors(context)
+        boolean doctorCatalog = context.lastIntents().contains(ChatIntent.DOCTOR_CATALOG);
+        List<DoctorServiceMatch> mappings = needsDoctors(context) && !doctorCatalog
                 ? doctorServiceMappingService
                         .getActiveDoctorMappingsByServiceIds(List.copyOf(services.keySet()))
                 : List.of();
@@ -136,7 +138,16 @@ public class DatabaseQueryExecutor {
                 prepared.excludedDoctorId()
         );
         LinkedHashMap<UUID, DoctorResponse> doctors = new LinkedHashMap<>();
-        if (needsDoctors(context)) {
+        if (doctorCatalog) {
+            int pageNumber = 0;
+            PageResponse<DoctorResponse> page;
+            do {
+                page = doctorManagementService.getDoctors(
+                        null, null, DoctorStatus.ACTIVE, pageNumber++, MAX_REFERENCE_SEARCH_RESULTS
+                );
+                page.content().forEach(doctor -> doctors.putIfAbsent(doctor.id(), doctor));
+            } while (page.hasNext());
+        } else if (needsDoctors(context)) {
             if (prepared.selectedDoctor() != null) {
                 doctors.put(prepared.selectedDoctor().id(), prepared.selectedDoctor());
             }

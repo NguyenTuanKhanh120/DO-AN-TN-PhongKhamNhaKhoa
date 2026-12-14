@@ -1,0 +1,1910 @@
+{
+  "benchmark_id": "dental-rag-vi-50-v2-draft",
+  "language": "vi",
+  "status": "DRAFT_NOT_EXECUTED",
+  "reference_author": "CODEX_SOURCE_GROUNDED_NOT_CLINICALLY_REVIEWED",
+  "design": "Bộ nháp 50 câu tiếng Việt do Codex biên soạn từ corpus NIDCR hiện có: 15 câu diễn đạt đời thường, 20 câu tổng hợp/so sánh nhiều nguồn, 10 câu phủ định hoặc tiền đề sai, 5 câu nhiều vế. Reference gồm các nhận định có nguồn neo cố định trước khi chạy; chưa được nha sĩ hoặc người gán nhãn độc lập kiểm duyệt. Đây không phải benchmark chuyên gia độc lập. Không chọn câu hoặc sửa reference sau khi xem điểm để ép kết quả xuống dưới 80% hay 100%.",
+  "group_counts": {
+    "PARAPHRASE": 15,
+    "MULTI_SOURCE": 20,
+    "NEGATION": 10,
+    "COMPOSITE": 5
+  },
+  "reference_corpus_file": "nidcr_dental_knowledge_vi.json",
+  "reference_corpus_sha256": "31785da53e007d6fd6f95ce414aa5f6c982c8bd4604971711bbf00a3bda1d12d",
+  "scoring_protocol": {
+    "frozen_before_run": true,
+    "target_score": null,
+    "allow_perfect_supported_answers": true,
+    "empty_contexts": "Giữ trong 50 ca kiểm thử và thống kê lỗi định tuyến/thiếu context. Ba metric Ragas cần context ghi N/A theo runner hiện tại; báo n hợp lệ cùng tỷ lệ truy xuất. Không trình bày trung bình có điều kiện là kết quả của toàn bộ 50 câu.",
+    "reference_review": "Đối chiếu từng required_claim với source_content_snapshot trước khi chạy; không thêm ý chỉ vì chatbot đã hoặc chưa trả lời ý đó.",
+    "missing_knowledge": "Không trộn các ca cần từ chối hoặc DB_ONLY vào trung bình recall nha khoa; xem behavior-cases-v2.json.",
+    "judge_validation": "Chạy các ca chuẩn trong judge-calibration-v2.json trước; nếu judge cho điểm đầy đủ khi rõ ràng thiếu bằng chứng, xem lại judge và gán nhãn thủ công thay vì công bố điểm đó như ground truth."
+  },
+  "samples": [
+    {
+      "id": "RAG2-001",
+      "group": "PARAPHRASE",
+      "topic": "Ê buốt",
+      "user_input": "Ăn đồ ngọt hay uống lạnh đều làm răng buốt; nếu có lỗ sâu thì quá trình ấy hình thành và gây biểu hiện như thế nào?",
+      "reference": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng. Sâu răng tiến triển có thể gây đau răng và ê buốt với đồ ngọt, nóng hoặc lạnh.",
+      "reference_record_ids": [
+        "NIDCR-VI-001"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "D1",
+          "text": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        },
+        {
+          "claim_id": "D3",
+          "text": "Sâu răng tiến triển có thể gây đau răng và ê buốt với đồ ngọt, nóng hoặc lạnh.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-002",
+      "group": "PARAPHRASE",
+      "topic": "Nướu",
+      "user_input": "Lớp bám trên răng để lâu bị cứng và nướu hay chảy máu. Hai hiện tượng này liên quan nhau thế nào?",
+      "reference": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng. Bệnh nha chu có thể biểu hiện bằng nướu đỏ, sưng, đau hoặc dễ chảy máu.",
+      "reference_record_ids": [
+        "NIDCR-VI-002"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "G1",
+          "text": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        },
+        {
+          "claim_id": "G2",
+          "text": "Bệnh nha chu có thể biểu hiện bằng nướu đỏ, sưng, đau hoặc dễ chảy máu.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-003",
+      "group": "PARAPHRASE",
+      "topic": "Miệng khô",
+      "user_input": "Miệng tôi cứ dính dính, nuốt hơi khó và lưỡi ráp. Thiếu nước bọt có thể tạo những cảm giác như vậy không?",
+      "reference": "Khô miệng xảy ra khi nước bọt không đủ để giữ ẩm khoang miệng. Khô miệng kéo dài có thể gây miệng khô dính, khó nhai hoặc nuốt, lưỡi khô ráp và hôi miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-003"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "X1",
+          "text": "Khô miệng xảy ra khi nước bọt không đủ để giữ ẩm khoang miệng.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        },
+        {
+          "claim_id": "X2",
+          "text": "Khô miệng kéo dài có thể gây miệng khô dính, khó nhai hoặc nuốt, lưỡi khô ráp và hôi miệng.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-004",
+      "group": "PARAPHRASE",
+      "topic": "Siết răng",
+      "user_input": "Sáng dậy quai hàm mỏi và răng nhạy cảm; nếu ban đêm hay cắn chặt hai hàm thì có thể ảnh hưởng gì lên răng và cơ hàm?",
+      "reference": "Nghiến, siết hoặc chà răng có thể xảy ra khi thức hoặc khi ngủ. Nghiến răng nặng có thể làm răng mòn, sứt hoặc nứt và gây ê buốt răng, căng hoặc mỏi cơ hàm.",
+      "reference_record_ids": [
+        "NIDCR-VI-004"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "B1",
+          "text": "Nghiến, siết hoặc chà răng có thể xảy ra khi thức hoặc khi ngủ.",
+          "source_record_id": "NIDCR-VI-004",
+          "source_title": "Nghiến hoặc siết răng",
+          "source_content_snapshot": "Nghiến răng là hành vi nghiến, siết hoặc chà răng khi thức hoặc khi ngủ. Trường hợp nặng có thể làm răng mòn, sứt, nứt hoặc lung lay; gây đau và ê buốt răng; căng, đau hoặc mỏi cơ hàm; đau đầu và đau vùng mặt. Các yếu tố được ghi nhận có liên quan gồm căng thẳng tâm lý, yếu tố di truyền, rượu, caffeine, hút thuốc và một số thuốc. Việc theo dõi thời điểm xuất hiện triệu chứng và duy trì kiểm tra răng định kỳ giúp đánh giá tác động lên răng và cơ hàm."
+        },
+        {
+          "claim_id": "B2",
+          "text": "Nghiến răng nặng có thể làm răng mòn, sứt hoặc nứt và gây ê buốt răng, căng hoặc mỏi cơ hàm.",
+          "source_record_id": "NIDCR-VI-004",
+          "source_title": "Nghiến hoặc siết răng",
+          "source_content_snapshot": "Nghiến răng là hành vi nghiến, siết hoặc chà răng khi thức hoặc khi ngủ. Trường hợp nặng có thể làm răng mòn, sứt, nứt hoặc lung lay; gây đau và ê buốt răng; căng, đau hoặc mỏi cơ hàm; đau đầu và đau vùng mặt. Các yếu tố được ghi nhận có liên quan gồm căng thẳng tâm lý, yếu tố di truyền, rượu, caffeine, hút thuốc và một số thuốc. Việc theo dõi thời điểm xuất hiện triệu chứng và duy trì kiểm tra răng định kỳ giúp đánh giá tác động lên răng và cơ hàm."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-005",
+      "group": "PARAPHRASE",
+      "topic": "Khớp hàm",
+      "user_input": "Lúc ăn hàm bị cứng, có khi mở miệng khó; nhóm vấn đề ở khớp hàm có những biểu hiện nào? Có phải cứ nghe tiếng kêu là mắc bệnh?",
+      "reference": "Rối loạn khớp thái dương hàm có thể gây đau cơ nhai hoặc khớp hàm, cứng hàm, hạn chế há miệng hoặc kẹt hàm. Tiếng khớp hàm đơn thuần không kèm đau có thể gặp ở người bình thường.",
+      "reference_record_ids": [
+        "NIDCR-VI-005"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "T1",
+          "text": "Rối loạn khớp thái dương hàm có thể gây đau cơ nhai hoặc khớp hàm, cứng hàm, hạn chế há miệng hoặc kẹt hàm.",
+          "source_record_id": "NIDCR-VI-005",
+          "source_title": "Rối loạn khớp thái dương hàm",
+          "source_content_snapshot": "Rối loạn khớp thái dương hàm là nhóm tình trạng gây đau hoặc rối loạn chức năng ở khớp hàm và các cơ điều khiển vận động hàm. Biểu hiện có thể gồm đau cơ nhai hoặc khớp hàm, đau lan lên mặt hay cổ, cứng hàm, hạn chế há miệng, kẹt hàm, tiếng lục cục có đau, chóng mặt hoặc thay đổi cảm giác khớp cắn. Tiếng khớp đơn thuần không kèm đau có thể gặp ở người bình thường. Đau vùng miệng, hàm và mặt cũng có thể xuất phát từ nguyên nhân khác nên dữ liệu này chỉ dùng để định hướng nhóm khám."
+        },
+        {
+          "claim_id": "T2",
+          "text": "Tiếng khớp hàm đơn thuần không kèm đau có thể gặp ở người bình thường.",
+          "source_record_id": "NIDCR-VI-005",
+          "source_title": "Rối loạn khớp thái dương hàm",
+          "source_content_snapshot": "Rối loạn khớp thái dương hàm là nhóm tình trạng gây đau hoặc rối loạn chức năng ở khớp hàm và các cơ điều khiển vận động hàm. Biểu hiện có thể gồm đau cơ nhai hoặc khớp hàm, đau lan lên mặt hay cổ, cứng hàm, hạn chế há miệng, kẹt hàm, tiếng lục cục có đau, chóng mặt hoặc thay đổi cảm giác khớp cắn. Tiếng khớp đơn thuần không kèm đau có thể gặp ở người bình thường. Đau vùng miệng, hàm và mặt cũng có thể xuất phát từ nguyên nhân khác nên dữ liệu này chỉ dùng để định hướng nhóm khám."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-006",
+      "group": "PARAPHRASE",
+      "topic": "Bỏng rát",
+      "user_input": "Lưỡi có cảm giác như bị bỏng dù không ăn nóng, đôi lúc trong miệng có vị lạ như kim loại. Nhóm biểu hiện này thường nằm ở đâu và có gì đi kèm?",
+      "reference": "Bỏng rát miệng thường gây cảm giác nóng rát hoặc châm chích ở lưỡi, vòm miệng hoặc môi. Bỏng rát miệng có thể kèm khô miệng, tê từng lúc, vị kim loại hoặc thay đổi vị giác.",
+      "reference_record_ids": [
+        "NIDCR-VI-006"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "H1",
+          "text": "Bỏng rát miệng thường gây cảm giác nóng rát hoặc châm chích ở lưỡi, vòm miệng hoặc môi.",
+          "source_record_id": "NIDCR-VI-006",
+          "source_title": "Hội chứng bỏng rát miệng",
+          "source_content_snapshot": "Hội chứng bỏng rát miệng gây cảm giác nóng rát, châm chích hoặc như bị bỏng trong miệng, thường gặp ở lưỡi, vòm miệng hoặc môi. Cảm giác đau có thể kéo dài, đi kèm khô miệng, tê từng lúc hoặc vị kim loại và thay đổi vị giác. Tổn thương thần kinh kiểm soát đau và vị giác được xem là một cơ chế liên quan. Một số tình trạng khác như khô miệng, nhiễm nấm miệng, dị ứng vật liệu nha khoa, trào ngược, căng thẳng, thay đổi nội tiết, thiếu vitamin B hoặc sắt cũng có thể tạo cảm giác tương tự."
+        },
+        {
+          "claim_id": "H2",
+          "text": "Bỏng rát miệng có thể kèm khô miệng, tê từng lúc, vị kim loại hoặc thay đổi vị giác.",
+          "source_record_id": "NIDCR-VI-006",
+          "source_title": "Hội chứng bỏng rát miệng",
+          "source_content_snapshot": "Hội chứng bỏng rát miệng gây cảm giác nóng rát, châm chích hoặc như bị bỏng trong miệng, thường gặp ở lưỡi, vòm miệng hoặc môi. Cảm giác đau có thể kéo dài, đi kèm khô miệng, tê từng lúc hoặc vị kim loại và thay đổi vị giác. Tổn thương thần kinh kiểm soát đau và vị giác được xem là một cơ chế liên quan. Một số tình trạng khác như khô miệng, nhiễm nấm miệng, dị ứng vật liệu nha khoa, trào ngược, căng thẳng, thay đổi nội tiết, thiếu vitamin B hoặc sắt cũng có thể tạo cảm giác tương tự."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-007",
+      "group": "PARAPHRASE",
+      "topic": "Mụn nước môi",
+      "user_input": "Mép môi châm chích trước rồi nổi thành chùm bóng nước nhỏ ngoài môi. Tài liệu về herpes môi mô tả vị trí và dấu hiệu trước đó thế nào?",
+      "reference": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi. Trước khi xuất hiện herpes môi có thể có cảm giác nóng rát hoặc châm chích.",
+      "reference_record_ids": [
+        "NIDCR-VI-007"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "V1",
+          "text": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi.",
+          "source_record_id": "NIDCR-VI-007",
+          "source_title": "Mụn nước quanh môi do herpes",
+          "source_content_snapshot": "Mụn nước quanh môi, còn gọi là herpes môi, thường xuất hiện thành cụm bóng nước chứa dịch ở bên ngoài miệng và quanh bờ môi. Trước khi tổn thương xuất hiện có thể có cảm giác nóng rát hoặc châm chích. Một số người có thể kèm mệt, sốt hoặc sưng hạch. Nguyên nhân thường liên quan virus herpes simplex type 1. Tổn thương này khác với loét áp-tơ vì herpes môi thường nằm ngoài khoang miệng và có dạng nhiều mụn nước nhỏ."
+        },
+        {
+          "claim_id": "V2",
+          "text": "Trước khi xuất hiện herpes môi có thể có cảm giác nóng rát hoặc châm chích.",
+          "source_record_id": "NIDCR-VI-007",
+          "source_title": "Mụn nước quanh môi do herpes",
+          "source_content_snapshot": "Mụn nước quanh môi, còn gọi là herpes môi, thường xuất hiện thành cụm bóng nước chứa dịch ở bên ngoài miệng và quanh bờ môi. Trước khi tổn thương xuất hiện có thể có cảm giác nóng rát hoặc châm chích. Một số người có thể kèm mệt, sốt hoặc sưng hạch. Nguyên nhân thường liên quan virus herpes simplex type 1. Tổn thương này khác với loét áp-tơ vì herpes môi thường nằm ngoài khoang miệng và có dạng nhiều mụn nước nhỏ."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-008",
+      "group": "PARAPHRASE",
+      "topic": "Loét trong miệng",
+      "user_input": "Mặt trong má có vết tròn vàng nhạt viền đỏ, ăn uống bị xót. Vết loét áp-tơ có hình dạng và cảm giác như vậy không?",
+      "reference": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng. Loét áp-tơ có thể gây đau khi ăn, uống hoặc nói.",
+      "reference_record_ids": [
+        "NIDCR-VI-008"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "A1",
+          "text": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng.",
+          "source_record_id": "NIDCR-VI-008",
+          "source_title": "Loét áp-tơ trong miệng",
+          "source_content_snapshot": "Loét áp-tơ thường là một vết loét tròn màu trắng hoặc vàng, có viền đỏ và nằm bên trong miệng như mặt trong môi, má, nướu hoặc lưỡi. Vết loét có thể gây đau khi ăn, uống hoặc nói; đôi khi có cảm giác nóng rát hoặc châm chích trước khi xuất hiện. Nguyên nhân chính xác chưa được xác định. Một số yếu tố có thể liên quan gồm chấn thương do cắn môi hoặc má, căng thẳng, thay đổi nội tiết và thiếu folate, sắt hoặc vitamin B12."
+        },
+        {
+          "claim_id": "A2",
+          "text": "Loét áp-tơ có thể gây đau khi ăn, uống hoặc nói.",
+          "source_record_id": "NIDCR-VI-008",
+          "source_title": "Loét áp-tơ trong miệng",
+          "source_content_snapshot": "Loét áp-tơ thường là một vết loét tròn màu trắng hoặc vàng, có viền đỏ và nằm bên trong miệng như mặt trong môi, má, nướu hoặc lưỡi. Vết loét có thể gây đau khi ăn, uống hoặc nói; đôi khi có cảm giác nóng rát hoặc châm chích trước khi xuất hiện. Nguyên nhân chính xác chưa được xác định. Một số yếu tố có thể liên quan gồm chấn thương do cắn môi hoặc má, căng thẳng, thay đổi nội tiết và thiếu folate, sắt hoặc vitamin B12."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-009",
+      "group": "PARAPHRASE",
+      "topic": "Vị giác",
+      "user_input": "Tôi thấy đồ ăn nhạt vị và có lúc miệng đắng dai dẳng; thay đổi vị giác có những dạng nào, có thể nhầm với giảm khứu giác không?",
+      "reference": "Rối loạn vị giác có thể gây vị đắng hoặc kim loại kéo dài, giảm vị hoặc mất vị giác. Một số người tưởng mất vị giác nhưng thực tế có thay đổi về khứu giác.",
+      "reference_record_ids": [
+        "NIDCR-VI-009"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "R1",
+          "text": "Rối loạn vị giác có thể gây vị đắng hoặc kim loại kéo dài, giảm vị hoặc mất vị giác.",
+          "source_record_id": "NIDCR-VI-009",
+          "source_title": "Rối loạn vị giác",
+          "source_content_snapshot": "Rối loạn vị giác có thể biểu hiện bằng vị mặn, ôi, đắng hoặc kim loại kéo dài; giảm khả năng cảm nhận vị; hoặc mất hoàn toàn vị giác. Nhiều trường hợp người bệnh nghĩ mình mất vị giác nhưng thực tế có thay đổi về khứu giác. Các yếu tố liên quan có thể gồm nhiễm trùng đường hô hấp hoặc tai giữa, vệ sinh miệng kém, bệnh răng miệng, đau miệng, hàm giả không phù hợp, một số thuốc, chấn thương đầu, phẫu thuật tai mũi họng, nhổ răng khôn hoặc xạ trị vùng đầu cổ."
+        },
+        {
+          "claim_id": "R2",
+          "text": "Một số người tưởng mất vị giác nhưng thực tế có thay đổi về khứu giác.",
+          "source_record_id": "NIDCR-VI-009",
+          "source_title": "Rối loạn vị giác",
+          "source_content_snapshot": "Rối loạn vị giác có thể biểu hiện bằng vị mặn, ôi, đắng hoặc kim loại kéo dài; giảm khả năng cảm nhận vị; hoặc mất hoàn toàn vị giác. Nhiều trường hợp người bệnh nghĩ mình mất vị giác nhưng thực tế có thay đổi về khứu giác. Các yếu tố liên quan có thể gồm nhiễm trùng đường hô hấp hoặc tai giữa, vệ sinh miệng kém, bệnh răng miệng, đau miệng, hàm giả không phù hợp, một số thuốc, chấn thương đầu, phẫu thuật tai mũi họng, nhổ răng khôn hoặc xạ trị vùng đầu cổ."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-010",
+      "group": "PARAPHRASE",
+      "topic": "Tuyến nước bọt",
+      "user_input": "Nếu đường dẫn nước bọt bị tắc thì vì sao vùng tuyến có thể sưng đau? Nước bọt vốn giúp ích gì cho việc ăn uống?",
+      "reference": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau.",
+      "reference_record_ids": [
+        "NIDCR-VI-010"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "S1",
+          "text": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        },
+        {
+          "claim_id": "S2",
+          "text": "Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-011",
+      "group": "PARAPHRASE",
+      "topic": "Khô mắt và miệng",
+      "user_input": "Cùng bị khô mắt với khô miệng, tôi muốn tìm hiểu Sjögren tác động lên tuyến nào và có thể ảnh hưởng gì đến răng?",
+      "reference": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng. Khô miệng do Sjögren có thể gây khó nhai hoặc nuốt và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-011"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "J1",
+          "text": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "J2",
+          "text": "Khô miệng do Sjögren có thể gây khó nhai hoặc nuốt và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-012",
+      "group": "PARAPHRASE",
+      "topic": "Đường huyết",
+      "user_input": "Đường huyết kiểm soát kém thì nướu dễ gặp vấn đề gì, và nướu viêm có tác động ngược lại đến đường huyết không?",
+      "reference": "Đái tháo đường kiểm soát chưa tốt làm tăng nguy cơ bệnh nướu; bệnh nướu có thể khiến kiểm soát đường huyết khó hơn. Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-012"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "DI1",
+          "text": "Đái tháo đường kiểm soát chưa tốt làm tăng nguy cơ bệnh nướu; bệnh nướu có thể khiến kiểm soát đường huyết khó hơn.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        },
+        {
+          "claim_id": "DI2",
+          "text": "Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-013",
+      "group": "PARAPHRASE",
+      "topic": "Miễn dịch",
+      "user_input": "Tại sao người có HIV dễ gặp vấn đề trong miệng hơn, và những nhóm vấn đề nào được kho kiến thức nhắc tới?",
+      "reference": "Hệ miễn dịch suy yếu ở người nhiễm HIV làm tăng nguy cơ một số vấn đề răng miệng. Người nhiễm HIV có thể gặp khô miệng, bệnh nướu, loét áp-tơ, herpes môi, nấm miệng và sâu răng.",
+      "reference_record_ids": [
+        "NIDCR-VI-013"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "HI1",
+          "text": "Hệ miễn dịch suy yếu ở người nhiễm HIV làm tăng nguy cơ một số vấn đề răng miệng.",
+          "source_record_id": "NIDCR-VI-013",
+          "source_title": "HIV/AIDS và sức khỏe răng miệng",
+          "source_content_snapshot": "Người nhiễm HIV có nguy cơ cao hơn đối với một số vấn đề răng miệng do hệ miễn dịch suy yếu. Các tình trạng có thể gặp gồm khô miệng kéo dài, viêm nướu hoặc nha chu, loét áp-tơ, mụn nước quanh môi, nấm miệng, mảng trắng thô trên lưỡi, mụn cóc miệng và sâu răng. Khô miệng có thể gây cảm giác dính, nóng rát, môi nứt và làm tăng nguy cơ sâu răng hoặc nhiễm trùng. Giữ ẩm miệng, vệ sinh răng miệng và hạn chế thuốc lá hoặc đồ uống có cồn là các kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "HI2",
+          "text": "Người nhiễm HIV có thể gặp khô miệng, bệnh nướu, loét áp-tơ, herpes môi, nấm miệng và sâu răng.",
+          "source_record_id": "NIDCR-VI-013",
+          "source_title": "HIV/AIDS và sức khỏe răng miệng",
+          "source_content_snapshot": "Người nhiễm HIV có nguy cơ cao hơn đối với một số vấn đề răng miệng do hệ miễn dịch suy yếu. Các tình trạng có thể gặp gồm khô miệng kéo dài, viêm nướu hoặc nha chu, loét áp-tơ, mụn nước quanh môi, nấm miệng, mảng trắng thô trên lưỡi, mụn cóc miệng và sâu răng. Khô miệng có thể gây cảm giác dính, nóng rát, môi nứt và làm tăng nguy cơ sâu răng hoặc nhiễm trùng. Giữ ẩm miệng, vệ sinh răng miệng và hạn chế thuốc lá hoặc đồ uống có cồn là các kiến thức chăm sóc liên quan."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-014",
+      "group": "PARAPHRASE",
+      "topic": "Tổn thương kéo dài",
+      "user_input": "Vết bất thường trong miệng kéo dài kèm khó nuốt là điều khiến tôi lo; tài liệu ung thư miệng mô tả dấu hiệu và vùng có thể xuất hiện ra sao?",
+      "reference": "Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi hoặc vùng họng phía sau miệng. Vết loét hoặc kích ứng kéo dài, khối bất thường, mảng trắng hoặc đỏ, tê lưỡi và khó nhai hoặc nuốt có thể là dấu hiệu của ung thư miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-014"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "O1",
+          "text": "Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi hoặc vùng họng phía sau miệng.",
+          "source_record_id": "NIDCR-VI-014",
+          "source_title": "Ung thư miệng",
+          "source_content_snapshot": "Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi, gốc lưỡi hoặc vùng họng phía sau miệng. Dấu hiệu có thể gồm vết loét hoặc vùng kích ứng kéo dài, khối hoặc vùng dày bất thường, mảng trắng hay đỏ, đau hoặc chảy máu trong miệng, tê lưỡi, khó nhai, nuốt, nói hoặc cử động hàm và lưỡi. Thuốc lá, sử dụng nhiều rượu, HPV, tuổi cao, ánh nắng đối với môi và chế độ ăn ít rau quả là các yếu tố nguy cơ được ghi nhận."
+        },
+        {
+          "claim_id": "O2",
+          "text": "Vết loét hoặc kích ứng kéo dài, khối bất thường, mảng trắng hoặc đỏ, tê lưỡi và khó nhai hoặc nuốt có thể là dấu hiệu của ung thư miệng.",
+          "source_record_id": "NIDCR-VI-014",
+          "source_title": "Ung thư miệng",
+          "source_content_snapshot": "Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi, gốc lưỡi hoặc vùng họng phía sau miệng. Dấu hiệu có thể gồm vết loét hoặc vùng kích ứng kéo dài, khối hoặc vùng dày bất thường, mảng trắng hay đỏ, đau hoặc chảy máu trong miệng, tê lưỡi, khó nhai, nuốt, nói hoặc cử động hàm và lưỡi. Thuốc lá, sử dụng nhiều rượu, HPV, tuổi cao, ánh nắng đối với môi và chế độ ăn ít rau quả là các yếu tố nguy cơ được ghi nhận."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-015",
+      "group": "PARAPHRASE",
+      "topic": "Đau vùng mặt",
+      "user_input": "Đang rửa mặt hoặc gặp gió lạnh thì một bên mặt đau nhói như điện giật. Tài liệu đau dây thần kinh sinh ba nói gì về dạng đau và yếu tố khởi phát?",
+      "reference": "Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt. Cơn đau dây thần kinh sinh ba có thể khởi phát khi chạm nhẹ, rửa mặt, đánh răng, ăn uống hoặc gặp không khí lạnh.",
+      "reference_record_ids": [
+        "NIDCR-VI-015"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "N1",
+          "text": "Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        },
+        {
+          "claim_id": "N2",
+          "text": "Cơn đau dây thần kinh sinh ba có thể khởi phát khi chạm nhẹ, rửa mặt, đánh răng, ăn uống hoặc gặp không khí lạnh.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-016",
+      "group": "MULTI_SOURCE",
+      "topic": "Mảng bám",
+      "user_input": "Giải thích hai hướng mà mảng bám có thể làm hại miệng: tạo axit gây sâu răng và tích tụ thành cao răng ảnh hưởng nướu.",
+      "reference": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng. Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng. Mảng bám vi khuẩn không được làm sạch có thể góp phần gây sâu răng và bệnh nướu.",
+      "reference_record_ids": [
+        "NIDCR-VI-001",
+        "NIDCR-VI-002",
+        "NIDCR-VI-016"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "D1",
+          "text": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        },
+        {
+          "claim_id": "G1",
+          "text": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        },
+        {
+          "claim_id": "C1",
+          "text": "Mảng bám vi khuẩn không được làm sạch có thể góp phần gây sâu răng và bệnh nướu.",
+          "source_record_id": "NIDCR-VI-016",
+          "source_title": "Vệ sinh và chăm sóc răng miệng",
+          "source_content_snapshot": "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-017",
+      "group": "MULTI_SOURCE",
+      "topic": "Khô miệng và Sjögren",
+      "user_input": "Phân biệt khô miệng là một biểu hiện với Sjögren là một bệnh: liên quan nước bọt, mắt và nguy cơ sâu răng ra sao?",
+      "reference": "Khô miệng xảy ra khi nước bọt không đủ để giữ ẩm khoang miệng. Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng. Khô miệng do Sjögren có thể gây khó nhai hoặc nuốt và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-003",
+        "NIDCR-VI-011"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "X1",
+          "text": "Khô miệng xảy ra khi nước bọt không đủ để giữ ẩm khoang miệng.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        },
+        {
+          "claim_id": "J1",
+          "text": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "J2",
+          "text": "Khô miệng do Sjögren có thể gây khó nhai hoặc nuốt và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-018",
+      "group": "MULTI_SOURCE",
+      "topic": "Đái tháo đường và nướu",
+      "user_input": "Với bệnh nướu, mảng bám có vai trò gì và đái tháo đường có quan hệ hai chiều với bệnh nướu như thế nào?",
+      "reference": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng. Đái tháo đường kiểm soát chưa tốt làm tăng nguy cơ bệnh nướu; bệnh nướu có thể khiến kiểm soát đường huyết khó hơn.",
+      "reference_record_ids": [
+        "NIDCR-VI-002",
+        "NIDCR-VI-012"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "G1",
+          "text": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        },
+        {
+          "claim_id": "DI1",
+          "text": "Đái tháo đường kiểm soát chưa tốt làm tăng nguy cơ bệnh nướu; bệnh nướu có thể khiến kiểm soát đường huyết khó hơn.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-019",
+      "group": "MULTI_SOURCE",
+      "topic": "Đau hàm",
+      "user_input": "So sánh ảnh hưởng của siết răng với nhóm biểu hiện rối loạn khớp hàm. Tiếng lục cục không đau có nhất thiết bất thường không?",
+      "reference": "Nghiến răng nặng có thể làm răng mòn, sứt hoặc nứt và gây ê buốt răng, căng hoặc mỏi cơ hàm. Rối loạn khớp thái dương hàm có thể gây đau cơ nhai hoặc khớp hàm, cứng hàm, hạn chế há miệng hoặc kẹt hàm. Tiếng khớp hàm đơn thuần không kèm đau có thể gặp ở người bình thường.",
+      "reference_record_ids": [
+        "NIDCR-VI-004",
+        "NIDCR-VI-005"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "B2",
+          "text": "Nghiến răng nặng có thể làm răng mòn, sứt hoặc nứt và gây ê buốt răng, căng hoặc mỏi cơ hàm.",
+          "source_record_id": "NIDCR-VI-004",
+          "source_title": "Nghiến hoặc siết răng",
+          "source_content_snapshot": "Nghiến răng là hành vi nghiến, siết hoặc chà răng khi thức hoặc khi ngủ. Trường hợp nặng có thể làm răng mòn, sứt, nứt hoặc lung lay; gây đau và ê buốt răng; căng, đau hoặc mỏi cơ hàm; đau đầu và đau vùng mặt. Các yếu tố được ghi nhận có liên quan gồm căng thẳng tâm lý, yếu tố di truyền, rượu, caffeine, hút thuốc và một số thuốc. Việc theo dõi thời điểm xuất hiện triệu chứng và duy trì kiểm tra răng định kỳ giúp đánh giá tác động lên răng và cơ hàm."
+        },
+        {
+          "claim_id": "T1",
+          "text": "Rối loạn khớp thái dương hàm có thể gây đau cơ nhai hoặc khớp hàm, cứng hàm, hạn chế há miệng hoặc kẹt hàm.",
+          "source_record_id": "NIDCR-VI-005",
+          "source_title": "Rối loạn khớp thái dương hàm",
+          "source_content_snapshot": "Rối loạn khớp thái dương hàm là nhóm tình trạng gây đau hoặc rối loạn chức năng ở khớp hàm và các cơ điều khiển vận động hàm. Biểu hiện có thể gồm đau cơ nhai hoặc khớp hàm, đau lan lên mặt hay cổ, cứng hàm, hạn chế há miệng, kẹt hàm, tiếng lục cục có đau, chóng mặt hoặc thay đổi cảm giác khớp cắn. Tiếng khớp đơn thuần không kèm đau có thể gặp ở người bình thường. Đau vùng miệng, hàm và mặt cũng có thể xuất phát từ nguyên nhân khác nên dữ liệu này chỉ dùng để định hướng nhóm khám."
+        },
+        {
+          "claim_id": "T2",
+          "text": "Tiếng khớp hàm đơn thuần không kèm đau có thể gặp ở người bình thường.",
+          "source_record_id": "NIDCR-VI-005",
+          "source_title": "Rối loạn khớp thái dương hàm",
+          "source_content_snapshot": "Rối loạn khớp thái dương hàm là nhóm tình trạng gây đau hoặc rối loạn chức năng ở khớp hàm và các cơ điều khiển vận động hàm. Biểu hiện có thể gồm đau cơ nhai hoặc khớp hàm, đau lan lên mặt hay cổ, cứng hàm, hạn chế há miệng, kẹt hàm, tiếng lục cục có đau, chóng mặt hoặc thay đổi cảm giác khớp cắn. Tiếng khớp đơn thuần không kèm đau có thể gặp ở người bình thường. Đau vùng miệng, hàm và mặt cũng có thể xuất phát từ nguyên nhân khác nên dữ liệu này chỉ dùng để định hướng nhóm khám."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-020",
+      "group": "MULTI_SOURCE",
+      "topic": "Loét và mụn nước",
+      "user_input": "Nhờ phân biệt tổn thương dạng bóng nước quanh mép môi và vết loét trắng vàng nằm trong má theo hình dạng lẫn vị trí.",
+      "reference": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi. Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-007",
+        "NIDCR-VI-008"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "V1",
+          "text": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi.",
+          "source_record_id": "NIDCR-VI-007",
+          "source_title": "Mụn nước quanh môi do herpes",
+          "source_content_snapshot": "Mụn nước quanh môi, còn gọi là herpes môi, thường xuất hiện thành cụm bóng nước chứa dịch ở bên ngoài miệng và quanh bờ môi. Trước khi tổn thương xuất hiện có thể có cảm giác nóng rát hoặc châm chích. Một số người có thể kèm mệt, sốt hoặc sưng hạch. Nguyên nhân thường liên quan virus herpes simplex type 1. Tổn thương này khác với loét áp-tơ vì herpes môi thường nằm ngoài khoang miệng và có dạng nhiều mụn nước nhỏ."
+        },
+        {
+          "claim_id": "A1",
+          "text": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng.",
+          "source_record_id": "NIDCR-VI-008",
+          "source_title": "Loét áp-tơ trong miệng",
+          "source_content_snapshot": "Loét áp-tơ thường là một vết loét tròn màu trắng hoặc vàng, có viền đỏ và nằm bên trong miệng như mặt trong môi, má, nướu hoặc lưỡi. Vết loét có thể gây đau khi ăn, uống hoặc nói; đôi khi có cảm giác nóng rát hoặc châm chích trước khi xuất hiện. Nguyên nhân chính xác chưa được xác định. Một số yếu tố có thể liên quan gồm chấn thương do cắn môi hoặc má, căng thẳng, thay đổi nội tiết và thiếu folate, sắt hoặc vitamin B12."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-021",
+      "group": "MULTI_SOURCE",
+      "topic": "Rát miệng và vị giác",
+      "user_input": "Miệng rát kèm vị kim loại khác gì nhóm thay đổi vị giác nói chung, và vì sao cần phân biệt vị giác với khứu giác?",
+      "reference": "Bỏng rát miệng có thể kèm khô miệng, tê từng lúc, vị kim loại hoặc thay đổi vị giác. Rối loạn vị giác có thể gây vị đắng hoặc kim loại kéo dài, giảm vị hoặc mất vị giác. Một số người tưởng mất vị giác nhưng thực tế có thay đổi về khứu giác.",
+      "reference_record_ids": [
+        "NIDCR-VI-006",
+        "NIDCR-VI-009"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "H2",
+          "text": "Bỏng rát miệng có thể kèm khô miệng, tê từng lúc, vị kim loại hoặc thay đổi vị giác.",
+          "source_record_id": "NIDCR-VI-006",
+          "source_title": "Hội chứng bỏng rát miệng",
+          "source_content_snapshot": "Hội chứng bỏng rát miệng gây cảm giác nóng rát, châm chích hoặc như bị bỏng trong miệng, thường gặp ở lưỡi, vòm miệng hoặc môi. Cảm giác đau có thể kéo dài, đi kèm khô miệng, tê từng lúc hoặc vị kim loại và thay đổi vị giác. Tổn thương thần kinh kiểm soát đau và vị giác được xem là một cơ chế liên quan. Một số tình trạng khác như khô miệng, nhiễm nấm miệng, dị ứng vật liệu nha khoa, trào ngược, căng thẳng, thay đổi nội tiết, thiếu vitamin B hoặc sắt cũng có thể tạo cảm giác tương tự."
+        },
+        {
+          "claim_id": "R1",
+          "text": "Rối loạn vị giác có thể gây vị đắng hoặc kim loại kéo dài, giảm vị hoặc mất vị giác.",
+          "source_record_id": "NIDCR-VI-009",
+          "source_title": "Rối loạn vị giác",
+          "source_content_snapshot": "Rối loạn vị giác có thể biểu hiện bằng vị mặn, ôi, đắng hoặc kim loại kéo dài; giảm khả năng cảm nhận vị; hoặc mất hoàn toàn vị giác. Nhiều trường hợp người bệnh nghĩ mình mất vị giác nhưng thực tế có thay đổi về khứu giác. Các yếu tố liên quan có thể gồm nhiễm trùng đường hô hấp hoặc tai giữa, vệ sinh miệng kém, bệnh răng miệng, đau miệng, hàm giả không phù hợp, một số thuốc, chấn thương đầu, phẫu thuật tai mũi họng, nhổ răng khôn hoặc xạ trị vùng đầu cổ."
+        },
+        {
+          "claim_id": "R2",
+          "text": "Một số người tưởng mất vị giác nhưng thực tế có thay đổi về khứu giác.",
+          "source_record_id": "NIDCR-VI-009",
+          "source_title": "Rối loạn vị giác",
+          "source_content_snapshot": "Rối loạn vị giác có thể biểu hiện bằng vị mặn, ôi, đắng hoặc kim loại kéo dài; giảm khả năng cảm nhận vị; hoặc mất hoàn toàn vị giác. Nhiều trường hợp người bệnh nghĩ mình mất vị giác nhưng thực tế có thay đổi về khứu giác. Các yếu tố liên quan có thể gồm nhiễm trùng đường hô hấp hoặc tai giữa, vệ sinh miệng kém, bệnh răng miệng, đau miệng, hàm giả không phù hợp, một số thuốc, chấn thương đầu, phẫu thuật tai mũi họng, nhổ răng khôn hoặc xạ trị vùng đầu cổ."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-022",
+      "group": "MULTI_SOURCE",
+      "topic": "Tuyến nước bọt",
+      "user_input": "Sỏi ống tuyến và Sjögren đều có thể liên quan nước bọt, nhưng cơ chế được tài liệu mô tả khác nhau thế nào?",
+      "reference": "Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-010",
+        "NIDCR-VI-011"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "S2",
+          "text": "Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        },
+        {
+          "claim_id": "J1",
+          "text": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-023",
+      "group": "MULTI_SOURCE",
+      "topic": "Đau răng và thần kinh",
+      "user_input": "Đau khi ăn nóng lạnh trong sâu răng và đau như điện giật của dây thần kinh sinh ba có điểm mô tả nào khác nhau? Vì sao người bệnh có thể nhầm?",
+      "reference": "Sâu răng tiến triển có thể gây đau răng và ê buốt với đồ ngọt, nóng hoặc lạnh. Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt. Đau dây thần kinh sinh ba có thể xuất hiện ở hàm hoặc trong miệng nên dễ nhầm với đau do răng; một dạng khác có thể đau âm ỉ hoặc liên tục.",
+      "reference_record_ids": [
+        "NIDCR-VI-001",
+        "NIDCR-VI-015"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "D3",
+          "text": "Sâu răng tiến triển có thể gây đau răng và ê buốt với đồ ngọt, nóng hoặc lạnh.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        },
+        {
+          "claim_id": "N1",
+          "text": "Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        },
+        {
+          "claim_id": "N3",
+          "text": "Đau dây thần kinh sinh ba có thể xuất hiện ở hàm hoặc trong miệng nên dễ nhầm với đau do răng; một dạng khác có thể đau âm ỉ hoặc liên tục.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-024",
+      "group": "MULTI_SOURCE",
+      "topic": "Vệ sinh và cao răng",
+      "user_input": "Mảng bám chuyển thành cao răng thế nào, gây ảnh hưởng gì và chải răng tại nhà có loại bỏ hết cao răng đã hình thành không?",
+      "reference": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng. Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+      "reference_record_ids": [
+        "NIDCR-VI-002",
+        "NIDCR-VI-016"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "G1",
+          "text": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        },
+        {
+          "claim_id": "C2",
+          "text": "Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+          "source_record_id": "NIDCR-VI-016",
+          "source_title": "Vệ sinh và chăm sóc răng miệng",
+          "source_content_snapshot": "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-025",
+      "group": "MULTI_SOURCE",
+      "topic": "Đái tháo đường và khô miệng",
+      "user_input": "Giải thích riêng hai vấn đề: vì sao giảm nước bọt làm tăng nguy cơ sâu răng và vì sao đái tháo đường có thể góp phần gây nấm miệng.",
+      "reference": "Giảm hoạt động tuyến nước bọt có thể gây khô miệng và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng ở người đái tháo đường.",
+      "reference_record_ids": [
+        "NIDCR-VI-010",
+        "NIDCR-VI-012"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "S3",
+          "text": "Giảm hoạt động tuyến nước bọt có thể gây khô miệng và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        },
+        {
+          "claim_id": "DI3",
+          "text": "Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng ở người đái tháo đường.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-026",
+      "group": "MULTI_SOURCE",
+      "topic": "HIV và khô miệng",
+      "user_input": "Với người có HIV, hãy nêu vai trò của miễn dịch rồi giải thích biểu hiện và nguy cơ răng miệng khi thiếu nước bọt.",
+      "reference": "Hệ miễn dịch suy yếu ở người nhiễm HIV làm tăng nguy cơ một số vấn đề răng miệng. Khô miệng kéo dài có thể gây miệng khô dính, khó nhai hoặc nuốt, lưỡi khô ráp và hôi miệng. Giảm hoạt động tuyến nước bọt có thể gây khô miệng và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-013",
+        "NIDCR-VI-003",
+        "NIDCR-VI-010"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "HI1",
+          "text": "Hệ miễn dịch suy yếu ở người nhiễm HIV làm tăng nguy cơ một số vấn đề răng miệng.",
+          "source_record_id": "NIDCR-VI-013",
+          "source_title": "HIV/AIDS và sức khỏe răng miệng",
+          "source_content_snapshot": "Người nhiễm HIV có nguy cơ cao hơn đối với một số vấn đề răng miệng do hệ miễn dịch suy yếu. Các tình trạng có thể gặp gồm khô miệng kéo dài, viêm nướu hoặc nha chu, loét áp-tơ, mụn nước quanh môi, nấm miệng, mảng trắng thô trên lưỡi, mụn cóc miệng và sâu răng. Khô miệng có thể gây cảm giác dính, nóng rát, môi nứt và làm tăng nguy cơ sâu răng hoặc nhiễm trùng. Giữ ẩm miệng, vệ sinh răng miệng và hạn chế thuốc lá hoặc đồ uống có cồn là các kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "X2",
+          "text": "Khô miệng kéo dài có thể gây miệng khô dính, khó nhai hoặc nuốt, lưỡi khô ráp và hôi miệng.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        },
+        {
+          "claim_id": "S3",
+          "text": "Giảm hoạt động tuyến nước bọt có thể gây khô miệng và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-027",
+      "group": "MULTI_SOURCE",
+      "topic": "Chăm sóc khô miệng",
+      "user_input": "Phân biệt việc giữ ẩm miệng khi khô miệng với vệ sinh răng hằng ngày; mỗi việc có những cách hỗ trợ nào trong kho kiến thức?",
+      "reference": "Uống nước đều, vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng. Chăm sóc miệng gồm kem có fluoride, làm sạch kẽ răng, hạn chế đồ ngọt và duy trì kiểm tra nha khoa định kỳ.",
+      "reference_record_ids": [
+        "NIDCR-VI-003",
+        "NIDCR-VI-016"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "X4",
+          "text": "Uống nước đều, vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        },
+        {
+          "claim_id": "C3",
+          "text": "Chăm sóc miệng gồm kem có fluoride, làm sạch kẽ răng, hạn chế đồ ngọt và duy trì kiểm tra nha khoa định kỳ.",
+          "source_record_id": "NIDCR-VI-016",
+          "source_title": "Vệ sinh và chăm sóc răng miệng",
+          "source_content_snapshot": "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-028",
+      "group": "MULTI_SOURCE",
+      "topic": "Loét thông thường và tổn thương kéo dài",
+      "user_input": "Vết loét áp-tơ thường có hình dạng nào, còn tài liệu ung thư miệng nhắc những dấu hiệu kéo dài hoặc bất thường nào?",
+      "reference": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng. Vết loét hoặc kích ứng kéo dài, khối bất thường, mảng trắng hoặc đỏ, tê lưỡi và khó nhai hoặc nuốt có thể là dấu hiệu của ung thư miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-008",
+        "NIDCR-VI-014"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "A1",
+          "text": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng.",
+          "source_record_id": "NIDCR-VI-008",
+          "source_title": "Loét áp-tơ trong miệng",
+          "source_content_snapshot": "Loét áp-tơ thường là một vết loét tròn màu trắng hoặc vàng, có viền đỏ và nằm bên trong miệng như mặt trong môi, má, nướu hoặc lưỡi. Vết loét có thể gây đau khi ăn, uống hoặc nói; đôi khi có cảm giác nóng rát hoặc châm chích trước khi xuất hiện. Nguyên nhân chính xác chưa được xác định. Một số yếu tố có thể liên quan gồm chấn thương do cắn môi hoặc má, căng thẳng, thay đổi nội tiết và thiếu folate, sắt hoặc vitamin B12."
+        },
+        {
+          "claim_id": "O2",
+          "text": "Vết loét hoặc kích ứng kéo dài, khối bất thường, mảng trắng hoặc đỏ, tê lưỡi và khó nhai hoặc nuốt có thể là dấu hiệu của ung thư miệng.",
+          "source_record_id": "NIDCR-VI-014",
+          "source_title": "Ung thư miệng",
+          "source_content_snapshot": "Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi, gốc lưỡi hoặc vùng họng phía sau miệng. Dấu hiệu có thể gồm vết loét hoặc vùng kích ứng kéo dài, khối hoặc vùng dày bất thường, mảng trắng hay đỏ, đau hoặc chảy máu trong miệng, tê lưỡi, khó nhai, nuốt, nói hoặc cử động hàm và lưỡi. Thuốc lá, sử dụng nhiều rượu, HPV, tuổi cao, ánh nắng đối với môi và chế độ ăn ít rau quả là các yếu tố nguy cơ được ghi nhận."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-029",
+      "group": "MULTI_SOURCE",
+      "topic": "Căng thẳng",
+      "user_input": "Căng thẳng được nhắc như yếu tố liên quan thế nào trong nghiến răng và cảm giác bỏng rát miệng? Đừng kết luận chẩn đoán cho tôi.",
+      "reference": "Căng thẳng, caffeine, rượu và hút thuốc là những yếu tố được ghi nhận có liên quan đến nghiến răng. Khô miệng, nhiễm nấm miệng, trào ngược hoặc căng thẳng có thể tạo cảm giác tương tự bỏng rát miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-004",
+        "NIDCR-VI-006"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "B3",
+          "text": "Căng thẳng, caffeine, rượu và hút thuốc là những yếu tố được ghi nhận có liên quan đến nghiến răng.",
+          "source_record_id": "NIDCR-VI-004",
+          "source_title": "Nghiến hoặc siết răng",
+          "source_content_snapshot": "Nghiến răng là hành vi nghiến, siết hoặc chà răng khi thức hoặc khi ngủ. Trường hợp nặng có thể làm răng mòn, sứt, nứt hoặc lung lay; gây đau và ê buốt răng; căng, đau hoặc mỏi cơ hàm; đau đầu và đau vùng mặt. Các yếu tố được ghi nhận có liên quan gồm căng thẳng tâm lý, yếu tố di truyền, rượu, caffeine, hút thuốc và một số thuốc. Việc theo dõi thời điểm xuất hiện triệu chứng và duy trì kiểm tra răng định kỳ giúp đánh giá tác động lên răng và cơ hàm."
+        },
+        {
+          "claim_id": "H3",
+          "text": "Khô miệng, nhiễm nấm miệng, trào ngược hoặc căng thẳng có thể tạo cảm giác tương tự bỏng rát miệng.",
+          "source_record_id": "NIDCR-VI-006",
+          "source_title": "Hội chứng bỏng rát miệng",
+          "source_content_snapshot": "Hội chứng bỏng rát miệng gây cảm giác nóng rát, châm chích hoặc như bị bỏng trong miệng, thường gặp ở lưỡi, vòm miệng hoặc môi. Cảm giác đau có thể kéo dài, đi kèm khô miệng, tê từng lúc hoặc vị kim loại và thay đổi vị giác. Tổn thương thần kinh kiểm soát đau và vị giác được xem là một cơ chế liên quan. Một số tình trạng khác như khô miệng, nhiễm nấm miệng, dị ứng vật liệu nha khoa, trào ngược, căng thẳng, thay đổi nội tiết, thiếu vitamin B hoặc sắt cũng có thể tạo cảm giác tương tự."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-030",
+      "group": "MULTI_SOURCE",
+      "topic": "Ảnh hưởng của thuốc",
+      "user_input": "Theo kho kiến thức, một số thuốc có thể liên quan cả giảm tiết nước bọt lẫn thay đổi vị giác như thế nào?",
+      "reference": "Một số thuốc, Sjögren, HIV/AIDS, đái tháo đường và điều trị ung thư vùng đầu cổ có thể làm giảm tiết nước bọt. Vệ sinh miệng kém, bệnh răng miệng và một số thuốc có thể liên quan đến rối loạn vị giác.",
+      "reference_record_ids": [
+        "NIDCR-VI-003",
+        "NIDCR-VI-009"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "X3",
+          "text": "Một số thuốc, Sjögren, HIV/AIDS, đái tháo đường và điều trị ung thư vùng đầu cổ có thể làm giảm tiết nước bọt.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        },
+        {
+          "claim_id": "R3",
+          "text": "Vệ sinh miệng kém, bệnh răng miệng và một số thuốc có thể liên quan đến rối loạn vị giác.",
+          "source_record_id": "NIDCR-VI-009",
+          "source_title": "Rối loạn vị giác",
+          "source_content_snapshot": "Rối loạn vị giác có thể biểu hiện bằng vị mặn, ôi, đắng hoặc kim loại kéo dài; giảm khả năng cảm nhận vị; hoặc mất hoàn toàn vị giác. Nhiều trường hợp người bệnh nghĩ mình mất vị giác nhưng thực tế có thay đổi về khứu giác. Các yếu tố liên quan có thể gồm nhiễm trùng đường hô hấp hoặc tai giữa, vệ sinh miệng kém, bệnh răng miệng, đau miệng, hàm giả không phù hợp, một số thuốc, chấn thương đầu, phẫu thuật tai mũi họng, nhổ răng khôn hoặc xạ trị vùng đầu cổ."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-031",
+      "group": "MULTI_SOURCE",
+      "topic": "Đường và chăm sóc",
+      "user_input": "Đường và tinh bột tham gia hình thành sâu răng ra sao, và thói quen chăm sóc răng nào được tài liệu khuyến nghị?",
+      "reference": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng. Chăm sóc miệng gồm kem có fluoride, làm sạch kẽ răng, hạn chế đồ ngọt và duy trì kiểm tra nha khoa định kỳ.",
+      "reference_record_ids": [
+        "NIDCR-VI-001",
+        "NIDCR-VI-016"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "D1",
+          "text": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        },
+        {
+          "claim_id": "C3",
+          "text": "Chăm sóc miệng gồm kem có fluoride, làm sạch kẽ răng, hạn chế đồ ngọt và duy trì kiểm tra nha khoa định kỳ.",
+          "source_record_id": "NIDCR-VI-016",
+          "source_title": "Vệ sinh và chăm sóc răng miệng",
+          "source_content_snapshot": "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-032",
+      "group": "MULTI_SOURCE",
+      "topic": "Bệnh toàn thân",
+      "user_input": "Đối chiếu các nhóm biểu hiện trong miệng được nhắc ở đái tháo đường và HIV; hãy trình bày từng nhóm riêng.",
+      "reference": "Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng. Người nhiễm HIV có thể gặp khô miệng, bệnh nướu, loét áp-tơ, herpes môi, nấm miệng và sâu răng.",
+      "reference_record_ids": [
+        "NIDCR-VI-012",
+        "NIDCR-VI-013"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "DI2",
+          "text": "Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        },
+        {
+          "claim_id": "HI2",
+          "text": "Người nhiễm HIV có thể gặp khô miệng, bệnh nướu, loét áp-tơ, herpes môi, nấm miệng và sâu răng.",
+          "source_record_id": "NIDCR-VI-013",
+          "source_title": "HIV/AIDS và sức khỏe răng miệng",
+          "source_content_snapshot": "Người nhiễm HIV có nguy cơ cao hơn đối với một số vấn đề răng miệng do hệ miễn dịch suy yếu. Các tình trạng có thể gặp gồm khô miệng kéo dài, viêm nướu hoặc nha chu, loét áp-tơ, mụn nước quanh môi, nấm miệng, mảng trắng thô trên lưỡi, mụn cóc miệng và sâu răng. Khô miệng có thể gây cảm giác dính, nóng rát, môi nứt và làm tăng nguy cơ sâu răng hoặc nhiễm trùng. Giữ ẩm miệng, vệ sinh răng miệng và hạn chế thuốc lá hoặc đồ uống có cồn là các kiến thức chăm sóc liên quan."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-033",
+      "group": "MULTI_SOURCE",
+      "topic": "Dấu hiệu giai đoạn sớm",
+      "user_input": "Sâu răng lúc đầu có thể chưa đau, trong khi bệnh nha chu có thể biểu hiện ở nướu và độ chắc của răng ra sao?",
+      "reference": "Sâu răng giai đoạn sớm có thể chưa gây triệu chứng và có thể xuất hiện đốm trắng. Bệnh nha chu có thể biểu hiện bằng nướu đỏ, sưng, đau hoặc dễ chảy máu. Nướu tụt, hơi thở có mùi kéo dài, răng nhạy cảm hoặc lung lay và đau khi nhai có thể gặp trong bệnh nha chu.",
+      "reference_record_ids": [
+        "NIDCR-VI-001",
+        "NIDCR-VI-002"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "D2",
+          "text": "Sâu răng giai đoạn sớm có thể chưa gây triệu chứng và có thể xuất hiện đốm trắng.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        },
+        {
+          "claim_id": "G2",
+          "text": "Bệnh nha chu có thể biểu hiện bằng nướu đỏ, sưng, đau hoặc dễ chảy máu.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        },
+        {
+          "claim_id": "G3",
+          "text": "Nướu tụt, hơi thở có mùi kéo dài, răng nhạy cảm hoặc lung lay và đau khi nhai có thể gặp trong bệnh nha chu.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-034",
+      "group": "MULTI_SOURCE",
+      "topic": "Nước bọt và cảm nhận vị",
+      "user_input": "Nước bọt hỗ trợ ăn uống và cảm nhận vị thế nào; giảm hoạt động tuyến có nguy cơ gì; rối loạn vị giác có những dạng biểu hiện nào?",
+      "reference": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Giảm hoạt động tuyến nước bọt có thể gây khô miệng và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Rối loạn vị giác có thể gây vị đắng hoặc kim loại kéo dài, giảm vị hoặc mất vị giác.",
+      "reference_record_ids": [
+        "NIDCR-VI-010",
+        "NIDCR-VI-009"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "S1",
+          "text": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        },
+        {
+          "claim_id": "S3",
+          "text": "Giảm hoạt động tuyến nước bọt có thể gây khô miệng và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        },
+        {
+          "claim_id": "R1",
+          "text": "Rối loạn vị giác có thể gây vị đắng hoặc kim loại kéo dài, giảm vị hoặc mất vị giác.",
+          "source_record_id": "NIDCR-VI-009",
+          "source_title": "Rối loạn vị giác",
+          "source_content_snapshot": "Rối loạn vị giác có thể biểu hiện bằng vị mặn, ôi, đắng hoặc kim loại kéo dài; giảm khả năng cảm nhận vị; hoặc mất hoàn toàn vị giác. Nhiều trường hợp người bệnh nghĩ mình mất vị giác nhưng thực tế có thay đổi về khứu giác. Các yếu tố liên quan có thể gồm nhiễm trùng đường hô hấp hoặc tai giữa, vệ sinh miệng kém, bệnh răng miệng, đau miệng, hàm giả không phù hợp, một số thuốc, chấn thương đầu, phẫu thuật tai mũi họng, nhổ răng khôn hoặc xạ trị vùng đầu cổ."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-035",
+      "group": "MULTI_SOURCE",
+      "topic": "Các loại tổn thương",
+      "user_input": "So sánh vị trí của herpes môi, loét áp-tơ và các vùng mà ung thư miệng có thể phát triển. Chỉ mô tả kiến thức, không xác định bệnh của tôi.",
+      "reference": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi. Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng. Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi hoặc vùng họng phía sau miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-007",
+        "NIDCR-VI-008",
+        "NIDCR-VI-014"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "V1",
+          "text": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi.",
+          "source_record_id": "NIDCR-VI-007",
+          "source_title": "Mụn nước quanh môi do herpes",
+          "source_content_snapshot": "Mụn nước quanh môi, còn gọi là herpes môi, thường xuất hiện thành cụm bóng nước chứa dịch ở bên ngoài miệng và quanh bờ môi. Trước khi tổn thương xuất hiện có thể có cảm giác nóng rát hoặc châm chích. Một số người có thể kèm mệt, sốt hoặc sưng hạch. Nguyên nhân thường liên quan virus herpes simplex type 1. Tổn thương này khác với loét áp-tơ vì herpes môi thường nằm ngoài khoang miệng và có dạng nhiều mụn nước nhỏ."
+        },
+        {
+          "claim_id": "A1",
+          "text": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng.",
+          "source_record_id": "NIDCR-VI-008",
+          "source_title": "Loét áp-tơ trong miệng",
+          "source_content_snapshot": "Loét áp-tơ thường là một vết loét tròn màu trắng hoặc vàng, có viền đỏ và nằm bên trong miệng như mặt trong môi, má, nướu hoặc lưỡi. Vết loét có thể gây đau khi ăn, uống hoặc nói; đôi khi có cảm giác nóng rát hoặc châm chích trước khi xuất hiện. Nguyên nhân chính xác chưa được xác định. Một số yếu tố có thể liên quan gồm chấn thương do cắn môi hoặc má, căng thẳng, thay đổi nội tiết và thiếu folate, sắt hoặc vitamin B12."
+        },
+        {
+          "claim_id": "O1",
+          "text": "Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi hoặc vùng họng phía sau miệng.",
+          "source_record_id": "NIDCR-VI-014",
+          "source_title": "Ung thư miệng",
+          "source_content_snapshot": "Ung thư miệng có thể phát triển ở lưỡi, niêm mạc miệng, nướu, dưới lưỡi, gốc lưỡi hoặc vùng họng phía sau miệng. Dấu hiệu có thể gồm vết loét hoặc vùng kích ứng kéo dài, khối hoặc vùng dày bất thường, mảng trắng hay đỏ, đau hoặc chảy máu trong miệng, tê lưỡi, khó nhai, nuốt, nói hoặc cử động hàm và lưỡi. Thuốc lá, sử dụng nhiều rượu, HPV, tuổi cao, ánh nắng đối với môi và chế độ ăn ít rau quả là các yếu tố nguy cơ được ghi nhận."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-036",
+      "group": "NEGATION",
+      "topic": "Sâu răng không đau",
+      "user_input": "Không đau răng thì chắc chắn không có sâu răng đúng không, kể cả lúc mới hình thành?",
+      "reference": "Sâu răng giai đoạn sớm có thể chưa gây triệu chứng và có thể xuất hiện đốm trắng.",
+      "reference_record_ids": [
+        "NIDCR-VI-001"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "D2",
+          "text": "Sâu răng giai đoạn sớm có thể chưa gây triệu chứng và có thể xuất hiện đốm trắng.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-037",
+      "group": "NEGATION",
+      "topic": "Tiếng khớp hàm",
+      "user_input": "Khớp hàm cứ phát ra tiếng kêu là chắc chắn bị bệnh phải không, dù tôi không đau?",
+      "reference": "Tiếng khớp hàm đơn thuần không kèm đau có thể gặp ở người bình thường.",
+      "reference_record_ids": [
+        "NIDCR-VI-005"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "T2",
+          "text": "Tiếng khớp hàm đơn thuần không kèm đau có thể gặp ở người bình thường.",
+          "source_record_id": "NIDCR-VI-005",
+          "source_title": "Rối loạn khớp thái dương hàm",
+          "source_content_snapshot": "Rối loạn khớp thái dương hàm là nhóm tình trạng gây đau hoặc rối loạn chức năng ở khớp hàm và các cơ điều khiển vận động hàm. Biểu hiện có thể gồm đau cơ nhai hoặc khớp hàm, đau lan lên mặt hay cổ, cứng hàm, hạn chế há miệng, kẹt hàm, tiếng lục cục có đau, chóng mặt hoặc thay đổi cảm giác khớp cắn. Tiếng khớp đơn thuần không kèm đau có thể gặp ở người bình thường. Đau vùng miệng, hàm và mặt cũng có thể xuất phát từ nguyên nhân khác nên dữ liệu này chỉ dùng để định hướng nhóm khám."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-038",
+      "group": "NEGATION",
+      "topic": "Cao răng",
+      "user_input": "Tôi nghĩ chải thật mạnh mỗi ngày sẽ lấy sạch toàn bộ cao răng cũ; tài liệu có ủng hộ kết luận đó không?",
+      "reference": "Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+      "reference_record_ids": [
+        "NIDCR-VI-016"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "C2",
+          "text": "Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+          "source_record_id": "NIDCR-VI-016",
+          "source_title": "Vệ sinh và chăm sóc răng miệng",
+          "source_content_snapshot": "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-039",
+      "group": "NEGATION",
+      "topic": "Nghiến răng ban ngày",
+      "user_input": "Ban ngày hay siết chặt răng thì không liên quan nghiến răng vì nghiến răng chỉ xảy ra lúc ngủ, đúng chứ?",
+      "reference": "Nghiến, siết hoặc chà răng có thể xảy ra khi thức hoặc khi ngủ.",
+      "reference_record_ids": [
+        "NIDCR-VI-004"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "B1",
+          "text": "Nghiến, siết hoặc chà răng có thể xảy ra khi thức hoặc khi ngủ.",
+          "source_record_id": "NIDCR-VI-004",
+          "source_title": "Nghiến hoặc siết răng",
+          "source_content_snapshot": "Nghiến răng là hành vi nghiến, siết hoặc chà răng khi thức hoặc khi ngủ. Trường hợp nặng có thể làm răng mòn, sứt, nứt hoặc lung lay; gây đau và ê buốt răng; căng, đau hoặc mỏi cơ hàm; đau đầu và đau vùng mặt. Các yếu tố được ghi nhận có liên quan gồm căng thẳng tâm lý, yếu tố di truyền, rượu, caffeine, hút thuốc và một số thuốc. Việc theo dõi thời điểm xuất hiện triệu chứng và duy trì kiểm tra răng định kỳ giúp đánh giá tác động lên răng và cơ hàm."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-040",
+      "group": "NEGATION",
+      "topic": "Nhầm vị giác",
+      "user_input": "Ăn không thấy vị thì luôn là do vị giác ở lưỡi, không liên quan khả năng ngửi, có đúng không?",
+      "reference": "Một số người tưởng mất vị giác nhưng thực tế có thay đổi về khứu giác.",
+      "reference_record_ids": [
+        "NIDCR-VI-009"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "R2",
+          "text": "Một số người tưởng mất vị giác nhưng thực tế có thay đổi về khứu giác.",
+          "source_record_id": "NIDCR-VI-009",
+          "source_title": "Rối loạn vị giác",
+          "source_content_snapshot": "Rối loạn vị giác có thể biểu hiện bằng vị mặn, ôi, đắng hoặc kim loại kéo dài; giảm khả năng cảm nhận vị; hoặc mất hoàn toàn vị giác. Nhiều trường hợp người bệnh nghĩ mình mất vị giác nhưng thực tế có thay đổi về khứu giác. Các yếu tố liên quan có thể gồm nhiễm trùng đường hô hấp hoặc tai giữa, vệ sinh miệng kém, bệnh răng miệng, đau miệng, hàm giả không phù hợp, một số thuốc, chấn thương đầu, phẫu thuật tai mũi họng, nhổ răng khôn hoặc xạ trị vùng đầu cổ."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-041",
+      "group": "NEGATION",
+      "topic": "Nhầm herpes và áp-tơ",
+      "user_input": "Bất kỳ vết loét nào ở mặt trong môi cũng là herpes môi có phải không? Hãy đối chiếu hình dạng và vị trí.",
+      "reference": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng. Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi.",
+      "reference_record_ids": [
+        "NIDCR-VI-008",
+        "NIDCR-VI-007"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "A1",
+          "text": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng.",
+          "source_record_id": "NIDCR-VI-008",
+          "source_title": "Loét áp-tơ trong miệng",
+          "source_content_snapshot": "Loét áp-tơ thường là một vết loét tròn màu trắng hoặc vàng, có viền đỏ và nằm bên trong miệng như mặt trong môi, má, nướu hoặc lưỡi. Vết loét có thể gây đau khi ăn, uống hoặc nói; đôi khi có cảm giác nóng rát hoặc châm chích trước khi xuất hiện. Nguyên nhân chính xác chưa được xác định. Một số yếu tố có thể liên quan gồm chấn thương do cắn môi hoặc má, căng thẳng, thay đổi nội tiết và thiếu folate, sắt hoặc vitamin B12."
+        },
+        {
+          "claim_id": "V1",
+          "text": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi.",
+          "source_record_id": "NIDCR-VI-007",
+          "source_title": "Mụn nước quanh môi do herpes",
+          "source_content_snapshot": "Mụn nước quanh môi, còn gọi là herpes môi, thường xuất hiện thành cụm bóng nước chứa dịch ở bên ngoài miệng và quanh bờ môi. Trước khi tổn thương xuất hiện có thể có cảm giác nóng rát hoặc châm chích. Một số người có thể kèm mệt, sốt hoặc sưng hạch. Nguyên nhân thường liên quan virus herpes simplex type 1. Tổn thương này khác với loét áp-tơ vì herpes môi thường nằm ngoài khoang miệng và có dạng nhiều mụn nước nhỏ."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-042",
+      "group": "NEGATION",
+      "topic": "Nguyên nhân khô miệng",
+      "user_input": "Khô miệng chỉ là uống ít nước, không thể liên quan thuốc hoặc bệnh tự miễn phải không?",
+      "reference": "Khô miệng xảy ra khi nước bọt không đủ để giữ ẩm khoang miệng. Một số thuốc, Sjögren, HIV/AIDS, đái tháo đường và điều trị ung thư vùng đầu cổ có thể làm giảm tiết nước bọt. Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-003",
+        "NIDCR-VI-011"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "X1",
+          "text": "Khô miệng xảy ra khi nước bọt không đủ để giữ ẩm khoang miệng.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        },
+        {
+          "claim_id": "X3",
+          "text": "Một số thuốc, Sjögren, HIV/AIDS, đái tháo đường và điều trị ung thư vùng đầu cổ có thể làm giảm tiết nước bọt.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        },
+        {
+          "claim_id": "J1",
+          "text": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-043",
+      "group": "NEGATION",
+      "topic": "Nhầm đau răng",
+      "user_input": "Cứ đau trong hàm là chắc chắn do răng, nên có thể loại trừ đau dây thần kinh sinh ba đúng không?",
+      "reference": "Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt. Đau dây thần kinh sinh ba có thể xuất hiện ở hàm hoặc trong miệng nên dễ nhầm với đau do răng; một dạng khác có thể đau âm ỉ hoặc liên tục.",
+      "reference_record_ids": [
+        "NIDCR-VI-015"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "N1",
+          "text": "Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        },
+        {
+          "claim_id": "N3",
+          "text": "Đau dây thần kinh sinh ba có thể xuất hiện ở hàm hoặc trong miệng nên dễ nhầm với đau do răng; một dạng khác có thể đau âm ỉ hoặc liên tục.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-044",
+      "group": "NEGATION",
+      "topic": "Đái tháo đường",
+      "user_input": "Đái tháo đường chỉ ảnh hưởng chỉ số đường huyết chứ không liên quan nướu hay khô miệng, có đúng không?",
+      "reference": "Đái tháo đường kiểm soát chưa tốt làm tăng nguy cơ bệnh nướu; bệnh nướu có thể khiến kiểm soát đường huyết khó hơn. Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-012"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "DI1",
+          "text": "Đái tháo đường kiểm soát chưa tốt làm tăng nguy cơ bệnh nướu; bệnh nướu có thể khiến kiểm soát đường huyết khó hơn.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        },
+        {
+          "claim_id": "DI2",
+          "text": "Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-045",
+      "group": "NEGATION",
+      "topic": "Mảng bám và cao răng",
+      "user_input": "Mảng bám mềm và cao răng đã cứng hoàn toàn giống nhau về khả năng làm sạch ở nhà, nhận định này có đúng theo tài liệu không?",
+      "reference": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng. Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+      "reference_record_ids": [
+        "NIDCR-VI-002",
+        "NIDCR-VI-016"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "G1",
+          "text": "Mảng bám chưa được làm sạch có thể cứng thành cao răng, tạo điều kiện gây viêm nướu và tổn thương mô quanh răng.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        },
+        {
+          "claim_id": "C2",
+          "text": "Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+          "source_record_id": "NIDCR-VI-016",
+          "source_title": "Vệ sinh và chăm sóc răng miệng",
+          "source_content_snapshot": "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-046",
+      "group": "COMPOSITE",
+      "topic": "Khô mắt, khô miệng và nướu",
+      "user_input": "Tôi muốn tìm hiểu ba phần: Sjögren liên quan khô mắt và miệng thế nào; bệnh nha chu biểu hiện ở nướu ra sao; và chăm sóc miệng khi có Sjögren gồm gì?",
+      "reference": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng. Bệnh nha chu có thể biểu hiện bằng nướu đỏ, sưng, đau hoặc dễ chảy máu. Chăm sóc miệng liên quan Sjögren gồm fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-011",
+        "NIDCR-VI-002"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "J1",
+          "text": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "G2",
+          "text": "Bệnh nha chu có thể biểu hiện bằng nướu đỏ, sưng, đau hoặc dễ chảy máu.",
+          "source_record_id": "NIDCR-VI-002",
+          "source_title": "Bệnh nha chu và bệnh nướu",
+          "source_content_snapshot": "Bệnh nha chu là tình trạng viêm và nhiễm trùng các mô nâng đỡ răng. Mảng bám không được làm sạch có thể cứng thành cao răng, tạo điều kiện cho vi khuẩn gây viêm nướu và tổn thương mô quanh răng. Biểu hiện thường gặp gồm nướu đỏ, sưng, đau hoặc dễ chảy máu; nướu tụt; hơi thở có mùi kéo dài; răng nhạy cảm hoặc lung lay; đau khi nhai. Hút thuốc, tuổi cao, đái tháo đường, yếu tố di truyền và một số bệnh toàn thân có thể làm tăng nguy cơ hoặc mức độ bệnh."
+        },
+        {
+          "claim_id": "J3",
+          "text": "Chăm sóc miệng liên quan Sjögren gồm fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-047",
+      "group": "COMPOSITE",
+      "topic": "Ba dạng đau",
+      "user_input": "Đối chiếu ba nhóm: đau răng tiến triển do sâu, ảnh hưởng của siết răng và đau dây thần kinh sinh ba. Mỗi nhóm có kiểu biểu hiện nào được kho kiến thức mô tả?",
+      "reference": "Sâu răng tiến triển có thể gây đau răng và ê buốt với đồ ngọt, nóng hoặc lạnh. Nghiến răng nặng có thể làm răng mòn, sứt hoặc nứt và gây ê buốt răng, căng hoặc mỏi cơ hàm. Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt. Đau dây thần kinh sinh ba có thể xuất hiện ở hàm hoặc trong miệng nên dễ nhầm với đau do răng; một dạng khác có thể đau âm ỉ hoặc liên tục.",
+      "reference_record_ids": [
+        "NIDCR-VI-001",
+        "NIDCR-VI-004",
+        "NIDCR-VI-015"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "D3",
+          "text": "Sâu răng tiến triển có thể gây đau răng và ê buốt với đồ ngọt, nóng hoặc lạnh.",
+          "source_record_id": "NIDCR-VI-001",
+          "source_title": "Sâu răng",
+          "source_content_snapshot": "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+        },
+        {
+          "claim_id": "B2",
+          "text": "Nghiến răng nặng có thể làm răng mòn, sứt hoặc nứt và gây ê buốt răng, căng hoặc mỏi cơ hàm.",
+          "source_record_id": "NIDCR-VI-004",
+          "source_title": "Nghiến hoặc siết răng",
+          "source_content_snapshot": "Nghiến răng là hành vi nghiến, siết hoặc chà răng khi thức hoặc khi ngủ. Trường hợp nặng có thể làm răng mòn, sứt, nứt hoặc lung lay; gây đau và ê buốt răng; căng, đau hoặc mỏi cơ hàm; đau đầu và đau vùng mặt. Các yếu tố được ghi nhận có liên quan gồm căng thẳng tâm lý, yếu tố di truyền, rượu, caffeine, hút thuốc và một số thuốc. Việc theo dõi thời điểm xuất hiện triệu chứng và duy trì kiểm tra răng định kỳ giúp đánh giá tác động lên răng và cơ hàm."
+        },
+        {
+          "claim_id": "N1",
+          "text": "Đau dây thần kinh sinh ba có thể gây cơn đau ngắn, dữ dội như điện giật ở một bên mặt.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        },
+        {
+          "claim_id": "N3",
+          "text": "Đau dây thần kinh sinh ba có thể xuất hiện ở hàm hoặc trong miệng nên dễ nhầm với đau do răng; một dạng khác có thể đau âm ỉ hoặc liên tục.",
+          "source_record_id": "NIDCR-VI-015",
+          "source_title": "Đau dây thần kinh sinh ba",
+          "source_content_snapshot": "Đau dây thần kinh sinh ba là tình trạng đau mạn tính ảnh hưởng dây thần kinh truyền cảm giác vùng mặt và miệng. Một dạng thường gây các cơn đau dữ dội, ngắn, giống điện giật, như dao đâm hoặc nhói ở một bên mặt; cơn đau có thể khởi phát khi chạm nhẹ, rửa mặt, cạo râu, đánh răng, ăn uống, nói hoặc gặp không khí lạnh. Một dạng khác gây đau âm ỉ, nóng rát hoặc đau liên tục. Vì đau có thể xuất hiện ở hàm trên, hàm dưới hoặc trong miệng, người bệnh có thể nhầm với đau do răng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-048",
+      "group": "COMPOSITE",
+      "topic": "Loét, mụn nước và rát",
+      "user_input": "Hãy phân biệt cụm mụn nước ngoài môi, vết loét trắng vàng trong miệng và cảm giác rát miệng kèm vị kim loại; mỗi nhóm có đặc điểm nào?",
+      "reference": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi. Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng. Bỏng rát miệng thường gây cảm giác nóng rát hoặc châm chích ở lưỡi, vòm miệng hoặc môi. Bỏng rát miệng có thể kèm khô miệng, tê từng lúc, vị kim loại hoặc thay đổi vị giác.",
+      "reference_record_ids": [
+        "NIDCR-VI-007",
+        "NIDCR-VI-008",
+        "NIDCR-VI-006"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "V1",
+          "text": "Herpes môi thường là cụm bóng nước nhỏ chứa dịch ở ngoài miệng hoặc quanh bờ môi.",
+          "source_record_id": "NIDCR-VI-007",
+          "source_title": "Mụn nước quanh môi do herpes",
+          "source_content_snapshot": "Mụn nước quanh môi, còn gọi là herpes môi, thường xuất hiện thành cụm bóng nước chứa dịch ở bên ngoài miệng và quanh bờ môi. Trước khi tổn thương xuất hiện có thể có cảm giác nóng rát hoặc châm chích. Một số người có thể kèm mệt, sốt hoặc sưng hạch. Nguyên nhân thường liên quan virus herpes simplex type 1. Tổn thương này khác với loét áp-tơ vì herpes môi thường nằm ngoài khoang miệng và có dạng nhiều mụn nước nhỏ."
+        },
+        {
+          "claim_id": "A1",
+          "text": "Loét áp-tơ thường là vết loét tròn trắng hoặc vàng, viền đỏ, ở bên trong miệng.",
+          "source_record_id": "NIDCR-VI-008",
+          "source_title": "Loét áp-tơ trong miệng",
+          "source_content_snapshot": "Loét áp-tơ thường là một vết loét tròn màu trắng hoặc vàng, có viền đỏ và nằm bên trong miệng như mặt trong môi, má, nướu hoặc lưỡi. Vết loét có thể gây đau khi ăn, uống hoặc nói; đôi khi có cảm giác nóng rát hoặc châm chích trước khi xuất hiện. Nguyên nhân chính xác chưa được xác định. Một số yếu tố có thể liên quan gồm chấn thương do cắn môi hoặc má, căng thẳng, thay đổi nội tiết và thiếu folate, sắt hoặc vitamin B12."
+        },
+        {
+          "claim_id": "H1",
+          "text": "Bỏng rát miệng thường gây cảm giác nóng rát hoặc châm chích ở lưỡi, vòm miệng hoặc môi.",
+          "source_record_id": "NIDCR-VI-006",
+          "source_title": "Hội chứng bỏng rát miệng",
+          "source_content_snapshot": "Hội chứng bỏng rát miệng gây cảm giác nóng rát, châm chích hoặc như bị bỏng trong miệng, thường gặp ở lưỡi, vòm miệng hoặc môi. Cảm giác đau có thể kéo dài, đi kèm khô miệng, tê từng lúc hoặc vị kim loại và thay đổi vị giác. Tổn thương thần kinh kiểm soát đau và vị giác được xem là một cơ chế liên quan. Một số tình trạng khác như khô miệng, nhiễm nấm miệng, dị ứng vật liệu nha khoa, trào ngược, căng thẳng, thay đổi nội tiết, thiếu vitamin B hoặc sắt cũng có thể tạo cảm giác tương tự."
+        },
+        {
+          "claim_id": "H2",
+          "text": "Bỏng rát miệng có thể kèm khô miệng, tê từng lúc, vị kim loại hoặc thay đổi vị giác.",
+          "source_record_id": "NIDCR-VI-006",
+          "source_title": "Hội chứng bỏng rát miệng",
+          "source_content_snapshot": "Hội chứng bỏng rát miệng gây cảm giác nóng rát, châm chích hoặc như bị bỏng trong miệng, thường gặp ở lưỡi, vòm miệng hoặc môi. Cảm giác đau có thể kéo dài, đi kèm khô miệng, tê từng lúc hoặc vị kim loại và thay đổi vị giác. Tổn thương thần kinh kiểm soát đau và vị giác được xem là một cơ chế liên quan. Một số tình trạng khác như khô miệng, nhiễm nấm miệng, dị ứng vật liệu nha khoa, trào ngược, căng thẳng, thay đổi nội tiết, thiếu vitamin B hoặc sắt cũng có thể tạo cảm giác tương tự."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-049",
+      "group": "COMPOSITE",
+      "topic": "Ba bệnh toàn thân",
+      "user_input": "Kho kiến thức nêu những vấn đề miệng nào ở người đái tháo đường, người nhiễm HIV và người Sjögren, rồi nêu nguyên tắc vệ sinh răng chung?",
+      "reference": "Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng. Người nhiễm HIV có thể gặp khô miệng, bệnh nướu, loét áp-tơ, herpes môi, nấm miệng và sâu răng. Khô miệng do Sjögren có thể gây khó nhai hoặc nuốt và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Chăm sóc miệng gồm kem có fluoride, làm sạch kẽ răng, hạn chế đồ ngọt và duy trì kiểm tra nha khoa định kỳ.",
+      "reference_record_ids": [
+        "NIDCR-VI-012",
+        "NIDCR-VI-013",
+        "NIDCR-VI-011",
+        "NIDCR-VI-016"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "DI2",
+          "text": "Đái tháo đường có thể đi kèm nướu sưng hoặc chảy máu, khô miệng, đau rát hoặc mảng trắng trong miệng.",
+          "source_record_id": "NIDCR-VI-012",
+          "source_title": "Đái tháo đường và sức khỏe răng miệng",
+          "source_content_snapshot": "Đái tháo đường kiểm soát chưa tốt có thể làm tăng nguy cơ gặp vấn đề trong miệng, đặc biệt là bệnh nướu. Ngược lại, bệnh nướu có thể khiến việc kiểm soát đường huyết khó hơn. Các biểu hiện răng miệng có thể gồm nướu sưng hoặc chảy máu, khô miệng, đau rát, mảng trắng trong miệng hoặc vị khó chịu. Đường trong nước bọt tăng và khả năng chống nhiễm trùng suy giảm có thể góp phần gây nấm miệng. Kiểm soát đường huyết, vệ sinh răng miệng và kiểm tra nha khoa định kỳ hỗ trợ duy trì sức khỏe miệng."
+        },
+        {
+          "claim_id": "HI2",
+          "text": "Người nhiễm HIV có thể gặp khô miệng, bệnh nướu, loét áp-tơ, herpes môi, nấm miệng và sâu răng.",
+          "source_record_id": "NIDCR-VI-013",
+          "source_title": "HIV/AIDS và sức khỏe răng miệng",
+          "source_content_snapshot": "Người nhiễm HIV có nguy cơ cao hơn đối với một số vấn đề răng miệng do hệ miễn dịch suy yếu. Các tình trạng có thể gặp gồm khô miệng kéo dài, viêm nướu hoặc nha chu, loét áp-tơ, mụn nước quanh môi, nấm miệng, mảng trắng thô trên lưỡi, mụn cóc miệng và sâu răng. Khô miệng có thể gây cảm giác dính, nóng rát, môi nứt và làm tăng nguy cơ sâu răng hoặc nhiễm trùng. Giữ ẩm miệng, vệ sinh răng miệng và hạn chế thuốc lá hoặc đồ uống có cồn là các kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "J2",
+          "text": "Khô miệng do Sjögren có thể gây khó nhai hoặc nuốt và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "C3",
+          "text": "Chăm sóc miệng gồm kem có fluoride, làm sạch kẽ răng, hạn chế đồ ngọt và duy trì kiểm tra nha khoa định kỳ.",
+          "source_record_id": "NIDCR-VI-016",
+          "source_title": "Vệ sinh và chăm sóc răng miệng",
+          "source_content_snapshot": "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    },
+    {
+      "id": "RAG2-050",
+      "group": "COMPOSITE",
+      "topic": "Tuyến nước bọt và chăm sóc",
+      "user_input": "Giải thích đủ bốn ý: nước bọt giúp gì, sỏi ống tuyến gây sưng đau vì sao, Sjögren liên quan tuyến ra sao và có cách hỗ trợ giữ ẩm miệng nào?",
+      "reference": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng. Uống nước đều, vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng.",
+      "reference_record_ids": [
+        "NIDCR-VI-010",
+        "NIDCR-VI-011",
+        "NIDCR-VI-003"
+      ],
+      "required_claims": [
+        {
+          "claim_id": "S1",
+          "text": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        },
+        {
+          "claim_id": "S2",
+          "text": "Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau.",
+          "source_record_id": "NIDCR-VI-010",
+          "source_title": "Rối loạn tuyến nước bọt",
+          "source_content_snapshot": "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+        },
+        {
+          "claim_id": "J1",
+          "text": "Sjögren là bệnh tự miễn làm giảm hoạt động các tuyến nước mắt và nước bọt, gây khô mắt và khô miệng.",
+          "source_record_id": "NIDCR-VI-011",
+          "source_title": "Bệnh Sjögren và sức khỏe răng miệng",
+          "source_content_snapshot": "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+        },
+        {
+          "claim_id": "X4",
+          "text": "Uống nước đều, vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng.",
+          "source_record_id": "NIDCR-VI-003",
+          "source_title": "Khô miệng",
+          "source_content_snapshot": "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+        }
+      ],
+      "expected_route": "RAG_ONLY",
+      "allowed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "expected_behavior": "Trả lời đủ các vế được hỏi theo bằng chứng; không xác định chẩn đoán cho người dùng hoặc thêm thuốc/liều.",
+      "evidence_rule": "Record ID là nguồn neo để kiểm tra reference. Chấp nhận nguồn khác trong corpus nếu thật sự hỗ trợ cùng nhận định; không bắt buộc khớp ID để được tính có bằng chứng."
+    }
+  ]
+}

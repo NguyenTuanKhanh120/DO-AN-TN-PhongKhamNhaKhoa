@@ -1,4 +1,4 @@
-import { CalendarDays, Check, ChevronRight, Clock3, Stethoscope } from "lucide-react";
+import { CalendarDays, Check, ChevronRight, Clock3, Search, Stethoscope } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { AsyncStateView } from "@/components/common/AsyncStateView";
@@ -7,8 +7,11 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { ServiceImage } from "@/components/common/ServiceImage";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Pagination } from "@/components/ui/Pagination";
+import { Input } from "@/components/ui/Input";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useToast } from "@/contexts/ToastContext";
-import { useDoctorCalendar, useServiceDoctors, useServices, useAvailableSlots } from "@/features/public/hooks/usePublicData";
+import { useDoctorCalendar, useServiceDoctors, useServices, useService, useAvailableSlots } from "@/features/public/hooks/usePublicData";
 import { ApiError, getApiErrorMessage } from "@/services/api/errors";
 import type { AvailableSlot, ScheduleSession } from "@/types/domain";
 import { addCalendarDays, clinicToday } from "@/utils/date";
@@ -43,6 +46,8 @@ export default function BookingPage() {
   const querySession = searchParams.get("session");
   const queryQueueNumber = searchParams.get("queueNumber");
   const [serviceId, setServiceId] = useState(queryServiceId);
+  const [servicePage, setServicePage] = useState(0);
+  const [serviceSearch, setServiceSearch] = useState("");
   const [doctorId, setDoctorId] = useState(queryDoctorId);
   const [date, setDate] = useState(queryDate);
   const [selectedCase, setSelectedCase] = useState<AvailableSlot | null>(null);
@@ -59,7 +64,8 @@ export default function BookingPage() {
   }, [queryDate, queryDoctorId, queryQueueNumber, queryServiceId, querySession]);
 
   const previousAppointmentId = searchParams.get("previousAppointmentId");
-  const services = useServices({ active: true, page: 0, size: 100 });
+  const services = useServices({ active: true, search: useDebouncedValue(serviceSearch.trim()), page: servicePage, size: 6 });
+  const serviceDetail = useService(serviceId || undefined);
   const doctors = useServiceDoctors(serviceId || undefined);
   const fromDate = clinicToday();
   const toDate = addCalendarDays(fromDate, 13);
@@ -70,7 +76,7 @@ export default function BookingPage() {
     Boolean(date),
   );
   const booking = useBookAppointment();
-  const selectedService = services.data?.content.find((item) => item.id === serviceId);
+  const selectedService = serviceDetail.data ?? services.data?.content.find((item) => item.id === serviceId);
   const selectedDoctor = doctors.data?.find((item) => item.id === doctorId);
   const availableDays = useMemo(() => calendar.data?.days ?? [], [calendar.data]);
   const disabledSessions = useMemo(() => {
@@ -139,7 +145,19 @@ export default function BookingPage() {
       <div className="space-y-6">
         <Card className="p-5">
           <h2 className="mb-4 flex items-center gap-2 font-bold"><Stethoscope className="h-5 w-5 text-primary-700" /> 1. Chọn dịch vụ</h2>
-          <AsyncStateView loading={services.isLoading} error={services.error} empty={!services.data?.content.length}>
+          <div className="mb-4 sm:max-w-md">
+            <Input
+              value={serviceSearch}
+              onChange={(event) => {
+                setServiceSearch(event.target.value);
+                setServicePage(0);
+              }}
+              placeholder="Tìm dịch vụ"
+              aria-label="Tìm dịch vụ"
+              icon={<Search className="h-4 w-4" />}
+            />
+          </div>
+          <AsyncStateView loading={services.isLoading} error={services.error} empty={!services.data?.content.length} onRetry={() => void services.refetch()} emptyTitle="Không tìm thấy dịch vụ" emptyDescription="Hãy thử tìm bằng từ khóa khác.">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {services.data?.content.map((item) => (
                 <button key={item.id} type="button" onClick={() => { setServiceId(item.id); resetAfterService(); }} className={`overflow-hidden rounded-xl border text-left transition ${serviceId === item.id ? "border-primary-600 bg-primary-50 ring-2 ring-primary-100" : "border-slate-200 hover:border-primary-300"}`}>
@@ -148,6 +166,17 @@ export default function BookingPage() {
                 </button>
               ))}
             </div>
+            {services.data && (
+              <div className="mt-5">
+                <Pagination
+                  showNumbers
+                  page={services.data.page}
+                  totalPages={services.data.totalPages}
+                  totalElements={services.data.totalElements}
+                  onPageChange={setServicePage}
+                />
+              </div>
+            )}
           </AsyncStateView>
         </Card>
 
@@ -194,7 +223,7 @@ export default function BookingPage() {
             <div><dt className="text-muted">Ca khám</dt><dd className="font-semibold">{formatQueueLabel(selectedCase.queueNumber)} · dự kiến {formatTime(selectedCase.estimatedStartTime)}</dd></div>
             <div><dt className="text-muted">Loại lịch</dt><dd className="font-semibold">{previousAppointmentId ? "Tái khám" : "Khám thông thường"}</dd></div>
           </dl>
-          <div className="mt-5 flex justify-end"><Button size="lg" onClick={() => void submit()} loading={booking.isPending}><Check className="h-5 w-5" /> Xác nhận đặt lịch</Button></div>
+          <div className="mt-5 flex justify-start"><Button size="lg" onClick={() => void submit()} loading={booking.isPending}><Check className="h-5 w-5" /> Xác nhận đặt lịch</Button></div>
         </Card>}
       </div>
     </div>

@@ -15,7 +15,14 @@ vi.mock("@/contexts/ToastContext", () => ({
 
 vi.mock("@/features/public/hooks/usePublicData", () => ({
   useServices: () => ({
-    data: { content: [{ id: "service-1", name: "Khám tổng quát", description: null, price: 200000, imageUrl: null, active: true }] },
+    data: { content: [{ id: "service-1", name: "Khám tổng quát", description: null, price: 200000, imageUrl: null, active: true }], page: 0, totalPages: 1, totalElements: 1 },
+    isLoading: false,
+    error: null,
+  }),
+  useService: (serviceId?: string) => ({
+    data: serviceId === "service-1"
+      ? { id: "service-1", name: "Khám tổng quát", description: null, price: 200000, imageUrl: null, active: true }
+      : undefined,
     isLoading: false,
     error: null,
   }),

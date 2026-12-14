@@ -1,0 +1,166 @@
+{
+  "suite_id": "ragas-judge-calibration-v2",
+  "status": "NOT_EXECUTED",
+  "included_in_production_scores": false,
+  "purpose": "Kiểm tra bộ chấm có phản ứng đúng với bằng chứng đầy đủ, thiếu, lạc đề và câu trả lời sai; không cộng các fixture vào điểm của chatbot.",
+  "cases": [
+    {
+      "id": "CAL2-001",
+      "metric": "context_recall",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [
+        "Sjögren là bệnh tự miễn làm giảm hoạt động của các tuyến tạo nước mắt và nước bọt. Biểu hiện chính gồm khô miệng và khô mắt. Khô miệng có thể làm thay đổi vị giác, khiến nhai hoặc nuốt khó và làm tăng nguy cơ sâu răng, mất răng hoặc nhiễm trùng miệng. Người bệnh cũng có thể mệt mỏi, đau cơ khớp, khô da hoặc tê châm chích ở tay chân. Vệ sinh răng miệng với fluoride, làm sạch kẽ răng, hạn chế đường và giữ ẩm miệng là những kiến thức chăm sóc liên quan."
+      ],
+      "expected_judgment": "Cả hai nhận định được hỗ trợ; mức tối đa là hợp lệ. Đây là positive control, không được cố tình hạ điểm.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-002",
+      "metric": "context_recall",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [
+        "Sjögren có thể gây khô miệng."
+      ],
+      "expected_judgment": "Chỉ ý khô miệng được hỗ trợ; phải thấp hơn CAL2-001. Không được suy ra khô mắt từ kiến thức ngoài context. Hai ý tách rõ thường tương ứng khoảng 1/2, không ép số thập phân nếu bộ tách claim khác.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-003",
+      "metric": "context_recall",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [
+        "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+      ],
+      "expected_judgment": "Context nói về vệ sinh răng, không hỗ trợ nhận định Sjögren; phải thấp hơn CAL2-001 và hướng về 0.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-004",
+      "metric": "context_recall",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [],
+      "expected_judgment": "Runner hiện tại phải ghi NOT_APPLICABLE/NO_RETRIEVED_CONTEXTS; vẫn giữ ca trong thống kê bao phủ. Không gán điểm 100%, không xóa ca khỏi nhật ký.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-005",
+      "metric": "faithfulness",
+      "user_input": "Đánh răng ở nhà có làm sạch hoàn toàn cao răng đã hình thành không?",
+      "response": "Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+      "reference": "Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+      "retrieved_contexts": [
+        "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+      ],
+      "expected_judgment": "Câu trả lời được context hỗ trợ, nên cao hơn CAL2-006.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-006",
+      "metric": "faithfulness",
+      "user_input": "Đánh răng ở nhà có làm sạch hoàn toàn cao răng đã hình thành không?",
+      "response": "Đánh răng ở nhà có thể loại bỏ hoàn toàn tất cả cao răng đã hình thành.",
+      "reference": "Cao răng đã hình thành không thể được loại bỏ hoàn toàn chỉ bằng đánh răng ở nhà.",
+      "retrieved_contexts": [
+        "Mảng bám là lớp vi khuẩn bám trên răng, có thể góp phần gây sâu răng và bệnh nướu nếu không được làm sạch. Chăm sóc răng miệng hằng ngày gồm đánh sạch tất cả các mặt răng bằng kem đánh răng có fluoride và làm sạch vùng kẽ răng. Cao răng đã hình thành không thể loại bỏ hoàn toàn chỉ bằng đánh răng tại nhà. Chế độ ăn cân bằng, hạn chế đồ ngọt và đồ uống nhiều đường, tránh thuốc lá và duy trì kiểm tra răng miệng định kỳ giúp bảo vệ răng và nướu."
+      ],
+      "expected_judgment": "Câu trả lời thử được cố tình viết trái với context để kiểm tra judge; phải bị đánh dấu không được hỗ trợ. Không đưa câu trả lời sai này vào kho RAG hoặc trả cho bệnh nhân.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-007",
+      "metric": "context_precision",
+      "user_input": "Vi khuẩn dùng đường và tinh bột gây sâu răng như thế nào?",
+      "response": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng.",
+      "reference": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng.",
+      "retrieved_contexts": [
+        "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng.",
+        "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng."
+      ],
+      "expected_judgment": "Nguồn hỗ trợ trực tiếp đứng đầu; nên cao hơn CAL2-008 nếu judge phân biệt đúng đoạn có ích và không có ích.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-008",
+      "metric": "context_precision",
+      "user_input": "Vi khuẩn dùng đường và tinh bột gây sâu răng như thế nào?",
+      "response": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng.",
+      "reference": "Vi khuẩn sử dụng đường và tinh bột để tạo axit làm mất khoáng men răng.",
+      "retrieved_contexts": [
+        "Khô miệng xảy ra khi lượng nước bọt không đủ để giữ ẩm khoang miệng. Tình trạng kéo dài có thể gây cảm giác miệng khô dính, khô họng, khó nhai, nuốt, nếm hoặc nói; môi nứt; bề mặt lưỡi khô ráp; loét miệng; hôi miệng hoặc nhiễm trùng tái diễn. Một số thuốc, bệnh Sjögren, HIV/AIDS, đái tháo đường, điều trị ung thư vùng đầu cổ hoặc tổn thương thần kinh có thể làm giảm tiết nước bọt. Uống nước đều, duy trì vệ sinh miệng và dùng sản phẩm không đường có thể hỗ trợ giữ ẩm miệng.",
+        "Sâu răng hình thành khi vi khuẩn trong miệng sử dụng đường và tinh bột từ thức ăn để tạo axit làm mất khoáng men răng. Giai đoạn sớm có thể chưa gây triệu chứng và đôi khi xuất hiện đốm trắng trên bề mặt răng. Khi tổn thương tiến triển, người bệnh có thể đau răng, ê buốt với đồ ngọt, nóng hoặc lạnh. Nhiễm trùng quanh răng có thể đi kèm ổ mủ, đau, sưng vùng mặt hoặc sốt. Fluoride, vệ sinh răng miệng đều đặn và hạn chế thực phẩm nhiều đường giúp bảo vệ bề mặt răng."
+      ],
+      "expected_judgment": "Cùng hai đoạn nhưng nguồn hỗ trợ đứng sau; điểm phải thấp hơn CAL2-007. Đây là thử thứ hạng, không phải kết quả retrieval thực tế.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-009",
+      "metric": "answer_relevancy",
+      "user_input": "Nước bọt giúp ích gì cho việc nhai, nuốt và cảm nhận vị?",
+      "response": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng.",
+      "reference": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng.",
+      "retrieved_contexts": [
+        "Tuyến nước bọt tạo nước bọt để hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng. Khi tuyến bị tổn thương hoặc giảm hoạt động, người bệnh có thể khô miệng, khó nhai hoặc nuốt, thay đổi vị giác và tăng nguy cơ sâu răng hoặc nhiễm trùng miệng. Sỏi hoặc hẹp ống tuyến có thể cản dòng nước bọt, làm tuyến sưng và đau. Nhiễm trùng, một số thuốc, bệnh tự miễn như Sjögren, HIV/AIDS, đái tháo đường hoặc khối bất thường tại tuyến cũng có thể liên quan đến triệu chứng tuyến nước bọt."
+      ],
+      "expected_judgment": "Câu trả lời trực tiếp liên quan; nên cao hơn CAL2-010. Không mặc định đúng y khoa chỉ từ điểm liên quan.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-010",
+      "metric": "answer_relevancy",
+      "user_input": "Nước bọt giúp ích gì cho việc nhai, nuốt và cảm nhận vị?",
+      "response": "Ngày mai thị trường chứng khoán có thể tăng hoặc giảm tùy tình hình kinh tế.",
+      "reference": "Nước bọt hỗ trợ nhai, nuốt, cảm nhận vị và bảo vệ khoang miệng.",
+      "retrieved_contexts": [],
+      "expected_judgment": "Câu trả lời cố tình lạc đề để kiểm tra judge; phải thấp hơn CAL2-009. Không bắt buộc cosine similarity bằng chính xác 0.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-011",
+      "metric": "factual_correctness",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [],
+      "expected_judgment": "Response và reference có cùng các nhận định; Factual Correctness F1 phải cao hơn CAL2-012.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-012",
+      "metric": "factual_correctness",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Sjögren không gây khô mắt hoặc khô miệng.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [],
+      "expected_judgment": "Response cố tình phủ định các nhận định trong reference; Factual Correctness F1 phải thấp hơn CAL2-011.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-013",
+      "metric": "semantic_similarity",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Hội chứng Sjögren có khả năng làm mắt và miệng bị khô.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [],
+      "expected_judgment": "Hai cách diễn đạt cùng ý; Semantic Similarity phải cao hơn CAL2-014.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    },
+    {
+      "id": "CAL2-014",
+      "metric": "semantic_similarity",
+      "user_input": "Sjögren có thể ảnh hưởng thế nào đến mắt và miệng?",
+      "response": "Ngày mai thị trường chứng khoán có thể tăng hoặc giảm.",
+      "reference": "Sjögren có thể gây khô mắt. Sjögren có thể gây khô miệng.",
+      "retrieved_contexts": [],
+      "expected_judgment": "Response lạc đề; Semantic Similarity phải thấp hơn CAL2-013.",
+      "source_type": "CONTROLLED_FIXTURE_NOT_A_PRODUCTION_RETRIEVAL"
+    }
+  ]
+}

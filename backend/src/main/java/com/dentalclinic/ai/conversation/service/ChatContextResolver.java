@@ -75,6 +75,7 @@ public class ChatContextResolver {
             List<ChatIntent> intents = understanding.intents();
             boolean catalog = intents.contains(ChatIntent.SERVICE_CATALOG);
             boolean clinical = intents.contains(ChatIntent.SYMPTOM_CONSULTATION)
+                    || intents.contains(ChatIntent.DENTAL_KNOWLEDGE)
                     || intents.contains(ChatIntent.DOCTOR_RECOMMENDATION)
                     || intents.contains(ChatIntent.SERVICE_RECOMMENDATION);
             boolean availability = intents.contains(ChatIntent.AVAILABLE_SLOTS)
@@ -187,7 +188,8 @@ public class ChatContextResolver {
                         missing.add(ClarificationField.DATE);
                     }
                 }
-                case SERVICE_CATALOG, CLINIC_INFORMATION, APPOINTMENT_GUIDANCE, OUT_OF_SCOPE -> {
+                case DENTAL_KNOWLEDGE, SERVICE_CATALOG, DOCTOR_CATALOG,
+                     CLINIC_INFORMATION, APPOINTMENT_GUIDANCE, OUT_OF_SCOPE -> {
                 }
             }
         }

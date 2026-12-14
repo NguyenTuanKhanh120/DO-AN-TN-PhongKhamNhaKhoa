@@ -23,6 +23,23 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class FallbackConversationUnderstandingServiceTest {
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "Mảng bám chuyển thành cao răng thế nào?",
+            "So sánh herpes môi và loét áp-tơ theo hình dạng và vị trí.",
+            "Sjögren có thể ảnh hưởng nước bọt ra sao?",
+            "Nước bọt hỗ trợ ăn uống và cảm nhận vị thế nào?"
+    })
+    void shouldRouteGeneralKnowledgeWithoutInventingPersonalSymptoms(String message) {
+        var understanding = service.analyze(message, ChatSemanticContext.empty());
+        var resolution = new com.dentalclinic.ai.conversation.service.ChatContextResolver()
+                .resolve(ChatSemanticContext.empty(), understanding);
+        var plan = new com.dentalclinic.ai.orchestration.service.ChatQueryPlanner().plan(resolution);
+        assertThat(understanding.intents()).containsExactly(ChatIntent.DENTAL_KNOWLEDGE);
+        assertThat(understanding.entities().symptoms()).isEmpty();
+        assertThat(resolution.needsClarification()).isFalse();
+        assertThat(plan.requiresRag()).isTrue();
+    }
 
     private static final ZoneId CLINIC_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final Clock CLOCK = Clock.fixed(
@@ -33,6 +50,15 @@ class FallbackConversationUnderstandingServiceTest {
             new FallbackConversationUnderstandingService(
                     new VietnameseRelativeDateResolver(new ClinicTimeProvider(CLOCK))
             );
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Phòng khám có những bác sĩ nào?", "Cho tôi danh sách bác sĩ", "Đội ngũ bác sĩ"})
+    void shouldUseDoctorCatalogEvenWhenGeminiIsUnavailable(String message) {
+        var result = service.analyze(message, ChatSemanticContext.empty());
+
+        assertThat(result.intents()).containsExactly(ChatIntent.DOCTOR_CATALOG);
+        assertThat(result.followUpType()).isEqualTo(ChatFollowUpType.NONE);
+    }
 
     @Test
     void shouldPreserveTemporalFollowUpWithoutInventingEntities() {

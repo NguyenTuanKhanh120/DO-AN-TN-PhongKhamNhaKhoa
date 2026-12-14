@@ -30,6 +30,10 @@ public class FallbackConversationUnderstandingService {
             "\\b(?:bac si nao|bac si phu hop|goi y bac si|nen gap bac si|"
                     + "nen kham bac si)\\b"
     );
+    private static final Pattern DOCTOR_CATALOG_PATTERN = Pattern.compile(
+            "\\b(?:co (?:nhung )?bac si nao|nhung bac si|cac bac si|danh sach bac si|"
+                    + "doi ngu bac si|bac si cua (?:phong kham|nha khoa))\\b"
+    );
     private static final Pattern SERVICE_RECOMMENDATION_PATTERN = Pattern.compile(
             "\\b(?:dich vu nao phu hop|goi y dich vu|nen lam dich vu|"
                     + "can lam dich vu)\\b"
@@ -133,6 +137,10 @@ public class FallbackConversationUnderstandingService {
         ChatSessionPreference session = sessionPreference(normalized);
 
         List<String> symptoms = detectSymptoms(normalized);
+        boolean dentalKnowledgeQuestion = DentalKnowledgeQuestionClassifier.matches(normalized);
+        boolean doctorCatalogQuestion = symptoms.isEmpty()
+                && !AVAILABILITY_PATTERN.matcher(normalized).find()
+                && DOCTOR_CATALOG_PATTERN.matcher(normalized).find();
         LinkedHashSet<ChatIntent> intents = new LinkedHashSet<>();
         if (AVAILABILITY_PATTERN.matcher(normalized).find()) {
             intents.add(ChatIntent.AVAILABLE_SLOTS);
@@ -140,10 +148,14 @@ public class FallbackConversationUnderstandingService {
         if (SERVICE_CATALOG_PATTERN.matcher(normalized).find()) {
             intents.add(ChatIntent.SERVICE_CATALOG);
         }
-        if (!symptoms.isEmpty()) {
+        if (dentalKnowledgeQuestion) {
+            intents.add(ChatIntent.DENTAL_KNOWLEDGE);
+        } else if (!symptoms.isEmpty()) {
             intents.add(ChatIntent.SYMPTOM_CONSULTATION);
         }
-        if (DOCTOR_RECOMMENDATION_PATTERN.matcher(normalized).find()) {
+        if (doctorCatalogQuestion) {
+            intents.add(ChatIntent.DOCTOR_CATALOG);
+        } else if (DOCTOR_RECOMMENDATION_PATTERN.matcher(normalized).find()) {
             intents.add(ChatIntent.DOCTOR_RECOMMENDATION);
         }
         if (SERVICE_RECOMMENDATION_PATTERN.matcher(normalized).find()) {
@@ -165,7 +177,7 @@ public class FallbackConversationUnderstandingService {
 
         return understanding(
                 List.copyOf(intents),
-                symptoms,
+                dentalKnowledgeQuestion ? List.of() : symptoms,
                 dateRange.orElse(null),
                 session,
                 ChatFollowUpType.NONE
