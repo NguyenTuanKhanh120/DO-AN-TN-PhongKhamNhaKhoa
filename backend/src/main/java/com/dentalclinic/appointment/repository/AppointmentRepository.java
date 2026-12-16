@@ -25,6 +25,11 @@ import java.util.UUID;
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID>,
         JpaSpecificationExecutor<Appointment> {
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    List<Appointment> findAllByDoctorService_Doctor_IdAndAppointmentDateAndSessionInAndStatusIn(
+            UUID doctorId, LocalDate appointmentDate, Collection<ScheduleSession> sessions,
+            Collection<AppointmentStatus> statuses);
+
     @Override
     @EntityGraph(attributePaths = {
             "patient",

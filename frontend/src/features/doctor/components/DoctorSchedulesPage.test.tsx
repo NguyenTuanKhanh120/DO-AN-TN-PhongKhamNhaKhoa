@@ -183,6 +183,7 @@ describe("DoctorSchedulesPage", () => {
 
     await user.click(screen.getByRole("button", { name: "Xem lịch khám Thứ Hai ngày 09/11/2026" }));
 
+    expect(screen.getByRole("dialog", { name: "Lịch khám Thứ Hai - 09/11/2026" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Lịch khám Thứ Hai - 09/11/2026" })).toBeInTheDocument();
     const morning = screen.getByTestId("appointment-session-morning");
     const afternoon = screen.getByTestId("appointment-session-afternoon");
@@ -211,6 +212,10 @@ describe("DoctorSchedulesPage", () => {
     expect(tuesday).toHaveClass("ring-4", "ring-primary-200", "bg-white");
     expect(screen.getByText("Chưa có lịch khám trong ngày này.")).toBeInTheDocument();
     expect(within(screen.getByTestId("selected-day-detail")).getAllByText("Trống")).toHaveLength(4);
+
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Đóng" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(tuesday).toHaveAttribute("aria-pressed", "false");
   });
 
   it("xóa ngày đã chọn khi chuyển tuần trước hoặc tuần sau", async () => {
@@ -219,12 +224,14 @@ describe("DoctorSchedulesPage", () => {
 
     await user.click(screen.getByRole("button", { name: "Xem lịch khám Thứ Hai ngày 09/11/2026" }));
     expect(screen.getByTestId("selected-day-detail")).toBeInTheDocument();
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Đóng" }));
     await user.click(screen.getByRole("button", { name: "Tuần sau" }));
     expect(screen.queryByTestId("selected-day-detail")).not.toBeInTheDocument();
     expect(screen.getByText("Tuần 16/11/2026 – 21/11/2026")).toBeInTheDocument();
     expect(doctorMocks.useWeeklyAppointments).toHaveBeenLastCalledWith("2026-11-16", "2026-11-21");
 
     await user.click(screen.getByRole("button", { name: "Xem lịch khám Thứ Hai ngày 16/11/2026" }));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Đóng" }));
     await user.click(screen.getByRole("button", { name: "Tuần trước" }));
     expect(screen.queryByTestId("selected-day-detail")).not.toBeInTheDocument();
     expect(screen.getByText("Tuần 09/11/2026 – 14/11/2026")).toBeInTheDocument();

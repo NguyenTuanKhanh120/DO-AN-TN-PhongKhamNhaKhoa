@@ -71,6 +71,9 @@ class AppointmentQueryServiceTest {
     @Mock
     private DoctorRepository doctorRepository;
 
+    @Mock
+    private com.dentalclinic.schedule.service.DoctorAbsenceService absenceService;
+
     private AppointmentQueryService appointmentQueryService;
 
     @BeforeEach
@@ -84,7 +87,8 @@ class AppointmentQueryServiceTest {
                 patientRepository,
                 doctorRepository,
                 timeProvider,
-                new SchedulingPolicy(timeProvider)
+                new SchedulingPolicy(timeProvider),
+                absenceService
         );
     }
 
@@ -128,6 +132,29 @@ class AppointmentQueryServiceTest {
         assertThat(response.estimatedStartTime()).isEqualTo(java.time.LocalTime.of(9, 30));
         assertThat(response.estimatedStartAt().toString())
                 .isEqualTo("2026-10-12T09:30+07:00");
+    }
+
+
+    @Test
+    void shouldShowAbsenceWarningOnlyForMatchingUnexaminedAppointmentAndKeepItsStatus() {
+        Appointment appointment = appointment();
+        UUID doctorId = appointment.getDoctorService().getDoctor().getId();
+        LocalDate date = appointment.getAppointmentDate();
+        when(appointmentRepository.findAll(org.mockito.ArgumentMatchers.<Specification<Appointment>>any(), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(appointment)));
+        when(absenceService.find(doctorId, date, date)).thenReturn(List.of(
+                new com.dentalclinic.schedule.dto.DoctorAbsenceResponse(UUID.randomUUID(), doctorId, date,
+                        ScheduleSession.MORNING, "có việc đột xuất", UUID.randomUUID(), FIXED_NOW)));
+        AppointmentResponse booked = appointmentQueryService.getAdminAppointments(null,null,null,null,null,null,null,0,20).content().getFirst();
+        assertThat(booked.absenceWarning())
+                .contains("có việc đột xuất", "Phòng khám xin lỗi bạn vì sự bất tiện này")
+                .doesNotContain("Vui lòng liên hệ");
+        assertThat(booked.status()).isEqualTo(AppointmentStatus.BOOKED);
+        appointment.setSession(ScheduleSession.AFTERNOON);
+        assertThat(appointmentQueryService.getAdminAppointments(null,null,null,null,null,null,null,0,20).content().getFirst().absenceWarning()).isNull();
+        appointment.setSession(ScheduleSession.MORNING);
+        appointment.setStatus(AppointmentStatus.COMPLETED);
+        assertThat(appointmentQueryService.getAdminAppointments(null,null,null,null,null,null,null,0,20).content().getFirst().absenceWarning()).isNull();
     }
 
     @Test

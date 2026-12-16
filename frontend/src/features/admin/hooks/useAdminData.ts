@@ -91,3 +91,11 @@ export function useConfirmAdminPayment(id: string) {
   const client = useQueryClient();
   return useMutation({ mutationFn: (method: "CASH" | "BANK_TRANSFER") => service.confirmPayment(id, method), onSuccess: async (data) => { client.setQueryData(adminKeys.payment(id), data); await client.invalidateQueries({ queryKey: ["admin", "payments"] }); } });
 }
+
+export const usePreviewDoctorAbsence = () => useMutation({ mutationFn: service.previewDoctorAbsence });
+export function useAnnounceDoctorAbsence() {
+  const client = useQueryClient();
+  return useMutation({ mutationFn: service.announceDoctorAbsence, onSuccess: async () => {
+    await Promise.all(["admin", "public", "patient", "staff", "doctor"].map((key) => client.invalidateQueries({ queryKey: [key] })));
+  } });
+}

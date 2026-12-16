@@ -55,6 +55,11 @@ public class DoctorScheduleService {
         return findSchedulesByDoctor(doctorId);
     }
 
+    @Transactional
+    public String lockDoctorForAbsence(UUID doctorId) {
+        return findDoctorForUpdate(doctorId).getUser().getFullName();
+    }
+
     @Transactional(readOnly = true)
     public List<DoctorScheduleResponse> getMySchedules(UUID authenticatedUserId) {
         Doctor doctor = findDoctorByUserId(authenticatedUserId);

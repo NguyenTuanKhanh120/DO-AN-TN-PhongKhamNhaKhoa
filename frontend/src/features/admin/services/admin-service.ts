@@ -71,3 +71,14 @@ export const confirmPayment = async (id: string, paymentMethod: PaymentMethod): 
 
 export const getDashboardSummary = async (): Promise<DashboardSummary> => unwrap((await apiClient.get<ApiResponse<DashboardSummary>>("/api/admin/dashboard/summary")).data);
 export const getRevenue = async (params: { fromDate?: string; toDate?: string; month?: string }): Promise<RevenueSummary> => unwrap((await apiClient.get<ApiResponse<RevenueSummary>>("/api/admin/dashboard/revenue", { params: compactParams(params) })).data);
+
+export interface DoctorAbsencePayload { doctorId: string; absenceDate: string; sessions: ScheduleSession[]; reason: string }
+export interface DoctorAbsencePreview extends DoctorAbsencePayload {
+  doctorName: string;
+  content: string;
+  appointments: { id: string; patientName: string; session: ScheduleSession; queueNumber: number; hasAccount: boolean }[];
+  recipientCount: number;
+  notificationCount: number;
+}
+export const previewDoctorAbsence = async (payload: DoctorAbsencePayload): Promise<DoctorAbsencePreview> => unwrap((await apiClient.post<ApiResponse<DoctorAbsencePreview>>("/api/admin/doctor-absences/preview", payload)).data);
+export const announceDoctorAbsence = async (payload: DoctorAbsencePayload): Promise<DoctorAbsencePreview> => unwrap((await apiClient.post<ApiResponse<DoctorAbsencePreview>>("/api/admin/doctor-absences", payload)).data);

@@ -10,6 +10,7 @@ const DoctorsPage = lazy(() => import("@/features/public/components/DoctorsPage"
 const DoctorDetailPage = lazy(() => import("@/features/public/components/DoctorDetailPage"));
 const ServicesPage = lazy(() => import("@/features/public/components/ServicesPage"));
 const ServiceDetailPage = lazy(() => import("@/features/public/components/ServiceDetailPage"));
+const NotificationsPage = lazy(() => import("@/features/patient/components/NotificationsPage"));
 const PatientDashboardPage = lazy(() => import("@/features/patient/components/PatientDashboardPage"));
 const PatientProfilePage = lazy(() => import("@/features/patient/components/PatientProfilePage"));
 const BookingPage = lazy(() => import("@/features/patient/components/BookingPage"));
@@ -55,6 +56,7 @@ export function AppRoutes() {
       <Route path="/services/:id" element={<ServiceDetailPage />} />
     </Route>
     <Route element={<ProtectedRoute roles={["PATIENT"]}><DashboardLayout /></ProtectedRoute>}>
+      <Route path="/patient/notifications" element={<NotificationsPage />} />
       <Route path="/patient/dashboard" element={<PatientDashboardPage />} />
       <Route path="/patient/services" element={<ServicesPage />} />
       <Route path="/patient/services/:id" element={<ServiceDetailPage />} />

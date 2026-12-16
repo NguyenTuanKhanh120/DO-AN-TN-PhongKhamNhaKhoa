@@ -19,6 +19,8 @@ import com.dentalclinic.patient.entity.Patient;
 import com.dentalclinic.patient.repository.PatientRepository;
 import com.dentalclinic.schedule.entity.ScheduleSession;
 import com.dentalclinic.schedule.service.SchedulingPolicy;
+import com.dentalclinic.schedule.service.DoctorAbsenceService;
+import com.dentalclinic.schedule.dto.DoctorAbsenceResponse;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
@@ -37,6 +39,7 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class AppointmentQueryService {
@@ -63,6 +66,7 @@ public class AppointmentQueryService {
     private final DoctorRepository doctorRepository;
     private final ClinicTimeProvider clinicTimeProvider;
     private final SchedulingPolicy schedulingPolicy;
+    private final DoctorAbsenceService absenceService;
 
     public AppointmentQueryService(
             AppointmentRepository appointmentRepository,
@@ -70,7 +74,8 @@ public class AppointmentQueryService {
             PatientRepository patientRepository,
             DoctorRepository doctorRepository,
             ClinicTimeProvider clinicTimeProvider,
-            SchedulingPolicy schedulingPolicy
+            SchedulingPolicy schedulingPolicy,
+            DoctorAbsenceService absenceService
     ) {
         this.appointmentRepository = appointmentRepository;
         this.appointmentHistoryRepository = appointmentHistoryRepository;
@@ -78,6 +83,7 @@ public class AppointmentQueryService {
         this.doctorRepository = doctorRepository;
         this.clinicTimeProvider = clinicTimeProvider;
         this.schedulingPolicy = schedulingPolicy;
+        this.absenceService = absenceService;
     }
 
     @Transactional(readOnly = true)
@@ -118,7 +124,8 @@ public class AppointmentQueryService {
         Appointment appointment = appointmentRepository
                 .findDetailedByIdAndPatientId(appointmentId, patient.getId())
                 .orElseThrow(() -> new NotFoundException("Không tìm thấy lịch hẹn"));
-        return toResponse(appointment, cancellationInfo(List.of(appointment)).get(appointment.getId()));
+        return toResponse(appointment, cancellationInfo(List.of(appointment)).get(appointment.getId()),
+                absenceWarnings(List.of(appointment)).get(appointment.getId()));
     }
 
     @Transactional(readOnly = true)
@@ -280,8 +287,9 @@ public class AppointmentQueryService {
         PageRequest pageRequest = PageRequest.of(page, size, sort);
         Page<Appointment> appointmentPage = appointmentRepository.findAll(specification, pageRequest);
         Map<UUID, CancellationInfo> cancellationInfo = cancellationInfo(appointmentPage.getContent());
+        Map<UUID, String> warnings = absenceWarnings(appointmentPage.getContent());
         Page<AppointmentResponse> appointments = appointmentPage.map(appointment ->
-                toResponse(appointment, cancellationInfo.get(appointment.getId()))
+                toResponse(appointment, cancellationInfo.get(appointment.getId()), warnings.get(appointment.getId()))
         );
         return PageResponse.from(appointments);
     }
@@ -384,7 +392,8 @@ public class AppointmentQueryService {
 
     private AppointmentResponse toResponse(
             Appointment appointment,
-            CancellationInfo cancellationInfo
+            CancellationInfo cancellationInfo,
+            String absenceWarning
     ) {
         Patient patient = appointment.getPatient();
         DoctorService doctorService = appointment.getDoctorService();
@@ -421,9 +430,33 @@ public class AppointmentQueryService {
                 cancellationInfo == null ? null : cancellationInfo.source(),
                 cancellationInfo == null ? null : cancellationInfo.cancelledAt(),
                 appointment.getCreatedAt(),
-                appointment.getUpdatedAt()
+                appointment.getUpdatedAt(),
+                absenceWarning
         );
     }
+
+    private Map<UUID, String> absenceWarnings(List<Appointment> appointments) {
+        Map<UUID, String> warnings = new HashMap<>();
+        Map<UUID, List<Appointment>> byDoctor = appointments.stream()
+                .filter(a -> a.getStatus() == AppointmentStatus.BOOKED || a.getStatus() == AppointmentStatus.CHECKED_IN)
+                .collect(Collectors.groupingBy(a -> a.getDoctorService().getDoctor().getId()));
+        byDoctor.forEach((doctorId, items) -> {
+            LocalDate from = items.stream().map(Appointment::getAppointmentDate).min(LocalDate::compareTo).orElseThrow();
+            LocalDate to = items.stream().map(Appointment::getAppointmentDate).max(LocalDate::compareTo).orElseThrow();
+            Map<AbsenceKey, String> reasons = absenceService.find(doctorId, from, to).stream()
+                    .collect(Collectors.toMap(a -> new AbsenceKey(a.absenceDate(), a.session()), DoctorAbsenceResponse::reason));
+            for (Appointment appointment : items) {
+                String reason = reasons.get(new AbsenceKey(appointment.getAppointmentDate(), appointment.getSession()));
+                if (reason != null) {
+                    warnings.put(appointment.getId(), DoctorAbsenceService.warning(
+                            appointment.getDoctorService().getDoctor().getUser().getFullName(), reason));
+                }
+            }
+        });
+        return warnings;
+    }
+
+    private record AbsenceKey(LocalDate date, ScheduleSession session) {}
 
     private Map<UUID, CancellationInfo> cancellationInfo(List<Appointment> appointments) {
         List<UUID> cancelledIds = appointments.stream()

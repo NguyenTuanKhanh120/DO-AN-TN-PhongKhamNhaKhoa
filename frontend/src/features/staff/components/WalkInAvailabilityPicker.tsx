@@ -10,6 +10,7 @@ export interface WalkInCaseSelection {
 }
 
 const statusLabels = {
+  ABSENT: "Bác sĩ vắng",
   AVAILABLE: "Còn ca",
   FULL: "Hết ca",
   NOT_WORKING: "Không làm việc",
@@ -45,7 +46,9 @@ export function WalkInAvailabilityPicker({
               const active = selected?.session === session.session && selected.queueNumber === appointmentCase.queueNumber;
               const stateLabel = appointmentCase.available
                 ? "Còn trống"
-                : session.status === "UNAVAILABLE"
+                : session.status === "ABSENT"
+                  ? "Bác sĩ vắng — không nhận đăng ký"
+                  : session.status === "UNAVAILABLE"
                   ? "Buổi đã kết thúc"
                   : session.status === "NOT_WORKING"
                     ? "Không có lịch làm việc"

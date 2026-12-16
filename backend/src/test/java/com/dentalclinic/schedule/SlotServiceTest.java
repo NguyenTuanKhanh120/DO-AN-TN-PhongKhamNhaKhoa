@@ -74,6 +74,9 @@ class SlotServiceTest {
     @Mock
     private AppointmentRepository appointmentRepository;
 
+    @Mock
+    private com.dentalclinic.schedule.service.DoctorAbsenceService absenceService;
+
     private SlotService slotService;
 
     @BeforeEach
@@ -90,7 +93,8 @@ class SlotServiceTest {
                 doctorScheduleRepository,
                 appointmentRepository,
                 timeProvider,
-                new SchedulingPolicy(timeProvider)
+                new SchedulingPolicy(timeProvider),
+                absenceService
         );
     }
 
@@ -774,6 +778,45 @@ class SlotServiceTest {
                 MONDAY
         )).isInstanceOf(NotFoundException.class)
                 .hasMessage("Không tìm thấy dịch vụ nha khoa");
+    }
+
+
+    @Test
+    void shouldHideAbsentMorningAndRejectBookingAndReschedulingIntoIt() {
+        Doctor doctor = doctor();
+        DentalService dentalService = dentalService(true);
+        stubValidDoctorAndService(doctor, dentalService);
+        when(doctorScheduleRepository.findAllByDoctor_IdAndDayOfWeekOrderByStartTimeAsc(doctor.getId(), (short) 1))
+                .thenReturn(List.of(schedule(doctor, ScheduleSession.MORNING, "08:00", "11:00"),
+                        schedule(doctor, ScheduleSession.AFTERNOON, "14:00", "17:00")));
+        when(absenceService.find(doctor.getId(), NEXT_MONDAY, NEXT_MONDAY)).thenReturn(List.of(
+                new com.dentalclinic.schedule.dto.DoctorAbsenceResponse(UUID.randomUUID(), doctor.getId(),
+                        NEXT_MONDAY, ScheduleSession.MORNING, "Có việc đột xuất", UUID.randomUUID(), NOW)));
+        assertThat(slotService.getAvailableSlots(doctor.getId(), dentalService.getId(), NEXT_MONDAY))
+                .hasSize(2).allMatch(slot -> slot.session() == ScheduleSession.AFTERNOON);
+        assertThatThrownBy(() -> slotService.requireAvailableCase(doctor.getId(), dentalService.getId(), NEXT_MONDAY, ScheduleSession.MORNING, 1))
+                .isInstanceOf(ConflictException.class).hasMessageContaining("Bác sĩ vắng");
+        assertThatThrownBy(() -> slotService.requireAvailableRescheduleCase(doctor.getId(), dentalService.getId(), NEXT_MONDAY, ScheduleSession.MORNING, 1, UUID.randomUUID()))
+                .isInstanceOf(ConflictException.class).hasMessageContaining("Bác sĩ vắng");
+    }
+
+    @Test
+    void shouldDisableAbsentWalkInSessionAndRejectDirectWalkInRequest() {
+        Doctor doctor = doctor();
+        DentalService dentalService = dentalService(true);
+        stubValidDoctorAndService(doctor, dentalService);
+        when(doctorScheduleRepository.findAllByDoctor_IdAndDayOfWeekOrderByStartTimeAsc(doctor.getId(), (short) 1))
+                .thenReturn(List.of(schedule(doctor, ScheduleSession.MORNING, "08:00", "11:00"),
+                        schedule(doctor, ScheduleSession.AFTERNOON, "14:00", "17:00")));
+        when(absenceService.find(doctor.getId(), MONDAY, MONDAY)).thenReturn(List.of(
+                new com.dentalclinic.schedule.dto.DoctorAbsenceResponse(UUID.randomUUID(), doctor.getId(),
+                        MONDAY, ScheduleSession.MORNING, "Có việc đột xuất", UUID.randomUUID(), NOW)));
+        WalkInAvailabilityResponse availability = slotService.getWalkInAvailability(doctor.getId(), dentalService.getId());
+        assertThat(availability.sessions().getFirst().status()).isEqualTo(CalendarAvailabilityStatus.ABSENT);
+        assertThat(availability.sessions().getFirst().availableCaseCount()).isZero();
+        assertThat(availability.sessions().get(1).availableCaseCount()).isEqualTo(2);
+        assertThatThrownBy(() -> slotService.requireAvailableWalkInCase(doctor.getId(), dentalService.getId(), MONDAY, ScheduleSession.MORNING, 1))
+                .isInstanceOf(ConflictException.class).hasMessageContaining("Bác sĩ vắng");
     }
 
     private DoctorService stubValidDoctorAndService(Doctor doctor, DentalService dentalService) {

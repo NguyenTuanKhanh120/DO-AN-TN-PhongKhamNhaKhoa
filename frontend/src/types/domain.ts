@@ -13,7 +13,7 @@ export type PaymentStatus = "DRAFT" | "UNPAID" | "PAID";
 export type PaymentMethod = "CASH" | "BANK_TRANSFER";
 export type ScheduleSession = "MORNING" | "AFTERNOON";
 export type BookingSource = "ONLINE" | "WALK_IN";
-export type CalendarAvailabilityStatus = "AVAILABLE" | "FULL" | "NOT_WORKING" | "UNAVAILABLE";
+export type CalendarAvailabilityStatus = "AVAILABLE" | "FULL" | "NOT_WORKING" | "UNAVAILABLE" | "ABSENT";
 export type AuthSessionStatus = "ACTIVE" | "LOCKED" | "REVOKED";
 export type AppointmentAction =
   | "BOOK"
@@ -148,6 +148,7 @@ export interface Appointment {
   checkedInAt: string | null;
   actualStartAt: string | null;
   actualEndAt: string | null;
+  absenceWarning?: string | null;
   cancellationReason: string | null;
   cancellationSource: string | null;
   cancelledAt: string | null;

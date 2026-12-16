@@ -1,3 +1,4 @@
+import { NotificationBell } from "@/features/patient/components/NotificationBell";
 import {
   CalendarDays,
   CircleDollarSign,
@@ -101,7 +102,7 @@ export function DashboardLayout() {
     <div className="min-h-screen bg-slate-50">
       {open && <div className="fixed inset-0 z-50"><button className="absolute inset-0 bg-slate-950/50" onClick={() => setOpen(false)} aria-label="Đóng menu" tabIndex={-1} /><aside id="dashboard-menu" role="dialog" aria-modal="true" aria-label="Menu điều hướng" className="relative h-full w-80 max-w-[90vw] bg-gradient-to-b from-primary-800 to-cyanbrand shadow-2xl">{sidebar}<button ref={closeButton} className="absolute right-3 top-3 rounded-lg p-2 text-white/80" onClick={() => setOpen(false)} aria-label="Đóng menu"><X /></button></aside></div>}
       <div>
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8"><button ref={menuButton} className="rounded-lg p-2 hover:bg-slate-100" onClick={() => setOpen(true)} aria-label="Mở menu" aria-expanded={open} aria-controls="dashboard-menu"><Menu /></button><div className="ml-auto text-right"><p className="text-sm font-semibold text-ink">{user.fullName}</p><p className="text-xs text-muted">{roleLabels[user.role]}</p></div></header>
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8"><button ref={menuButton} className="rounded-lg p-2 hover:bg-slate-100" onClick={() => setOpen(true)} aria-label="Mở menu" aria-expanded={open} aria-controls="dashboard-menu"><Menu /></button>{user.role === "PATIENT" && <NotificationBell />}<div className={user.role === "PATIENT" ? "text-right" : "ml-auto text-right"}><p className="text-sm font-semibold text-ink">{user.fullName}</p><p className="text-xs text-muted">{roleLabels[user.role]}</p></div></header>
         <main className="p-4 sm:p-6 lg:p-8"><Outlet /></main>
       </div>
     </div>

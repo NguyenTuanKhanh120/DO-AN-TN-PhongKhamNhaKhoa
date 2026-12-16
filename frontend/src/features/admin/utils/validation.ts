@@ -44,3 +44,11 @@ export type DoctorCreateFormValues = z.infer<typeof doctorCreateSchema>;
 export type DoctorUpdateFormValues = z.infer<typeof doctorUpdateSchema>;
 export type ServiceFormValues = z.infer<typeof serviceSchema>;
 export type ScheduleFormValues = z.infer<typeof scheduleSchema>;
+
+export const doctorAbsenceSchema = z.object({
+  doctorId: z.string().uuid("Vui lòng chọn bác sĩ"),
+  absenceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Vui lòng chọn ngày vắng"),
+  period: z.enum(["MORNING", "AFTERNOON", "ALL_DAY"]),
+  reason: z.string().trim().min(1, "Vui lòng nhập lý do vắng").max(1000, "Lý do không được vượt quá 1000 ký tự"),
+});
+export type DoctorAbsenceFormValues = z.infer<typeof doctorAbsenceSchema>;

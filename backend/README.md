@@ -5,7 +5,7 @@ Spring Boot backend for the dental clinic management system, including the patie
 ## Implemented
 
 - Java 21, Spring Boot 3.5, Maven and PostgreSQL 18.
-- Flyway V1–V22 migrations for the 16-table active schema.
+- Flyway V1–V24 migrations for the 18-table active schema.
 - JPA entities and repositories for the first nine business tables.
 - Common API response, pagination and exception handling.
 - Patient registration and login with BCrypt, 15-minute JWT access tokens and rotating Refresh Tokens.
@@ -28,10 +28,12 @@ Spring Boot backend for the dental clinic management system, including the patie
 - Public weekly doctor-schedule lookup.
 - Admin-owned weekly doctor-schedule CRUD for Monday-Saturday with exact sessions `MORNING 08:00-11:00` and `AFTERNOON 14:00-17:00`; doctors have read-only access to their own schedules.
 - Weekly schedule updates/deletes take the same Doctor lock as booking and reject changes that would invalidate future active appointments.
-- Doctor availability is derived only from weekly schedules, active doctor/service mappings, current time and existing appointments.
+- Doctor availability is derived from weekly schedules, date-specific doctor absences, active doctor/service mappings, current time and existing appointments.
+- Admins preview and announce doctor absences for a morning, afternoon or full day. The transaction locks the doctor, blocks new bookings and rescheduling into absent sessions, and creates notifications for affected patient accounts while preserving existing appointments.
+- Patients have account-owned notifications, unread counts, a five-second reminder near the bell and absence warnings on existing appointments.
 - Booking, rescheduling and patient follow-up creation share a pessimistic Doctor lock and recheck weekly schedule availability before writing.
 - Public and WALK_IN availability reserve doctor cases for `BOOKED`, `CHECKED_IN`, `IN_PROGRESS` and `COMPLETED` appointments. `CANCELLED` and `NO_SHOW` release the case. The legacy `/available-slots` route name is retained, but each item represents a queue case rather than a fixed-duration slot.
-- Public rolling 30-day doctor calendar calculated with one schedule query and one occupied-queue query for the requested range.
+- Public rolling 30-day doctor calendar uses batched schedule, occupied-queue and doctor-absence queries for the requested range.
 - Online booking, patient follow-up booking, rescheduling targets and single-date availability use the same rolling window as the calendar: clinic today through today + 29 days, inclusive, in `Asia/Ho_Chi_Minh`. Direct API requests for yesterday or today + 30 days and later return `400 INVALID_REQUEST`. Existing appointments are retained; a legacy appointment outside the window can still be moved to an eligible date inside it. Same-day `05:00` cutoffs and today's WALK_IN rules continue to apply.
 - Two cases per working session: morning estimates at `08:00` and `09:30`, afternoon estimates at `14:00` and `15:30`. Estimated starts are not guaranteed examination intervals.
 - Patient online booking, self-cancellation and self-rescheduling use a single `05:00` clinic-time cutoff for the appointment date.
@@ -148,7 +150,7 @@ FROM pg_available_extensions
 WHERE name IN ('vector', 'uuid-ossp');
 ```
 
-Flyway applies [V1__init_schema.sql](./src/main/resources/db/migration/V1__init_schema.sql) through [V18__enforce_appointment_queue_contract.sql](./src/main/resources/db/migration/V18__enforce_appointment_queue_contract.sql). V6 backfills doctors with no weekly schedule. V7 removes the obsolete doctor-day-off table only when it is empty. V8 similarly removes `medical_record_drafts` only when it is empty. V9 and V10 normalize/repair legacy schedule times. V11 adds `dental_services.image_url`. V12 enforces one chatbot session per user. V13 and V14 add knowledge-source synchronization state. V15 expands Appointment with `appointment_date`, `session` and `queue_number`, safely backfills compatible legacy rows and adds partial unique indexes for the doctor queue and patient session. V16 standardizes all weekly schedules to Monday-Saturday `08:00-11:00` and `14:00-17:00`. V17 allows interrupted knowledge embedding synchronization to resume safely. V18 refuses to run while any Appointment has an incomplete queue model, then makes all three queue columns mandatory and removes the legacy active-slot index based on `scheduled_start_at`. The `scheduled_start_at` column remains the compatibility timestamp containing the estimated start. Hibernate only validates the schema through `ddl-auto=validate`.
+Flyway applies [V1__init_schema.sql](./src/main/resources/db/migration/V1__init_schema.sql) through [V24__shorten_doctor_absence_notifications.sql](./src/main/resources/db/migration/V24__shorten_doctor_absence_notifications.sql). V6 backfills doctors with no weekly schedule. V7 removes the obsolete doctor-day-off table only when it is empty. V8 similarly removes `medical_record_drafts` only when it is empty. V9 and V10 normalize/repair legacy schedule times. V11 adds `dental_services.image_url`. V12 enforces one chatbot session per user. V13 and V14 add knowledge-source synchronization state. V15 expands Appointment with `appointment_date`, `session` and `queue_number`, safely backfills compatible legacy rows and adds partial unique indexes for the doctor queue and patient session. V16 standardizes all weekly schedules to Monday-Saturday `08:00-11:00` and `14:00-17:00`. V17 allows interrupted knowledge embedding synchronization to resume safely. V18 refuses to run while any Appointment has an incomplete queue model, then makes all three queue columns mandatory and removes the legacy active-slot index based on `scheduled_start_at`. The `scheduled_start_at` column remains the compatibility timestamp containing the estimated start. V23 adds date/session-specific doctor absences and persistent patient notifications. V24 removes the obsolete contact instruction from previously stored absence notifications. Hibernate only validates the schema through `ddl-auto=validate`.
 
 ## Run
 

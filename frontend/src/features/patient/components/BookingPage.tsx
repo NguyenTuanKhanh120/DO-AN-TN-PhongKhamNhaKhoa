@@ -208,6 +208,7 @@ export default function BookingPage() {
 
         {date && <Card className="p-5">
           <h2 className="mb-4 flex items-center gap-2 font-bold"><Clock3 className="h-5 w-5 text-primary-700" /> 4. Chọn buổi và ca khám</h2>
+          {calendar.data?.days.find((day) => day.date === date)?.sessions?.filter((session) => session.status === "ABSENT").map((session) => <p key={session.session} className="mb-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{session.session === "MORNING" ? "Buổi sáng" : "Buổi chiều"}: bác sĩ vắng, không nhận đăng ký. Vui lòng chọn buổi hoặc ngày khác.</p>)}
           <AsyncStateView loading={slots.isLoading} error={slots.error} empty={!slots.data?.length} emptyTitle="Ngày này không còn ca khám hợp lệ">
             <AvailableCasePicker slots={slots.data ?? []} selected={selectedCase} onSelect={setSelectedCase} disabledSessions={disabledSessions} />
           </AsyncStateView>

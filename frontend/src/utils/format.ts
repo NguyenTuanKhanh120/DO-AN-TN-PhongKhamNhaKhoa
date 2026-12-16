@@ -106,6 +106,7 @@ export const formatAppointmentSchedule = (value: {
 };
 
 export const calendarStatusLabels: Record<CalendarAvailabilityStatus, string> = {
+  ABSENT: "Bác sĩ vắng — không nhận đăng ký",
   AVAILABLE: "Còn lịch",
   FULL: "Đã kín lịch",
   NOT_WORKING: "Không làm việc",

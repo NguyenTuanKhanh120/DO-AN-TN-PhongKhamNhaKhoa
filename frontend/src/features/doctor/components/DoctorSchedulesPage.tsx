@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Modal } from "@/components/ui/Modal";
 import type { DoctorSchedule, ScheduleSession } from "@/types/domain";
 import { cn } from "@/utils/cn";
 import { addCalendarDays, clinicToday } from "@/utils/date";
@@ -105,7 +105,14 @@ export default function DoctorSchedulesPage() {
           })}
         </div>
 
-        {selectedDay && <SelectedDayAppointments day={selectedDay} />}
+        {selectedDay && <Modal
+          open
+          onClose={() => setSelectedDate(null)}
+          title={`Lịch khám ${weekDayLabels[selectedDay.dayOfWeek]} - ${formatNumericDate(selectedDay.date)}`}
+          className="max-w-3xl"
+        >
+          <SelectedDayAppointments day={selectedDay} />
+        </Modal>}
       </AsyncStateView>
     </div>
   );
@@ -133,15 +140,10 @@ function DaySessionSummary({ session, schedule }: { session: ScheduleSession; sc
 
 function SelectedDayAppointments({ day }: { day: DoctorWeekDay }) {
   return (
-    <Card data-testid="selected-day-detail" className="mt-8 p-5 sm:p-6">
-      <div className="border-b border-slate-200 pb-4">
-        <h2 className="text-lg font-bold text-ink">
-          Lịch khám {weekDayLabels[day.dayOfWeek]} - {formatNumericDate(day.date)}
-        </h2>
-        {day.appointments.length === 0 && (
-          <p className="mt-2 text-sm text-muted">Chưa có lịch khám trong ngày này.</p>
-        )}
-      </div>
+    <div data-testid="selected-day-detail">
+      {day.appointments.length === 0 && (
+        <p className="text-sm text-muted">Chưa có lịch khám trong ngày này.</p>
+      )}
 
       <div className="mt-5 space-y-6">
         {SESSION_ORDER.map((session) => {
@@ -187,6 +189,6 @@ function SelectedDayAppointments({ day }: { day: DoctorWeekDay }) {
           );
         })}
       </div>
-    </Card>
+    </div>
   );
 }

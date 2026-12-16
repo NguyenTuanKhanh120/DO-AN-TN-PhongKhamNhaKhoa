@@ -15,6 +15,7 @@ import com.dentalclinic.doctor.entity.DoctorStatus;
 import com.dentalclinic.doctor.repository.DoctorRepository;
 import com.dentalclinic.doctor.repository.DoctorServiceRepository;
 import com.dentalclinic.schedule.dto.AvailableSlotResponse;
+import com.dentalclinic.schedule.dto.DoctorAbsenceResponse;
 import com.dentalclinic.schedule.dto.CalendarAvailabilityStatus;
 import com.dentalclinic.schedule.dto.CalendarSlotResponse;
 import com.dentalclinic.schedule.dto.DoctorCalendarDayResponse;
@@ -48,6 +49,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.IntStream;
+import java.util.stream.Collectors;
 
 @Service
 public class SlotService {
@@ -70,6 +72,7 @@ public class SlotService {
     private final AppointmentRepository appointmentRepository;
     private final ClinicTimeProvider clinicTimeProvider;
     private final SchedulingPolicy schedulingPolicy;
+    private final DoctorAbsenceService absenceService;
 
     public SlotService(
             DoctorRepository doctorRepository,
@@ -78,7 +81,8 @@ public class SlotService {
             DoctorScheduleRepository doctorScheduleRepository,
             AppointmentRepository appointmentRepository,
             ClinicTimeProvider clinicTimeProvider,
-            SchedulingPolicy schedulingPolicy
+            SchedulingPolicy schedulingPolicy,
+            DoctorAbsenceService absenceService
     ) {
         this.doctorRepository = doctorRepository;
         this.dentalServiceRepository = dentalServiceRepository;
@@ -87,6 +91,7 @@ public class SlotService {
         this.appointmentRepository = appointmentRepository;
         this.clinicTimeProvider = clinicTimeProvider;
         this.schedulingPolicy = schedulingPolicy;
+        this.absenceService = absenceService;
     }
 
     @Transactional(readOnly = true)
@@ -103,6 +108,7 @@ public class SlotService {
             return List.of();
         }
 
+        Set<ScheduleSession> absentSessions = absentSessions(doctorId, date);
         ZoneId clinicZone = clinicTimeProvider.zoneId();
         Map<QueueKey, Set<Integer>> occupiedQueues = loadOccupiedQueues(
                 doctorId,
@@ -110,6 +116,7 @@ public class SlotService {
                 date
         );
         return generateCaseCandidates(context.schedules(), date, clinicZone).stream()
+                .filter(candidate -> !absentSessions.contains(candidate.schedule().getSession()))
                 .filter(candidate -> !isOccupied(candidate, date, occupiedQueues))
                 .map(candidate -> toResponse(date, candidate))
                 .toList();
@@ -132,6 +139,7 @@ public class SlotService {
                 ? Map.of()
                 : loadOccupiedQueues(doctorId, today, today);
         Instant now = clinicTimeProvider.now();
+        Set<ScheduleSession> absentSessions = absentSessions(doctorId, today);
 
         List<WalkInSessionAvailabilityResponse> sessions = CALENDAR_SESSIONS.stream()
                 .map(session -> walkInSession(
@@ -139,6 +147,7 @@ public class SlotService {
                         session,
                         schedulesBySession.get(session),
                         occupiedQueues,
+                        absentSessions.contains(session),
                         now
                 ))
                 .toList();
@@ -193,12 +202,15 @@ public class SlotService {
         );
 
         Map<Integer, Map<ScheduleSession, DoctorSchedule>> schedulesByDay = groupSchedules(schedules);
+        Set<QueueKey> absences = absenceService.find(doctorId, range.fromDate(), range.toDate()).stream()
+                .map(a -> new QueueKey(a.absenceDate(), a.session())).collect(Collectors.toSet());
         List<DoctorCalendarDayResponse> days = range.fromDate().datesUntil(
                         range.toDate().plusDays(1)
                 )
                 .map(date -> calendarDay(
                         date,
                         schedulesByDay,
+                        absences,
                         occupiedQueues,
                         clinicZone
                 ))
@@ -270,6 +282,9 @@ public class SlotService {
         }
 
         SlotContext context = loadSlotContext(doctorId, serviceId, appointmentDate);
+        if (absentSessions(doctorId, appointmentDate).contains(session)) {
+            throw new ConflictException("Bác sĩ vắng trong ngày/buổi này. Vui lòng chọn lịch khác");
+        }
         schedulingPolicy.estimatedStartAt(appointmentDate, session, queueNumber);
         boolean scheduled = context.schedules().stream()
                 .anyMatch(schedule -> schedule.getSession() == session);
@@ -315,6 +330,9 @@ public class SlotService {
             ConflictException occupiedConflict
     ) {
         SlotContext context = loadSlotContext(doctorId, serviceId, appointmentDate);
+        if (absentSessions(doctorId, appointmentDate).contains(session)) {
+            throw new ConflictException("Bác sĩ vắng trong ngày/buổi này. Vui lòng chọn lịch khác");
+        }
         schedulingPolicy.estimatedStartAt(appointmentDate, session, queueNumber);
         boolean scheduled = context.schedules().stream()
                 .anyMatch(schedule -> schedule.getSession() == session);
@@ -343,6 +361,12 @@ public class SlotService {
             throw occupiedConflict;
         }
         return context.doctorService();
+    }
+
+    private Set<ScheduleSession> absentSessions(UUID doctorId, LocalDate date) {
+        return absenceService.find(doctorId, date, date).stream()
+                .map(DoctorAbsenceResponse::session)
+                .collect(Collectors.toSet());
     }
 
     private SlotContext loadSlotContext(UUID doctorId, UUID serviceId, LocalDate date) {
@@ -427,6 +451,7 @@ public class SlotService {
     private DoctorCalendarDayResponse calendarDay(
             LocalDate date,
             Map<Integer, Map<ScheduleSession, DoctorSchedule>> schedulesByDay,
+            Set<QueueKey> absences,
             Map<QueueKey, Set<Integer>> occupiedQueues,
             ZoneId clinicZone
     ) {
@@ -435,7 +460,9 @@ public class SlotService {
                 ? Map.of()
                 : schedulesByDay.getOrDefault(dayOfWeek, Map.of());
         List<DoctorCalendarSessionResponse> sessions = CALENDAR_SESSIONS.stream()
-                .map(session -> calendarSession(
+                .map(session -> absences.contains(new QueueKey(date, session))
+                        ? emptyCalendarSession(session, CalendarAvailabilityStatus.ABSENT)
+                        : calendarSession(
                         date,
                         session,
                         schedules.get(session),
@@ -501,9 +528,10 @@ public class SlotService {
             ScheduleSession session,
             DoctorSchedule schedule,
             Map<QueueKey, Set<Integer>> occupiedQueues,
+            boolean absent,
             Instant now
     ) {
-        boolean working = schedule != null;
+        boolean working = schedule != null && !absent;
         boolean ended = !now.isBefore(clinicTimeProvider.toInstant(
                 date,
                 schedulingPolicy.sessionEnd(session)
@@ -528,7 +556,9 @@ public class SlotService {
                 .count();
 
         CalendarAvailabilityStatus status;
-        if (!working) {
+        if (absent) {
+            status = CalendarAvailabilityStatus.ABSENT;
+        } else if (!working) {
             status = CalendarAvailabilityStatus.NOT_WORKING;
         } else if (ended) {
             status = CalendarAvailabilityStatus.UNAVAILABLE;
@@ -584,6 +614,9 @@ public class SlotService {
                 .toList();
         if (workingSessions.isEmpty()) {
             return CalendarAvailabilityStatus.NOT_WORKING;
+        }
+        if (workingSessions.stream().allMatch(session -> session.status() == CalendarAvailabilityStatus.ABSENT)) {
+            return CalendarAvailabilityStatus.ABSENT;
         }
         if (hasStatus(sessions, CalendarAvailabilityStatus.UNAVAILABLE)) {
             return CalendarAvailabilityStatus.UNAVAILABLE;

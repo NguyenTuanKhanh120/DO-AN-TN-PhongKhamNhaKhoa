@@ -1,3 +1,4 @@
+import { AppointmentAbsenceWarning } from "@/components/common/AppointmentAbsenceWarning";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, CalendarClock, XCircle } from "lucide-react";
 import { useState } from "react";
@@ -74,6 +75,7 @@ export default function AppointmentDetailPage() {
         {query.data && <>
           <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><h1 className="page-heading">Chi tiết lịch khám</h1><StatusBadge status={query.data.status} /></div>
           <Card className="p-6">
+            <AppointmentAbsenceWarning message={query.data.absenceWarning} />
             <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <Detail label="Lịch dự kiến" value={formatAppointmentSchedule(query.data)} />
               <Detail label="Dịch vụ" value={query.data.serviceName} />

@@ -455,7 +455,8 @@ class PatientAppointmentControllerSecurityTest {
                 null,
                 null,
                 Instant.parse("2026-10-12T03:01:00Z"),
-                Instant.parse("2026-10-12T03:01:00Z")
+                Instant.parse("2026-10-12T03:01:00Z"),
+                null
         );
     }
 

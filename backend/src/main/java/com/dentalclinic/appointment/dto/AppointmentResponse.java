@@ -35,6 +35,7 @@ public record AppointmentResponse(
         String cancellationSource,
         Instant cancelledAt,
         Instant createdAt,
-        Instant updatedAt
+        Instant updatedAt,
+        String absenceWarning
 ) {
 }

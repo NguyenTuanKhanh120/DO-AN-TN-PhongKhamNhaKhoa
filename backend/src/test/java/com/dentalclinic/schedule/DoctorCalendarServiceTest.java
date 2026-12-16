@@ -90,7 +90,8 @@ class DoctorCalendarServiceTest {
                 doctorScheduleRepository,
                 appointmentRepository,
                 timeProvider,
-                new SchedulingPolicy(timeProvider)
+                new SchedulingPolicy(timeProvider),
+                org.mockito.Mockito.mock(com.dentalclinic.schedule.service.DoctorAbsenceService.class)
         );
     }
 
