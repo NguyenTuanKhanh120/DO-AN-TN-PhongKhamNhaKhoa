@@ -21,6 +21,14 @@ public final class AiProviderFailureClassifier {
         return classify(failure) == FailureType.QUOTA_EXCEEDED;
     }
 
+    public static String userFacingMessage(Throwable failure) {
+        return switch (classify(failure)) {
+            case QUOTA_EXCEEDED -> "Trợ lý AI đang vượt hạn mức sử dụng. Vui lòng thử lại sau.";
+            case TIMEOUT -> "Trợ lý AI phản hồi quá lâu. Vui lòng thử lại.";
+            default -> SYSTEM_ERROR_MESSAGE;
+        };
+    }
+
     public static FailureType classify(Throwable failure) {
         Throwable current = failure;
         while (current != null) {

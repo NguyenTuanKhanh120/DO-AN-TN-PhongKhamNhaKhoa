@@ -21,6 +21,14 @@ public enum DentalKnowledgeDatasetProfile {
             "vi",
             Pattern.compile("^VN-DENTAL-QA-[0-9]{6}$"),
             "VN-DENTAL-QA-NNNNNN"
+    ),
+    DENTAL_TOOTH_SYMPTOMS(
+            "dental_tooth_symptoms_vi.json",
+            "dental-tooth-symptoms-vi",
+            "vi",
+            "vi,en",
+            Pattern.compile("^RANG-VI-[0-9]{3}$"),
+            "RANG-VI-NNN"
     );
 
     private final String fileName;

@@ -2,6 +2,7 @@ package com.dentalclinic.chat.service;
 
 import com.dentalclinic.ai.conversation.mapper.ChatSemanticContextMapper;
 import com.dentalclinic.ai.conversation.model.ChatContextResolution;
+import com.dentalclinic.ai.conversation.model.ChatFollowUpType;
 import com.dentalclinic.ai.conversation.model.ChatIntent;
 import com.dentalclinic.ai.conversation.model.ChatSemanticContext;
 import com.dentalclinic.ai.conversation.model.ChatUnderstanding;
@@ -34,19 +35,21 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.io.InterruptedIOException;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.TimeoutException;
+import java.util.regex.Pattern;
 
 @Service
 public class ChatOrchestrator {
 
     private static final Logger log = LoggerFactory.getLogger(ChatOrchestrator.class);
     private static final int MAX_FALLBACK_KNOWLEDGE_CHARS = 1_500;
+    private static final Pattern GREETING = Pattern.compile("(?iu)(?:xin\\s+)?(?:chào|chao)(?:\\s+bạn)?[.!?…]*");
+    private static final String GREETING_ANSWER =
+            "Xin chào! Bạn muốn hỏi về triệu chứng răng miệng, dịch vụ hay lịch khám ạ?";
     private static final String OUT_OF_SCOPE_ANSWER =
             "Tôi chỉ hỗ trợ kiến thức nha khoa và việc tìm dịch vụ, bác sĩ hoặc lịch khám phù hợp.";
     private static final String INSUFFICIENT_KNOWLEDGE_ANSWER =
@@ -149,6 +152,17 @@ public class ChatOrchestrator {
         String stage = "CONTEXT";
         try (var ignored = ChatTelemetry.open(requestId)) {
             String message = request.message().trim();
+            if (isGreeting(message)) {
+                ChatSemanticContext context = ChatSemanticContext.empty();
+                ChatContextResolution resolution = new ChatContextResolution(
+                        context, false, List.of(), null, ChatFollowUpType.NONE
+                );
+                return new PreparedChatTurn(
+                        userId, persistenceService.startTurn(userId, message), resolution,
+                        ChatGroundingResult.empty(context), null, GREETING_ANSWER, null,
+                        requestId, requestStartedNanos
+                );
+            }
             long contextStartedNanos = System.nanoTime();
             ChatSemanticContext previousContext = readContext(
                     persistenceService.readContext(userId)
@@ -255,7 +269,9 @@ public class ChatOrchestrator {
                 prepared.userId(),
                 answer,
                 metadata,
-                contextMapper.toJson(grounding.context())
+                isGreeting(prepared.turn().userMessage().content())
+                        ? prepared.turn().contextData()
+                        : contextMapper.toJson(grounding.context())
         );
         return new SendChatMessageResponse(
                 prepared.turn().userMessage().id(),
@@ -269,6 +285,10 @@ public class ChatOrchestrator {
                 prepared.resolution().needsClarification(),
                 assistantMessage.createdAt()
         );
+    }
+
+    private boolean isGreeting(String message) {
+        return GREETING.matcher(message).matches();
     }
 
     private ChatSemanticContext readContext(JsonNode contextData) {
@@ -312,7 +332,9 @@ public class ChatOrchestrator {
     }
 
     private String resolveGenerationFailureFallback(ChatGroundingResult grounding) {
-        if (!grounding.context().lastIntents().contains(ChatIntent.SYMPTOM_CONSULTATION)) {
+        List<ChatIntent> intents = grounding.context().lastIntents();
+        if (!intents.contains(ChatIntent.SYMPTOM_CONSULTATION)
+                && !intents.contains(ChatIntent.DENTAL_KNOWLEDGE)) {
             return null;
         }
         String verifiedPrice = verifiedServicePriceAnswer(grounding);
@@ -320,7 +342,7 @@ public class ChatOrchestrator {
         if (verifiedPrice != null && verifiedKnowledge != null) {
             return verifiedPrice + "\n\n" + verifiedKnowledge;
         }
-        if (verifiedKnowledge != null) {
+        if (verifiedKnowledge != null || !intents.contains(ChatIntent.SYMPTOM_CONSULTATION)) {
             return verifiedKnowledge;
         }
         return verifiedPrice == null
@@ -389,38 +411,11 @@ public class ChatOrchestrator {
                     ChatTelemetry.elapsedMillis(generationStartedNanos),
                     AiProviderFailureClassifier.classify(exception)
             );
-            if (AiProviderFailureClassifier.isQuotaExceeded(exception)) {
-                throw new BusinessException(
-                        ErrorCode.AI_SERVICE_UNAVAILABLE,
-                        AiProviderFailureClassifier.SYSTEM_ERROR_MESSAGE
-                );
-            }
-            if (isTimeout(exception)) {
-                throw new BusinessException(
-                        ErrorCode.AI_SERVICE_UNAVAILABLE,
-                        AiProviderFailureClassifier.SYSTEM_ERROR_MESSAGE
-                );
-            }
             throw new BusinessException(
                     ErrorCode.AI_SERVICE_UNAVAILABLE,
-                    AiProviderFailureClassifier.SYSTEM_ERROR_MESSAGE
+                    AiProviderFailureClassifier.userFacingMessage(exception)
             );
         }
-    }
-
-    private boolean isTimeout(Throwable failure) {
-        Throwable current = failure;
-        while (current != null) {
-            if (current instanceof TimeoutException || current instanceof InterruptedIOException) {
-                return true;
-            }
-            Throwable cause = current.getCause();
-            if (cause == current) {
-                return false;
-            }
-            current = cause;
-        }
-        return false;
     }
 
     private List<ChatSourceResponse> mapSources(ChatGroundingResult grounding) {

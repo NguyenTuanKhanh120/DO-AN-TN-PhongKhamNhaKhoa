@@ -29,6 +29,8 @@ import com.dentalclinic.chat.service.ChatStreamingService;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.google.genai.errors.ClientException;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.http.codec.ServerSentEvent;
 import reactor.core.publisher.Flux;
 
@@ -176,20 +178,21 @@ class ChatStreamingServiceTest {
         assertThat(events.get(1).data())
                 .isInstanceOfSatisfying(ChatStreamErrorEvent.class, error -> {
                     assertThat(error.message())
-                            .isEqualTo("hệ thống lỗi vui lòng thử lại sau");
+                            .isEqualTo("Trợ lý AI đang vượt hạn mức sử dụng. Vui lòng thử lại sau.");
                     assertThat(error.partial()).isFalse();
                 });
         verify(orchestrator, never()).completeTurn(any(), any());
     }
 
-    @Test
-    void shouldReturnVerifiedPriceFallbackWhenMixedQuestionGenerationFails() {
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void shouldReturnVerifiedPriceFallbackWhenMixedQuestionGenerationFails(boolean emptyStream) {
         String fallback = "Dịch vụ Khám răng tổng quát hiện có giá 200.000 đ. "
                 + "Phần tư vấn triệu chứng: hệ thống lỗi vui lòng thử lại sau.";
         PreparedChatTurn prepared = generatedTurn(fallback);
         SendChatMessageResponse completed = completedResponse(prepared, fallback);
         when(orchestrator.prepareTurn(userId, request)).thenReturn(prepared);
-        when(gateway.stream("system", "user")).thenReturn(Flux.error(
+        when(gateway.stream("system", "user")).thenReturn(emptyStream ? Flux.empty() : Flux.error(
                 new IllegalStateException("provider failed")
         ));
         when(orchestrator.completeTurn(prepared, fallback)).thenReturn(completed);
@@ -263,7 +266,7 @@ class ChatStreamingServiceTest {
         assertThat(eventNames(events)).containsExactly("started", "error");
         assertThat(events.get(1).data())
                 .isInstanceOfSatisfying(ChatStreamErrorEvent.class, error -> {
-                    assertThat(error.message()).isEqualTo("hệ thống lỗi vui lòng thử lại sau");
+                    assertThat(error.message()).isEqualTo("Trợ lý AI phản hồi quá lâu. Vui lòng thử lại.");
                     assertThat(error.partial()).isFalse();
                 });
         verify(orchestrator, never()).completeTurn(any(), any());
@@ -291,7 +294,7 @@ class ChatStreamingServiceTest {
         assertThat(eventNames(events)).containsExactly("started", "error");
         assertThat(events.get(1).data())
                 .isInstanceOfSatisfying(ChatStreamErrorEvent.class, error -> {
-                    assertThat(error.message()).isEqualTo("hệ thống lỗi vui lòng thử lại sau");
+                    assertThat(error.message()).isEqualTo("Trợ lý AI phản hồi quá lâu. Vui lòng thử lại.");
                     assertThat(error.partial()).isFalse();
                 });
         verify(orchestrator, never()).completeTurn(any(), any());

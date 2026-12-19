@@ -10,7 +10,6 @@ import com.dentalclinic.ai.knowledge.constant.KnowledgeEmbeddingConstants;
 import com.google.genai.Client;
 import com.google.genai.types.HttpOptions;
 import com.google.genai.types.HttpRetryOptions;
-import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -20,6 +19,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.retry.support.RetryTemplate;
 import org.springframework.util.StringUtils;
 
+import java.net.URI;
 import java.time.Duration;
 
 @Configuration(proxyBeanMethods = false)
@@ -39,30 +39,35 @@ public class AiConfiguration {
                 .maxDelay(toSeconds(properties.retry().maxDelay()))
                 .build();
 
-        HttpOptions httpOptions = HttpOptions.builder()
+        HttpOptions.Builder httpOptionsBuilder = HttpOptions.builder()
                 .timeout(Math.toIntExact(properties.requestTimeout().toMillis()))
-                .retryOptions(retryOptions)
-                .build();
+                .retryOptions(retryOptions);
+        if (StringUtils.hasText(properties.baseUrl())) {
+            httpOptionsBuilder.baseUrl(properties.baseUrl().trim());
+        }
 
         return Client.builder()
                 .apiKey(properties.apiKey().trim())
-                .httpOptions(httpOptions)
+                .httpOptions(httpOptionsBuilder.build())
                 .build();
     }
 
     @Bean
     GoogleGenAiChatModel geminiChatModel(AiProperties properties, Client client) {
-        GoogleGenAiChatOptions chatOptions = GoogleGenAiChatOptions.builder()
+        var chatOptions = GoogleGenAiChatOptions.builder()
                 .model(properties.chatModel().trim())
                 .temperature(properties.temperature())
                 .maxOutputTokens(properties.maxOutputTokens())
-                .thinkingBudget(properties.thinkingBudget())
-                .includeThoughts(false)
-                .build();
+                .includeThoughts(false);
+        if (properties.thinkingLevel() == null) {
+            chatOptions.thinkingBudget(properties.thinkingBudget());
+        } else {
+            chatOptions.thinkingLevel(properties.thinkingLevel());
+        }
 
         return GoogleGenAiChatModel.builder()
                 .genAiClient(client)
-                .defaultOptions(chatOptions)
+                .defaultOptions(chatOptions.build())
                 // Retry is handled by the Google client above; avoid multiplying attempts.
                 .retryTemplate(RetryTemplate.builder().maxAttempts(1).noBackoff().build())
                 .build();
@@ -74,8 +79,8 @@ public class AiConfiguration {
     }
 
     @Bean
-    AiChatGateway aiChatGateway(ChatModel chatModel) {
-        return new SpringAiChatGateway(chatModel);
+    AiChatGateway aiChatGateway(AiStreamingChatGateway streamingChatGateway, AiProperties properties) {
+        return new SpringAiChatGateway(streamingChatGateway, properties.requestTimeout());
     }
 
     @Bean
@@ -86,6 +91,22 @@ public class AiConfiguration {
     private static void validate(AiProperties properties) {
         if (!StringUtils.hasText(properties.apiKey())) {
             throw new IllegalStateException("GEMINI_API_KEY is required when AI_ENABLED=true");
+        }
+        if (StringUtils.hasText(properties.baseUrl())) {
+            URI baseUrl;
+            try {
+                baseUrl = URI.create(properties.baseUrl().trim());
+            } catch (IllegalArgumentException exception) {
+                throw new IllegalStateException("GEMINI_BASE_URL must be an absolute HTTP or HTTPS URL");
+            }
+            if (!("https".equalsIgnoreCase(baseUrl.getScheme())
+                    || "http".equalsIgnoreCase(baseUrl.getScheme()))
+                    || baseUrl.getHost() == null
+                    || baseUrl.getRawUserInfo() != null
+                    || baseUrl.getRawQuery() != null
+                    || baseUrl.getRawFragment() != null) {
+                throw new IllegalStateException("GEMINI_BASE_URL must be an absolute HTTP or HTTPS URL");
+            }
         }
         if (!StringUtils.hasText(properties.chatModel())) {
             throw new IllegalStateException("GEMINI_CHAT_MODEL must not be blank");
@@ -104,8 +125,8 @@ public class AiConfiguration {
         if (properties.maxOutputTokens() <= 0) {
             throw new IllegalStateException("GEMINI_MAX_OUTPUT_TOKENS must be greater than zero");
         }
-        if (properties.thinkingBudget() < 0
-                || properties.thinkingBudget() >= properties.maxOutputTokens()) {
+        if (properties.thinkingLevel() == null
+                && (properties.thinkingBudget() < 0 || properties.thinkingBudget() >= properties.maxOutputTokens())) {
             throw new IllegalStateException(
                     "GEMINI_THINKING_BUDGET must be non-negative and less than GEMINI_MAX_OUTPUT_TOKENS"
             );

@@ -57,7 +57,7 @@ describe("ChatMessage", () => {
     expect(error).not.toHaveBeenCalled();
   });
 
-  it("hiển thị dữ liệu dịch vụ, bác sĩ, slot và nguồn do Backend xác minh", () => {
+  it("hiển thị gợi ý dịch vụ, bác sĩ và ca khám dù metadata có nguồn tham khảo", () => {
     const message: ChatMessageModel = {
       id: "message-1",
       sender: "ASSISTANT",
@@ -109,10 +109,8 @@ describe("ChatMessage", () => {
     expect(screen.getByText("Bác sĩ An")).toBeInTheDocument();
     expect(screen.getByText(/Buổi sáng 08:00–11:00/)).toBeInTheDocument();
     expect(screen.getByText(/Dự kiến 08:00/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Sâu răng/ })).toHaveAttribute(
-      "href",
-      "https://www.nidcr.nih.gov/health-info/tooth-decay",
-    );
+    expect(screen.queryByText("Nguồn tham khảo")).not.toBeInTheDocument();
+    expect(screen.queryByText("Sâu răng")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Dự kiến 08:00/ })).toHaveAttribute(
       "href",
       expect.stringContaining("session=MORNING&queueNumber=1"),

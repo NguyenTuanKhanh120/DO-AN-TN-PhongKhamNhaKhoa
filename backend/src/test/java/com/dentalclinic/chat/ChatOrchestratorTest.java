@@ -15,6 +15,7 @@ import com.dentalclinic.ai.conversation.service.ConversationUnderstandingService
 import com.dentalclinic.ai.gateway.AiChatGateway;
 import com.dentalclinic.ai.gateway.AiCallExecutor;
 import com.dentalclinic.ai.knowledge.model.KnowledgeRetrievalResult;
+import com.dentalclinic.ai.knowledge.model.KnowledgeSourceTrace;
 import com.dentalclinic.ai.orchestration.model.ChatGroundingResult;
 import com.dentalclinic.ai.orchestration.model.ChatPrompt;
 import com.dentalclinic.ai.orchestration.service.ChatGroundingService;
@@ -35,7 +36,10 @@ import com.dentalclinic.service.dto.DentalServiceResponse;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.google.genai.errors.ClientException;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.InterruptedIOException;
 import java.math.BigDecimal;
@@ -56,6 +60,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class ChatOrchestratorTest {
@@ -71,6 +76,41 @@ class ChatOrchestratorTest {
     private final AiChatGateway gateway = mock(AiChatGateway.class);
     private final ChatSemanticContextMapper contextMapper = new ChatSemanticContextMapper();
     private final ObjectMapper objectMapper = new ObjectMapper().findAndRegisterModules();
+
+    @ParameterizedTest
+    @ValueSource(strings = {"xin chào", "Xin chào!", "xin chao"})
+    void shouldReplyToStandaloneGreetingAndKeepPreviousContext(String greeting) {
+        UUID userId = UUID.randomUUID();
+        var previous = new ChatSemanticContext(
+                List.of(ChatIntent.SYMPTOM_CONSULTATION), List.of("đau răng"), null, null, null, null, null
+        );
+        JsonNode previousContext = contextMapper.toJson(previous);
+        String reply = "Xin chào! Bạn muốn hỏi về triệu chứng răng miệng, dịch vụ hay lịch khám ạ?";
+        when(persistenceService.startTurn(userId, greeting)).thenReturn(new ChatTurnStart(
+                message(ChatSender.USER, greeting), previousContext
+        ));
+        when(persistenceService.completeTurn(eq(userId), eq(reply), any(), eq(previousContext)))
+                .thenReturn(message(ChatSender.ASSISTANT, reply));
+
+        var response = orchestrator(Optional.of(gateway)).sendMessage(userId, new SendChatMessageRequest(greeting));
+
+        assertThat(response.answer()).isEqualTo(reply);
+        assertThat(response.intents()).isEmpty();
+        verify(persistenceService).completeTurn(eq(userId), eq(reply), any(), eq(previousContext));
+        verifyNoInteractions(understandingService, groundingService, gateway);
+    }
+
+    @Test
+    void shouldProcessQuestionThatStartsWithGreeting() {
+        UUID userId = UUID.randomUUID();
+        String question = "Xin chào, khám răng tổng quát giá bao nhiêu?";
+        when(understandingService.analyze(question, ChatSemanticContext.empty()))
+                .thenThrow(new IllegalStateException("Classification was reached"));
+
+        assertThatThrownBy(() -> orchestrator(Optional.of(gateway)).prepareTurn(userId, new SendChatMessageRequest(question)))
+                .hasMessage("Classification was reached");
+        verify(persistenceService, never()).startTurn(any(), any());
+    }
 
     @Test
     void shouldReturnVerifiedDoctorAvailabilityWithoutCallingAnswerModel() {
@@ -648,6 +688,46 @@ class ChatOrchestratorTest {
     }
 
     @Test
+    void shouldReturnRetrievedKnowledgeAndSourcesWhenGeminiExceedsQuota() {
+        UUID userId = UUID.randomUUID();
+        String question = "Vì sao sâu răng xảy ra?";
+        String excerpt = "Vi khuẩn trong mảng bám có thể tạo axit làm tổn thương men răng.";
+        ChatSemanticContext previous = ChatSemanticContext.empty();
+        ChatSemanticContext resolved = new ChatSemanticContext(
+                List.of(ChatIntent.DENTAL_KNOWLEDGE), List.of(), null, null, null, null, null
+        );
+        ChatUnderstanding understanding = new ChatUnderstanding(
+                resolved.lastIntents(), ChatEntities.empty(), ChatFollowUpType.NONE
+        );
+        ChatContextResolution resolution = new ChatContextResolution(
+                resolved, false, List.of(), null, ChatFollowUpType.NONE
+        );
+        KnowledgeRetrievalResult evidence = mock(KnowledgeRetrievalResult.class);
+        when(evidence.content()).thenReturn(excerpt);
+        when(evidence.source()).thenReturn(new KnowledgeSourceTrace("test", "1", "decay", "Sâu răng", null));
+        ChatGroundingResult grounding = new ChatGroundingResult(
+                resolved, true, true, List.of(evidence), List.of(), List.of(), List.of()
+        );
+        when(understandingService.analyze(question, previous)).thenReturn(understanding);
+        when(contextResolver.resolve(previous, understanding)).thenReturn(resolution);
+        when(groundingService.resolve(question, resolution)).thenReturn(grounding);
+        when(promptBuilder.build(question, grounding)).thenReturn(new ChatPrompt("system", "user"));
+        when(gateway.generate("system", "user")).thenThrow(new ClientException(429, "RESOURCE_EXHAUSTED", "quota"));
+        when(persistenceService.startTurn(userId, question)).thenReturn(new ChatTurnStart(
+                message(ChatSender.USER, question), contextMapper.toJson(previous)
+        ));
+        when(persistenceService.completeTurn(eq(userId), any(), any(), any())).thenAnswer(invocation ->
+                message(ChatSender.ASSISTANT, invocation.getArgument(1))
+        );
+
+        var response = orchestrator(Optional.of(gateway)).sendMessage(userId, new SendChatMessageRequest(question));
+
+        assertThat(response.answer()).contains("Thông tin tham khảo", excerpt);
+        assertThat(response.sources()).singleElement().satisfies(source -> assertThat(source.title()).isEqualTo("Sâu răng"));
+        verify(persistenceService, never()).discardUserMessage(any(), any());
+    }
+
+    @Test
     void shouldDiscardUserMessageAndNotCompleteTurnWhenAnswerModelFails() {
         UUID userId = UUID.randomUUID();
         String message = "Dịch vụ nào phù hợp với nhu cầu của tôi?";
@@ -779,7 +859,7 @@ class ChatOrchestratorTest {
         )).isInstanceOfSatisfying(BusinessException.class, exception -> {
             assertThat(exception.getErrorCode()).isEqualTo(ErrorCode.AI_SERVICE_UNAVAILABLE);
             assertThat(exception.getMessage())
-                    .isEqualTo("hệ thống lỗi vui lòng thử lại sau");
+                    .isEqualTo("Trợ lý AI phản hồi quá lâu. Vui lòng thử lại.");
         });
 
         verify(persistenceService, never()).completeTurn(any(), any(), any(), any());

@@ -96,7 +96,7 @@ The React frontend includes a lazy-loaded chatbot widget for authenticated PATIE
 
 ## Environment variables
 
-Copy the names from `.env.example` into the terminal or the deployment environment. Do not commit real credentials.
+Set variables in `backend/.env` or the terminal/deployment environment. The backend automatically reads `backend/.env` when launched from the repository root, or `.env` when launched from `backend`. Environment variables take precedence. Restart the backend after editing `.env`. Values use Java properties syntax: do not wrap them in quotes and use forward slashes in Windows paths. `.env.example` lists all available settings; do not commit real credentials.
 
 | Variable | Required | Description |
 |---|---:|---|
@@ -116,12 +116,14 @@ Copy the names from `.env.example` into the terminal or the deployment environme
 | `OPENAPI_ENABLED` | No | Enables `/v3/api-docs`; defaults to `false` in production |
 | `SWAGGER_UI_ENABLED` | No | Enables Swagger UI; defaults to `false` in production |
 | `AI_ENABLED` | No | Enables Gemini chat, embeddings, RAG synchronization and chatbot generation; defaults to `false` |
-| `GEMINI_API_KEY` | When AI is enabled | Gemini credential supplied only through the runtime environment; never commit or log it |
+| `GEMINI_API_KEY` | When AI is enabled | Gemini credential supplied through the local `.env` or runtime environment; never commit or log it |
+| `GEMINI_BASE_URL` | No | Defaults to `https://generativelanguage.googleapis.com`. Use a Gemini-compatible base URL without `/v1beta` or `/models`; applies to chat and embeddings. OpenAI-compatible endpoints need a different client |
 | `GEMINI_CHAT_MODEL` | No | Chat model, defaults to `gemini-3.5-flash` |
 | `GEMINI_EMBEDDING_MODEL` | No | Embedding model, defaults to `gemini-embedding-2` |
 | `GEMINI_EMBEDDING_DIMENSION` | No | Must remain `768` to match `vector_store.embedding` |
 | `GEMINI_MAX_OUTPUT_TOKENS` | No | Output budget, defaults to `4096`; truncated responses are rejected instead of persisted |
 | `GEMINI_THINKING_BUDGET` | No | Reasoning budget, defaults to `256` so concise chatbot answers retain enough output capacity |
+| `GEMINI_THINKING_LEVEL` | No | Overrides the numeric reasoning budget when set. Use `MINIMAL` with `GEMINI_CHAT_MODEL=gemini-3.5-flash-lite` |
 | `GEMINI_REQUEST_TIMEOUT` | No | Gemini request timeout, defaults to `60s` |
 | `AI_STREAMING_TIMEOUT` | No | Maximum SSE response duration, defaults to `75s` |
 | `AI_CIRCUIT_FAILURE_THRESHOLD` | No | Consecutive failures before opening each operation's breaker, defaults to `2`; provider quota/authentication failures open only the affected operation immediately |
@@ -399,6 +401,8 @@ The calendar keeps the existing `availableSlots`, `startAt` and `endAt` field na
 
 The chatbot is off by default. Normal backend, Flyway and non-AI APIs remain available with `AI_ENABLED=false`; chatbot generation and embedding operations return the standard AI-unavailable contract instead of silently using fabricated data.
 
+Both synchronous AI calls (including intent classification and `POST /api/chat/messages`) and SSE replies use Gemini's streaming transport. Synchronous calls collect the complete response before returning, reject truncated/empty responses and cancel the provider stream on timeout or interruption. This avoids depending on the non-streaming `generateContent` endpoint while preserving the existing HTTP response contracts and per-operation timeout/circuit-breaker budgets.
+
 To enable it in a local shell, configure a valid key outside source control and start the backend from `backend`:
 
 ```powershell
@@ -407,7 +411,7 @@ $env:AI_ENABLED = 'true'
 mvn spring-boot:run
 ```
 
-The managed RAG datasets are `knowledge-base/nidcr_dental_knowledge_vi.json` and `knowledge-base/vietnamese_dental_qa_rag.json`. The first contains 16 curated Vietnamese dental records with NIDCR source URLs and `PENDING_CLINICAL_REVIEW` metadata. The second contains 639 deduplicated Vietnamese dental Q&A records filtered from public medical QA datasets and is marked `AUTOMATED_FILTERED_DEMO_NOT_CLINICALLY_REVIEWED`; it is suitable for the graduation-project demo, not as clinically reviewed guidance. The accompanying CSV, raw Parquet files and processing report are research/reference artifacts and are not promoted automatically. Synchronization:
+The managed RAG datasets include `knowledge-base/nidcr_dental_knowledge_vi.json` (16 curated NIDCR records awaiting clinical review), `knowledge-base/vietnamese_dental_qa_rag.json` (639 automatically filtered, clinically unreviewed demo Q&A records), and `knowledge-base/dental_tooth_symptoms_vi.json` (20 tooth designation and oral/maxillofacial symptom records awaiting clinical review). The accompanying CSV, raw Parquet files and processing report are research/reference artifacts and are not promoted automatically. Synchronization:
 
 1. discovers only the configured, supported JSON dataset file names directly under `KNOWLEDGE_BASE_DIRECTORY`;
 2. validates UTF-8, size, duplicate JSON keys, the profile-specific dataset/record identity, schema and required source metadata;

@@ -28,7 +28,6 @@ import reactor.core.scheduler.Schedulers;
 import java.time.Duration;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -149,6 +148,7 @@ public class ChatStreamingService {
                     }
                     return event(EVENT_TOKEN, new ChatStreamTokenEvent(token));
                 })
+                .switchIfEmpty(Flux.error(new IllegalStateException("Chat model returned an empty response")))
                 .timeout(streamTimeout)
                 .doOnError(error -> aiCallExecutor.recordFailure(
                         AiCallType.STREAMING,
@@ -274,15 +274,9 @@ public class ChatStreamingService {
             message = errorCode == ErrorCode.AI_SERVICE_UNAVAILABLE
                     ? AiProviderFailureClassifier.SYSTEM_ERROR_MESSAGE
                     : businessException.getMessage();
-        } else if (AiProviderFailureClassifier.isQuotaExceeded(error)) {
-            errorCode = ErrorCode.AI_SERVICE_UNAVAILABLE;
-            message = AiProviderFailureClassifier.SYSTEM_ERROR_MESSAGE;
-        } else if (error instanceof TimeoutException) {
-            errorCode = ErrorCode.AI_SERVICE_UNAVAILABLE;
-            message = AiProviderFailureClassifier.SYSTEM_ERROR_MESSAGE;
         } else {
             errorCode = ErrorCode.AI_SERVICE_UNAVAILABLE;
-            message = AiProviderFailureClassifier.SYSTEM_ERROR_MESSAGE;
+            message = AiProviderFailureClassifier.userFacingMessage(error);
         }
         return event(
                 EVENT_ERROR,

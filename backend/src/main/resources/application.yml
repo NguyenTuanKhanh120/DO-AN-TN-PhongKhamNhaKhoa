@@ -2,6 +2,11 @@ spring:
   application:
     name: dental-clinic-backend
 
+  config:
+    import:
+      - optional:file:./backend/.env[.properties]
+      - optional:file:./.env[.properties]
+
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:development}
 
@@ -82,12 +87,14 @@ app:
   ai:
     enabled: ${AI_ENABLED:false}
     api-key: ${GEMINI_API_KEY:}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
     chat-model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash}
     embedding-model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-2}
     embedding-dimension: ${GEMINI_EMBEDDING_DIMENSION:768}
     temperature: ${GEMINI_CHAT_TEMPERATURE:0.2}
     max-output-tokens: ${GEMINI_MAX_OUTPUT_TOKENS:4096}
     thinking-budget: ${GEMINI_THINKING_BUDGET:256}
+    thinking-level: ${GEMINI_THINKING_LEVEL:}
     # Keep one provider attempt shorter than the conversation preparation timeout.
     # This allows deterministic/RAG fallbacks to answer instead of leaving the UI waiting.
     request-timeout: ${GEMINI_REQUEST_TIMEOUT:12s}

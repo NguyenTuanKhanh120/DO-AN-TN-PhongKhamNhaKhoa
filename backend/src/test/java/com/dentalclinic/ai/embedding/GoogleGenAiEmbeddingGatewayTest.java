@@ -166,12 +166,14 @@ class GoogleGenAiEmbeddingGatewayTest {
         return new AiProperties(
                 true,
                 "test-key",
+                "https://generativelanguage.googleapis.com",
                 "gemini-3.5-flash",
                 "gemini-embedding-2",
                 DIMENSION,
                 0.2,
                 1024,
                 256,
+                null,
                 Duration.ofSeconds(30),
                 new AiProperties.RetryProperties(3, Duration.ofMillis(500), Duration.ofSeconds(4))
         );

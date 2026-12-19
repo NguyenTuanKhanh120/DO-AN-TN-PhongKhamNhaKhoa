@@ -3,8 +3,10 @@ package com.dentalclinic.ai.knowledge;
 import com.dentalclinic.ai.knowledge.config.KnowledgeBaseProperties;
 import com.dentalclinic.ai.knowledge.exception.KnowledgeDatasetValidationException;
 import com.dentalclinic.ai.knowledge.model.DentalKnowledgeDataset;
+import com.dentalclinic.ai.knowledge.parser.DentalKnowledgeDatasetProfile;
 import com.dentalclinic.ai.knowledge.parser.NidcrDentalKnowledgeDatasetValidator;
 import com.dentalclinic.ai.knowledge.parser.NidcrDentalKnowledgeJsonParser;
+import com.dentalclinic.ai.knowledge.service.KnowledgeChunker;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -80,6 +82,22 @@ class NidcrDentalKnowledgeJsonParserTest {
             assertThat(record.id()).matches("VN-DENTAL-QA-[0-9]{6}");
             assertThat(record.content()).isNotBlank();
             assertThat(record.source().url()).hasScheme("https");
+        });
+    }
+
+    @Test
+    void shouldCreateOneChunkPerToothCodeAndSymptomRecord() {
+        Path directory = locateProjectKnowledgeBase();
+        var profile = DentalKnowledgeDatasetProfile.DENTAL_TOOTH_SYMPTOMS;
+        var dataset = parser(directory, DEFAULT_MAX_FILE_SIZE_BYTES).parse(directory.resolve(profile.fileName()));
+        var chunks = new KnowledgeChunker().chunk(dataset);
+
+        assertThat(dataset.datasetId()).isEqualTo(profile.datasetId());
+        assertThat(chunks).hasSize(20);
+        assertThat(chunks).extracting(chunk -> chunk.metadata().recordId()).doesNotHaveDuplicates();
+        assertThat(chunks).allSatisfy(chunk -> {
+            assertThat(chunk.content()).isNotBlank();
+            assertThat(chunk.metadata().sourceUrl()).startsWith("https://");
         });
     }
 

@@ -1,0 +1,702 @@
+{
+  "datasetId": "dental-tooth-symptoms-vi",
+  "version": "0.2.0",
+  "title": "Nhận diện mã răng và giải thích triệu chứng răng hàm mặt",
+  "description": "Bản nháp tiếng Việt để duyệt trước khi chia đoạn, gồm mã răng, triệu chứng ở răng, khớp hàm, niêm mạc miệng, tuyến nước bọt và chấn thương hàm mặt.",
+  "language": "vi",
+  "sourceLanguage": "vi,en",
+  "generatedAt": "2026-12-18",
+  "recordCount": 20,
+  "embeddingTextField": "content",
+  "clinicalReviewStatus": "PENDING_CLINICAL_REVIEW",
+  "translationMethod": "AI_ASSISTED_PARAPHRASE",
+  "curationNote": "Chuyển từ bản nháp Markdown đã trao đổi. Mỗi bản ghi giữ một nguồn chính. Tài liệu tham chiếu bổ sung và ví dụ đầy đủ nằm trong bản Markdown. Phần dấu hiệu cấp cứu là bản nháp, chờ duyệt cùng nội dung chuyên môn.",
+  "requiresDatabaseServiceMapping": false,
+  "intendedUses": [
+    "DENTAL_QUESTION_ANSWERING",
+    "TOOTH_CODE_LOOKUP",
+    "SYMPTOM_ORIENTATION",
+    "RAG_RETRIEVAL"
+  ],
+  "excludedContent": [
+    "LIVE_DOCTOR_DATA",
+    "LIVE_SERVICE_DATA",
+    "LIVE_SLOT_DATA",
+    "PATIENT_DATA",
+    "ASSERTIVE_DIAGNOSIS",
+    "PRESCRIPTION_OR_DOSAGE",
+    "DIRECT_PROCEDURE_DIRECTIVE"
+  ],
+  "records": [
+    {
+      "id": "RANG-VI-001",
+      "slug": "so-rang-tinh-tu-duong-giua",
+      "title": "Tên răng theo vị trí từ đường giữa",
+      "category": "DENTAL_ANATOMY",
+      "content": "Ở mỗi phần tư hàm của bộ răng vĩnh viễn, đếm từ đường giữa ra sau: 1 là răng cửa giữa; 2 là răng cửa bên; 3 là răng nanh; 4 và 5 là răng hàm nhỏ thứ nhất và thứ hai; 6 và 7 là răng hàm lớn thứ nhất và thứ hai; 8 là răng hàm lớn thứ ba, còn gọi là răng khôn. Răng hàm nhỏ còn gọi là răng tiền hàm hay răng cối nhỏ; răng hàm lớn còn gọi là răng cối lớn. Nếu người dùng chỉ nói răng cửa hoặc răng số 6 theo cách đếm này, hỏi thêm hàm trên hay dưới, bên trái hay phải của người bệnh.",
+      "symptoms": [],
+      "possibleFactors": [],
+      "careKnowledge": [],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "răng số 1",
+        "răng số 6",
+        "răng cửa",
+        "răng nanh",
+        "răng tiền hàm",
+        "răng cối",
+        "răng khôn"
+      ],
+      "source": {
+        "publisher": "Trường Cao đẳng Y Dược Mekong",
+        "organization": "Trường Cao đẳng Y Dược Mekong",
+        "title": "Giáo trình Bệnh học chuyên khoa — Gọi tên và ký hiệu răng",
+        "url": "https://ydmekong.edu.vn/public/upload/files/14%20GT_B%E1%BB%86NH%20H%E1%BB%8CC%20CHUY%C3%8AN%20KHOA.pdf#page=60",
+        "retrievedAt": "2026-12-18",
+        "contentType": "EDUCATIONAL_REFERENCE"
+      }
+    },
+    {
+      "id": "RANG-VI-002",
+      "slug": "ma-fdi-rang-vinh-vien",
+      "title": "Bảng mã FDI cho 32 răng vĩnh viễn",
+      "category": "DENTAL_ANATOMY",
+      "content": "Theo FDI/ISO 3950, chữ số đầu chỉ phần tư hàm theo bên của người bệnh: 1 trên phải, 2 trên trái, 3 dưới trái, 4 dưới phải. Chữ số thứ hai chỉ vị trí từ đường giữa ra sau, theo thứ tự cửa giữa, cửa bên, nanh, hàm nhỏ thứ nhất, hàm nhỏ thứ hai, hàm lớn thứ nhất, hàm lớn thứ hai, răng khôn.\nTrên phải: 11, 12, 13, 14, 15, 16, 17, 18.\nTrên trái: 21, 22, 23, 24, 25, 26, 27, 28.\nDưới trái: 31, 32, 33, 34, 35, 36, 37, 38.\nDưới phải: 41, 42, 43, 44, 45, 46, 47, 48.\nVí dụ: FDI 21 là răng cửa giữa hàm trên trái; 36 và 46 cùng là răng hàm lớn thứ nhất ở hàm dưới, lần lượt bên trái và bên phải. Các mã răng khôn là 18, 28, 38 và 48. Mã 49 không nằm trong bảng răng vĩnh viễn thông thường theo FDI; cần kiểm tra lại mã hoặc hệ đánh số.",
+      "symptoms": [],
+      "possibleFactors": [],
+      "careKnowledge": [],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "FDI",
+        "ISO 3950",
+        "răng 11",
+        "răng 21",
+        "răng 36",
+        "răng 46",
+        "răng 49",
+        "mã răng vĩnh viễn"
+      ],
+      "source": {
+        "publisher": "American Dental Association",
+        "organization": "American Dental Association",
+        "title": "Universal Tooth Designation System — Value Set",
+        "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/publications/cdt/universal_tooth_designation_system_valueset_2.pdf#page=2",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_TOOTH_DESIGNATION_REFERENCE"
+      }
+    },
+    {
+      "id": "RANG-VI-003",
+      "slug": "ma-fdi-rang-sua",
+      "title": "Bảng mã FDI cho 20 răng sữa",
+      "category": "DENTAL_ANATOMY",
+      "content": "Với răng sữa, số đầu 5 chỉ hàm trên phải, 6 hàm trên trái, 7 hàm dưới trái và 8 hàm dưới phải. Số thứ hai từ 1 đến 5 lần lượt là cửa giữa sữa, cửa bên sữa, nanh sữa, hàm sữa thứ nhất và hàm sữa thứ hai.\nTrên phải: 51, 52, 53, 54, 55.\nTrên trái: 61, 62, 63, 64, 65.\nDưới trái: 71, 72, 73, 74, 75.\nDưới phải: 81, 82, 83, 84, 85.\nVí dụ: Phiếu ghi FDI 51 nghĩa là răng cửa giữa sữa hàm trên bên phải của bé. Khi vị trí hoặc hệ đánh số chưa rõ, hỏi lại mã trên phiếu và vùng răng.",
+      "symptoms": [],
+      "possibleFactors": [],
+      "careKnowledge": [],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "răng sữa",
+        "răng bé",
+        "FDI 51",
+        "răng cửa sữa",
+        "mã răng sữa"
+      ],
+      "source": {
+        "publisher": "American Dental Association",
+        "organization": "American Dental Association",
+        "title": "Universal Tooth Designation System — Primary Teeth",
+        "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/publications/cdt/universal_tooth_designation_system_valueset_2.pdf#page=4",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_TOOTH_DESIGNATION_REFERENCE"
+      }
+    },
+    {
+      "id": "RANG-VI-004",
+      "slug": "ma-rang-universal",
+      "title": "Hệ đánh số Universal của ADA",
+      "category": "DENTAL_ANATOMY",
+      "content": "Răng vĩnh viễn theo Universal mang số 1–32. Bắt đầu ở răng khôn hàm trên bên phải (#1), vòng đến răng khôn hàm trên bên trái (#16), tiếp tục từ răng khôn hàm dưới bên trái (#17) đến răng khôn hàm dưới bên phải (#32). Răng sữa dùng chữ A–T. Ví dụ: Universal #1 tương ứng FDI 18; #6 tương ứng FDI 13, răng nanh hàm trên phải; #11 tương ứng FDI 23, răng nanh hàm trên trái. FDI 11 là răng cửa giữa hàm trên phải, tương ứng Universal #8.",
+      "symptoms": [],
+      "possibleFactors": [],
+      "careKnowledge": [],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "Universal",
+        "ADA",
+        "răng #1",
+        "răng #6",
+        "răng #11",
+        "đối chiếu mã răng"
+      ],
+      "source": {
+        "publisher": "American Dental Association",
+        "organization": "American Dental Association",
+        "title": "Universal Tooth Designation System — Value Set",
+        "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/publications/cdt/universal_tooth_designation_system_valueset_2.pdf#page=2",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_TOOTH_DESIGNATION_REFERENCE"
+      }
+    },
+    {
+      "id": "RANG-VI-005",
+      "slug": "lam-ro-ma-rang",
+      "title": "Làm rõ số răng và giữ vị trí khi hỏi tiếp",
+      "category": "DENTAL_ANATOMY",
+      "content": "Khi người dùng nói “răng số 1”, có thể là răng cửa giữa nếu đang đếm từ đường giữa, hoặc răng khôn hàm trên bên phải nếu hồ sơ ghi Universal #1. Hỏi ngắn gọn: “Bạn đếm từ giữa hàm hay đang đọc mã trên hồ sơ?” Nếu hỏi “Răng 11 là răng nào?”, nêu rõ điều kiện: theo FDI đó là răng cửa giữa hàm trên phải; Universal #11 chỉ răng nanh hàm trên trái. Nếu chỉ nói răng cửa, hỏi hàm, bên và cửa giữa hay cửa bên. Dùng cách ghi R11, rang so 11 hoặc răng 1.1 như tín hiệu để hỏi hoặc tra theo ngữ cảnh. Trong câu “Tôi đau răng 3 ngày rồi”, 3 ngày là thời gian đau. Khi bộ răng, hệ mã và vị trí đã rõ trong cuộc trò chuyện, tiếp tục dùng vị trí đã được xác nhận.",
+      "symptoms": [],
+      "possibleFactors": [],
+      "careKnowledge": [],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "răng số 1",
+        "răng 11",
+        "răng 1.1",
+        "R11",
+        "rang so 11",
+        "đau răng 3 ngày"
+      ],
+      "source": {
+        "publisher": "American Dental Association",
+        "organization": "American Dental Association",
+        "title": "Universal Tooth Designation System — Value Set",
+        "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/publications/cdt/universal_tooth_designation_system_valueset_2.pdf#page=2",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_TOOTH_DESIGNATION_REFERENCE"
+      }
+    },
+    {
+      "id": "RANG-VI-006",
+      "slug": "e-rang-thoang-qua-khi-lanh",
+      "title": "Ê răng thoáng qua khi gặp lạnh",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Ê răng khi uống lạnh rồi hết nhanh có thể gặp khi lộ chân răng, sâu răng hoặc miếng trám có vấn đề. Hỏi: “Bỏ đồ lạnh ra thì hết ngay hay còn ê thêm một lúc?” Ví dụ: Nếu 11 là mã FDI, vị trí được nhắc đến là răng cửa giữa hàm trên phải. Khi ê buốt lặp lại hoặc kéo dài, nên đi khám để xác định nguyên nhân.",
+      "symptoms": [
+        "ê răng khi uống lạnh",
+        "hết nhanh sau kích thích"
+      ],
+      "possibleFactors": [
+        "lộ chân răng",
+        "sâu răng",
+        "miếng trám có vấn đề"
+      ],
+      "careKnowledge": [
+        "khám nha khoa nếu ê buốt lặp lại hoặc kéo dài"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "răng 11 ê lạnh",
+        "uống nước lạnh",
+        "răng nhạy cảm",
+        "ê răng"
+      ],
+      "source": {
+        "publisher": "American Association of Endodontists",
+        "organization": "American Association of Endodontists",
+        "title": "Tooth Pain",
+        "url": "https://www.aae.org/patients/dental-symptoms/tooth-pain/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-007",
+      "slug": "dau-rang-keo-dai-sau-nong-lanh",
+      "title": "Đau kéo dài sau nóng lạnh hoặc tự đau",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Đau còn tiếp diễn sau khi bỏ kích thích nóng hoặc lạnh có thể liên quan đến mô tủy bên trong răng. Đau tự phát cũng là thông tin cần báo với nha sĩ. Hỏi: “Cơn đau còn bao lâu sau khi bỏ đồ nóng hoặc lạnh? Có đau khi đang nghỉ không?” Nên đi khám sớm nếu đau dai dẳng hoặc tăng dần.",
+      "symptoms": [
+        "đau kéo dài sau nóng lạnh",
+        "tự đau khi nghỉ"
+      ],
+      "possibleFactors": [
+        "vấn đề liên quan đến mô tủy"
+      ],
+      "careKnowledge": [
+        "khám nha khoa sớm nếu đau dai dẳng hoặc tăng dần"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "đau kéo dài",
+        "đau tự phát",
+        "đau khi đang nghỉ",
+        "đau sau nóng lạnh"
+      ],
+      "source": {
+        "publisher": "American Association of Endodontists",
+        "organization": "American Association of Endodontists",
+        "title": "Tooth Pain",
+        "url": "https://www.aae.org/patients/dental-symptoms/tooth-pain/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-008",
+      "slug": "dau-nhoi-khi-can-hoac-nha",
+      "title": "Đau nhói khi cắn, nhai hoặc nhả khớp cắn",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Đau nhói khi nhai có thể gặp ở răng nứt, sâu răng hoặc miếng trám lỏng. Hỏi đau khi cắn xuống hay lúc nhả ra, có vừa cắn vật cứng hoặc mới trám không. Ví dụ: FDI 36 là răng hàm lớn thứ nhất hàm dưới trái; mã này giúp chỉ vị trí, còn việc xác định nguyên nhân cần nha sĩ kiểm tra.",
+      "symptoms": [
+        "đau nhói khi cắn hoặc nhai",
+        "đau lúc nhả khớp cắn"
+      ],
+      "possibleFactors": [
+        "răng nứt",
+        "sâu răng",
+        "miếng trám lỏng"
+      ],
+      "careKnowledge": [
+        "khám nha khoa để phân biệt nguyên nhân"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "đau khi cắn",
+        "đau khi nhai",
+        "đau lúc nhả khớp cắn",
+        "răng 36"
+      ],
+      "source": {
+        "publisher": "American Association of Endodontists",
+        "organization": "American Association of Endodontists",
+        "title": "Tooth Pain",
+        "url": "https://www.aae.org/patients/dental-symptoms/tooth-pain/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-009",
+      "slug": "chay-mau-va-sung-nuou",
+      "title": "Chảy máu và sưng đỏ nướu quanh răng",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Chảy máu và sưng nướu có thể liên quan đến bệnh nướu. Hỏi máu xuất hiện quanh một răng hay nhiều vị trí, chỉ khi đánh răng hay cả lúc bình thường. Nếu chảy máu thường xuyên hoặc kèm răng lung lay, nên đi khám để kiểm tra.",
+      "symptoms": [
+        "nướu đỏ hoặc sưng",
+        "chảy máu nướu",
+        "răng lung lay"
+      ],
+      "possibleFactors": [
+        "bệnh nướu"
+      ],
+      "careKnowledge": [
+        "khám nha khoa nếu chảy máu thường xuyên hoặc kèm răng lung lay"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "chảy máu chân răng",
+        "chảy máu nướu",
+        "sưng lợi",
+        "răng lung lay"
+      ],
+      "source": {
+        "publisher": "National Institute of Dental and Craniofacial Research",
+        "organization": "National Institutes of Health",
+        "title": "Periodontal (Gum) Disease",
+        "url": "https://www.nidcr.nih.gov/health-info/gum-disease",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-010",
+      "slug": "rang-cua-me-vo-sau-va-cham",
+      "title": "Răng cửa mẻ hoặc vỡ sau va chạm",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Hỏi va chạm xảy ra khi nào và răng chỉ mẻ, lung lay hay đã bật khỏi ổ. Trường hợp mẻ hoặc vỡ cần được nha sĩ kiểm tra. Nếu tìm được mảnh răng, có thể mang theo khi đi khám. Ví dụ: nếu ký hiệu theo FDI, răng 21 bị mẻ là răng cửa giữa hàm trên bên trái; có thể hỏi lại vị trí để xác nhận.",
+      "symptoms": [
+        "mẻ răng",
+        "vỡ răng",
+        "lung lay sau va chạm"
+      ],
+      "possibleFactors": [
+        "va chạm hoặc chấn thương răng"
+      ],
+      "careKnowledge": [
+        "đi khám để kiểm tra răng hư tổn",
+        "mang theo mảnh răng tìm được"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "răng cửa mẻ",
+        "răng vỡ",
+        "va chạm",
+        "răng 21",
+        "răng lung lay"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Chipped, broken or cracked tooth",
+        "url": "https://www.nhs.uk/conditions/chipped-broken-or-cracked-tooth/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-011",
+      "slug": "dau-sung-quanh-rang-khon",
+      "title": "Đau và sưng nướu quanh răng khôn",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Nướu phủ một phần răng khôn có thể bị viêm và gây đau hoặc sưng ở phía sau hàm. Hỏi bên nào, hàm trên hay dưới, và có sốt, sưng má hoặc khó há miệng không. Nha sĩ có thể đánh giá vị trí mọc và tình trạng nướu xung quanh.",
+      "symptoms": [
+        "đau vùng răng cuối",
+        "sưng nướu quanh răng khôn"
+      ],
+      "possibleFactors": [
+        "răng khôn mọc một phần",
+        "viêm nướu quanh răng khôn"
+      ],
+      "careKnowledge": [
+        "đi khám để đánh giá răng khôn và nướu"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "đau răng số 8",
+        "đau răng khôn",
+        "sưng nướu phía sau",
+        "đau nướu răng cuối"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Wisdom tooth removal",
+        "url": "https://www.nhs.uk/tests-and-treatments/wisdom-tooth-removal/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-012",
+      "slug": "dau-rang-kem-sung-hoac-sot",
+      "title": "Đau răng kèm sưng, sốt hoặc vị khó chịu",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Đau răng cùng sưng má, sốt hoặc vị khó chịu có thể liên quan đến nhiễm trùng răng hoặc nướu. Liên hệ cơ sở nha khoa để được đánh giá khẩn, nhất là khi sưng tăng hoặc có sốt. Hỏi có khó thở, khó nuốt, khó nói, sưng quanh mắt hoặc sưng ở cổ không để ưu tiên hướng dẫn phù hợp.",
+      "symptoms": [
+        "đau răng",
+        "sưng má hoặc hàm",
+        "sốt",
+        "vị khó chịu trong miệng"
+      ],
+      "possibleFactors": [
+        "nhiễm trùng răng hoặc nướu"
+      ],
+      "careKnowledge": [
+        "liên hệ cơ sở nha khoa để được đánh giá khẩn"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "đau răng sốt",
+        "sưng má",
+        "sưng hàm",
+        "vị khó chịu",
+        "nghi nhiễm trùng răng"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Dental abscess",
+        "url": "https://www.nhs.uk/conditions/dental-abscess/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-013",
+      "slug": "dau-rang-dau-hieu-can-cap-cuu",
+      "title": "Dấu hiệu cần ưu tiên cấp cứu khi đau hoặc sưng vùng răng miệng",
+      "category": "URGENT_SYMPTOM_ORIENTATION",
+      "content": "Nếu đau răng hoặc sưng miệng kèm khó thở, khó nuốt, khó nói, sưng quanh mắt hoặc sưng ở cổ, hướng dẫn người dùng đến khoa cấp cứu ngay. Ưu tiên hướng dẫn này trước khi hỏi số răng hoặc gợi ý lịch khám thường. Ví dụ: “Đau răng số 8, sưng dưới hàm và khó nuốt” cần được đánh giá cấp cứu.",
+      "symptoms": [
+        "khó thở",
+        "khó nuốt",
+        "khó nói",
+        "sưng quanh mắt",
+        "sưng ở cổ"
+      ],
+      "possibleFactors": [],
+      "careKnowledge": [
+        "đến khoa cấp cứu ngay khi có dấu hiệu đã nêu"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "đau răng khó nuốt",
+        "sưng miệng khó thở",
+        "sưng quanh mắt",
+        "sưng cổ",
+        "sưng dưới hàm",
+        "cấp cứu"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Dental abscess",
+        "url": "https://www.nhs.uk/conditions/dental-abscess/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-014",
+      "slug": "khop-ham-keu-luc-cuc-khi-ha-mieng",
+      "title": "Khớp hàm kêu lục cục khi há miệng",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Ví dụ câu hỏi: “Tôi há miệng nghe cạch gần tai nhưng không đau”. Tiếng lục cục đơn thuần ở khớp hàm khá thường gặp. Nếu có đau khi nhai, cứng hàm, hạn chế há miệng hoặc kẹt hàm, nên đi khám để đánh giá khớp hàm và cơ nhai. Hỏi: “Tiếng kêu có kèm đau hoặc khó há miệng không? Bạn có từng bị kẹt hàm không?”",
+      "symptoms": [
+        "khớp hàm kêu lục cục",
+        "đau khi nhai",
+        "kẹt hàm",
+        "hạn chế há miệng"
+      ],
+      "possibleFactors": [
+        "rối loạn khớp hàm hoặc cơ nhai khi triệu chứng đi kèm đau hoặc hạn chế vận động"
+      ],
+      "careKnowledge": [
+        "khám nếu tiếng khớp kèm đau hoặc hạn chế vận động"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "khớp thái dương hàm",
+        "há miệng nghe cạch",
+        "đau gần tai khi nhai",
+        "kẹt hàm"
+      ],
+      "source": {
+        "publisher": "National Institute of Dental and Craniofacial Research",
+        "organization": "National Institutes of Health",
+        "title": "TMD",
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-015",
+      "slug": "vet-loet-trong-mieng-sau-khi-can-ma",
+      "title": "Vết loét trong miệng và dấu hiệu cần kiểm tra",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Ví dụ câu hỏi: “Tôi bị một vết loét trong má sau khi cắn phải, ăn vào thấy rát”. Cắn má, cạnh răng sắc hoặc khí cụ cọ xát có thể gây loét miệng. Nhiều vết loét thông thường lành trong một đến hai tuần. Hỏi vị trí, thời gian xuất hiện và có tác nhân cọ xát rõ không. Nếu vết loét tồn tại quá ba tuần, có chảy máu hoặc đau đỏ tăng lên, nên đi khám nha sĩ hoặc bác sĩ.",
+      "symptoms": [
+        "vết loét ở mặt trong má hoặc môi",
+        "rát khi ăn",
+        "loét kéo dài"
+      ],
+      "possibleFactors": [
+        "cắn má",
+        "cạnh răng sắc",
+        "khí cụ cọ xát"
+      ],
+      "careKnowledge": [
+        "khám nếu loét quá ba tuần, chảy máu hoặc đau đỏ tăng"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "nhiệt miệng",
+        "vết loét trong má",
+        "cắn má",
+        "loét miệng lâu lành"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Mouth ulcers",
+        "url": "https://www.nhs.uk/conditions/mouth-ulcers/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-016",
+      "slug": "mang-trang-do-hoac-cuc-bat-thuong-trong-mieng",
+      "title": "Mảng trắng, mảng đỏ hoặc cục bất thường trong miệng",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Ví dụ câu hỏi: “Dưới lưỡi tôi có một mảng đỏ mấy tuần rồi”. Mảng trắng, mảng đỏ hoặc cục bất thường trong miệng có thể do nhiều tình trạng khác nhau. Hỏi vị trí, thời điểm xuất hiện và thay đổi gần đây. Khuyên đặt lịch khám nha sĩ hoặc bác sĩ để kiểm tra, đặc biệt khi tổn thương kéo dài, đau hoặc lớn dần. Một dấu hiệu đơn lẻ chưa đủ để xác định ung thư miệng.",
+      "symptoms": [
+        "mảng đỏ trong miệng",
+        "mảng trắng trong miệng",
+        "cục bất thường",
+        "đau miệng kéo dài"
+      ],
+      "possibleFactors": [],
+      "careKnowledge": [
+        "đi khám để kiểm tra tổn thương kéo dài hoặc bất thường"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "mảng trắng lưỡi",
+        "mảng đỏ dưới lưỡi",
+        "cục trong má",
+        "tổn thương niêm mạc miệng"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Symptoms of mouth cancer",
+        "url": "https://www.nhs.uk/conditions/mouth-cancer/symptoms/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-017",
+      "slug": "kho-mieng-sau-khi-doi-thuoc",
+      "title": "Khô miệng kéo dài hoặc xuất hiện sau khi đổi thuốc",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Ví dụ câu hỏi: “Từ khi đổi thuốc, miệng tôi khô dính và khó nhai đồ khô”. Khô miệng có thể liên quan đến giảm tiết nước bọt. Một số thuốc có thể góp phần gây khô miệng, và tình trạng kéo dài làm tăng nguy cơ sâu răng. Hỏi khi nào bắt đầu, có khô cả ngày hay không và gần đây có đổi thuốc không. Nên trao đổi với bác sĩ kê đơn hoặc nha sĩ nếu triệu chứng kéo dài, đồng thời tiếp tục dùng thuốc theo đơn hiện tại cho đến khi được hướng dẫn.",
+      "symptoms": [
+        "khô miệng",
+        "miệng khô dính",
+        "khó nhai hoặc nuốt đồ khô"
+      ],
+      "possibleFactors": [
+        "giảm tiết nước bọt",
+        "tác dụng phụ của một số thuốc"
+      ],
+      "careKnowledge": [
+        "trao đổi với bác sĩ kê đơn hoặc nha sĩ nếu triệu chứng kéo dài"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "khô miệng sau đổi thuốc",
+        "miệng khô dính",
+        "thiếu nước bọt",
+        "khó ăn đồ khô"
+      ],
+      "source": {
+        "publisher": "National Institute of Dental and Craniofacial Research",
+        "organization": "National Institutes of Health",
+        "title": "Dry Mouth",
+        "url": "https://www.nidcr.nih.gov/health-info/dry-mouth",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-018",
+      "slug": "sung-duoi-ham-khi-an",
+      "title": "Sưng hoặc đau vùng tuyến nước bọt khi ăn",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Ví dụ câu hỏi: “Cứ đến bữa ăn là dưới hàm tôi sưng và đau rồi dịu đi”. Đau hoặc sưng tái diễn khi ăn có thể gặp khi nước bọt bị cản trở, chẳng hạn do sỏi tuyến nước bọt. Hỏi sưng một bên hay hai bên, có tăng khi ăn và có sốt, đỏ hoặc chảy mủ không. Nên đi khám nếu sưng tái diễn hoặc kéo dài. Nếu có sốt, đỏ hoặc mủ, cần được đánh giá sớm. Tránh dùng vật sắc để chọc hoặc lấy dị vật trong miệng.",
+      "symptoms": [
+        "sưng dưới hàm khi ăn",
+        "đau dưới lưỡi",
+        "sưng tái diễn quanh bữa ăn"
+      ],
+      "possibleFactors": [
+        "cản trở dòng nước bọt",
+        "sỏi tuyến nước bọt"
+      ],
+      "careKnowledge": [
+        "khám khi sưng tái diễn hoặc kéo dài",
+        "khám sớm khi có sốt, đỏ hoặc mủ"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "tuyến nước bọt",
+        "sỏi tuyến nước bọt",
+        "sưng dưới hàm lúc ăn",
+        "đau khi ăn kèm sưng"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Salivary gland stones",
+        "url": "https://www.nhs.uk/conditions/salivary-gland-stones/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-019",
+      "slug": "hoi-mieng-keo-dai-kem-kho-mieng-hoac-chay-mau-nuou",
+      "title": "Hôi miệng kéo dài và triệu chứng đi kèm",
+      "category": "SYMPTOM_ORIENTATION",
+      "content": "Ví dụ câu hỏi: “Tôi vệ sinh miệng rồi nhưng vẫn bị hôi miệng”. Hôi miệng có thể liên quan đến thực phẩm, hút thuốc, khô miệng hoặc vấn đề ở răng và nướu. Hỏi tình trạng kéo dài bao lâu, có khô miệng, đau răng hoặc nướu sưng và dễ chảy máu không. Vệ sinh răng, kẽ răng và lưỡi đều đặn có thể hữu ích. Nên đi khám nha sĩ nếu tình trạng kéo dài dù đã chăm sóc, hoặc kèm đau răng hay chảy máu nướu.",
+      "symptoms": [
+        "hơi thở có mùi kéo dài",
+        "khô miệng",
+        "nướu chảy máu"
+      ],
+      "possibleFactors": [
+        "thực phẩm hoặc hút thuốc",
+        "khô miệng",
+        "vấn đề ở răng hoặc nướu"
+      ],
+      "careKnowledge": [
+        "vệ sinh răng, kẽ răng và lưỡi đều đặn",
+        "khám nha sĩ nếu hôi miệng kéo dài hoặc kèm triệu chứng răng nướu"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "hôi miệng",
+        "hơi thở có mùi",
+        "hôi miệng dù đánh răng",
+        "hôi miệng kèm khô miệng"
+      ],
+      "source": {
+        "publisher": "NHS",
+        "organization": "National Health Service",
+        "title": "Bad breath",
+        "url": "https://www.nhs.uk/symptoms/bad-breath/",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    },
+    {
+      "id": "RANG-VI-020",
+      "slug": "chan-thuong-ham-mat-lech-khop-can-khong-ngam-duoc",
+      "title": "Chấn thương hàm mặt kèm lệch khớp cắn hoặc không ngậm được miệng",
+      "category": "URGENT_SYMPTOM_ORIENTATION",
+      "content": "Ví dụ câu hỏi: “Sau khi ngã, hai hàm cắn không khớp như trước và tôi khó ngậm miệng”. Thay đổi khớp cắn, khó há hoặc ngậm miệng sau va đập có thể gặp khi xương hàm hoặc khớp hàm bị tổn thương. Khuyên đi cấp cứu ngay để được đánh giá. Không tự nắn hàm; nếu có khó thở hoặc chảy máu nhiều, gọi cấp cứu.",
+      "symptoms": [
+        "lệch khớp cắn sau va đập",
+        "khó ngậm miệng",
+        "đau sưng hàm sau chấn thương",
+        "khó thở",
+        "chảy máu nhiều"
+      ],
+      "possibleFactors": [
+        "chấn thương mặt hoặc hàm"
+      ],
+      "careKnowledge": [
+        "đến khoa cấp cứu ngay",
+        "gọi cấp cứu nếu khó thở hoặc chảy máu nhiều"
+      ],
+      "serviceCategoryHints": [],
+      "specializationHints": [],
+      "keywords": [
+        "chấn thương hàm mặt",
+        "ngã đập cằm",
+        "lệch khớp cắn sau tai nạn",
+        "không ngậm được miệng"
+      ],
+      "source": {
+        "publisher": "MedlinePlus",
+        "organization": "U.S. National Library of Medicine",
+        "title": "Broken or dislocated jaw",
+        "url": "https://medlineplus.gov/ency/article/000019.htm",
+        "retrievedAt": "2026-12-18",
+        "contentType": "OFFICIAL_HEALTH_INFORMATION"
+      }
+    }
+  ]
+}

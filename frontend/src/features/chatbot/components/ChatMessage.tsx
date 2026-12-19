@@ -1,10 +1,9 @@
-import { Bot, ExternalLink, UserRound } from "lucide-react";
+import { Bot, UserRound } from "lucide-react";
 import type { ChatMessage as ChatMessageModel } from "../types/chatbot";
 import { DoctorSuggestionCard } from "./DoctorSuggestionCard";
 import { ServiceSuggestionCard } from "./ServiceSuggestionCard";
 import { SlotSuggestionList } from "./SlotSuggestionList";
 import { TypingIndicator } from "./TypingIndicator";
-import { safeExternalUrl } from "../utils/navigation";
 
 function messageTime(value: string): string {
   return new Intl.DateTimeFormat("vi-VN", {
@@ -63,17 +62,6 @@ export function ChatMessage({ message, streaming = false }: {
         )}
         {!isUser && metadata.suggestedSlots.length > 0 && (
           <div className="mt-2 w-full"><SlotSuggestionList slots={metadata.suggestedSlots} fallbackServiceId={fallbackServiceId} /></div>
-        )}
-        {!isUser && metadata.sources.length > 0 && (
-          <div className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Nguồn tham khảo</p>
-            <ul className="mt-1.5 space-y-1">
-              {metadata.sources.map((source) => {
-                const href = safeExternalUrl(source.url);
-                return <li key={`${source.recordId}-${source.url}`} className="text-xs text-slate-600">{href ? <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary-700 hover:underline">{source.title}<ExternalLink className="h-3 w-3" /></a> : source.title}</li>;
-              })}
-            </ul>
-          </div>
         )}
         <time className="mt-1 block px-1 text-[10px] text-slate-400" dateTime={message.createdAt}>{messageTime(message.createdAt)}</time>
       </div>
